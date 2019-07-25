@@ -114,4 +114,8 @@
       PRO_MARK = #{proMark,jdbcType=DECIMAL}
     where ID = #{id,jdbcType=VARCHAR}
   </update>
+
+  <select id="selectAll"  resultMap="BaseResultMap">
+    select ID, PRO_TYPECATEGORY from PRO_TYPE_INFO ORDER BY ID
+  </select>
 </mapper>

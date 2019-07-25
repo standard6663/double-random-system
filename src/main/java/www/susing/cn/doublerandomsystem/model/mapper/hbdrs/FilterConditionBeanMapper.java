@@ -3,6 +3,8 @@ package www.susing.cn.doublerandomsystem.model.mapper.hbdrs;
 import org.apache.ibatis.annotations.Mapper;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean;
 
+import java.util.List;
+
 @Mapper
 public interface FilterConditionBeanMapper {
     int deleteByPrimaryKey(String taskAreaId);
@@ -16,4 +18,6 @@ public interface FilterConditionBeanMapper {
     int updateByPrimaryKeySelective(FilterConditionBean record);
 
     int updateByPrimaryKey(FilterConditionBean record);
+
+    List<FilterConditionBean> selectByTaskId(String taskId);
 }

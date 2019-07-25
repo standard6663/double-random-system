@@ -139,8 +139,6 @@ public class IndexController {
     @ResponseBody
     @RequestMapping(value = "/saveFilter",method = RequestMethod.POST)
     public Object saveFilter(HttpServletRequest request
-/*String taskId,
-                             List<FilterConditionBean> filter*/
     ){
         String  taskId=request.getParameter("taskId");
         String filter = request.getParameter("filter");

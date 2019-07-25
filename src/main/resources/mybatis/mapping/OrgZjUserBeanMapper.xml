@@ -372,4 +372,18 @@
       LAST_TIME = #{lastTime,jdbcType=DATE}
     where ID = #{id,jdbcType=VARCHAR}
   </update>
+  <select id="selectOrgZjUserBeanOrderByAndProTypeInfoIdList" resultMap="BaseResultMap">
+
+    SELECT
+    ZJ_UnitName , ZJ_Name , ZJ_PSZYXL
+    FROM
+    ORG_ZJ_USER
+    WHERE 1=1
+    <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList != ''">
+      <foreach collection="proTypeInfoBeanIdList" item="item" index="index" open="(" close=")" separator=",">
+        or ZJ_PSZYXL LIKE #{item}
+      </foreach>
+    </if>
+  </select>
+
 </mapper>

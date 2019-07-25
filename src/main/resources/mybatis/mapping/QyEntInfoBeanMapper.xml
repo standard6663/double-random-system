@@ -880,4 +880,114 @@
       UPDATE_USER = #{updateUser,jdbcType=VARCHAR}
     where ID = #{id,jdbcType=VARCHAR}
   </update>
+
+  <select id="selectCountOrderByXzqhId" parameterType="java.lang.String" resultType="integer" >
+
+    select
+
+    count(*)
+    from
+    QY_ENT_INFO
+    where
+
+    DEC_GXQY in (
+    select
+    ID
+    from
+    D_XZQH
+    where
+    XZQH_FDM = #{xzqhId,jdbcType=VARCHAR}  or  id = #{xzqhId,jdbcType=VARCHAR}
+    ) and DEC_ZZJGDM in ( select DEC_ZZJGDM  from RES_DEC_QYSJGYCP  )
+  </select>
+  <select id="selectByXzqhIdListAndProTypeInfoBeanId" resultType="java.lang.Integer">
+    SELECT
+    count(*)
+    FROM
+    QY_ENT_INFO
+    WHERE
+    <if test="xzquIdList !=null and xzquIdList.size > 0 ">
+      DEC_GXQY IN (
+      SELECT
+      ID
+      FROM
+      D_XZQH
+      WHERE
+      XZQH_FDM IN
+      <foreach collection="xzquIdList" index="index" item="item" open="(" separator="," close=")">
+        #{item}
+      </foreach>
+      OR ID IN
+      <foreach collection="xzquIdList" index="index" item="item" open="(" separator="," close=")">
+        #{item}
+      </foreach>
+      )
+      AND
+    </if>
+    DEC_ZZJGDM IN (
+    SELECT
+    DEC_ZZJGDM
+    FROM
+    RES_DEC_QYSJGYCP
+    WHERE
+    DEC_GYCPFL = (
+    SELECT
+    PRO_TYPECATEGORY
+    FROM
+    PRO_TYPE_INFO
+    WHERE
+    ID = #{proTypeInfoBeanId,jdbcType=VARCHAR}
+    )
+    )
+  </select>
+  <select id="selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList" resultMap="BaseResultMap" >
+
+    SELECT
+    DEC_DWMC , DEC_TYSHXYDM ,DEC_JYCS
+    FROM
+    QY_ENT_INFO
+    WHERE
+    1=1
+    <if test="xzquIdList!=null  ">
+      DEC_GXQY IN (
+      SELECT
+      ID
+      FROM
+      D_XZQH
+      WHERE
+      XZQH_FDM IN
+      <foreach collection="xzquIdList" index="index" item="item" open="(" separator="," close=")">
+        #{item}
+      </foreach>
+      OR ID IN
+      <foreach collection="xzquIdList" index="index" item="item" open="("
+               separator="," close=")">
+        #{item}
+      </foreach>
+      )
+      AND
+    </if>
+    <if test="proTypeInfoBeanIdList !=null  ">
+      DEC_ZZJGDM IN (
+      SELECT
+      DEC_ZZJGDM
+      FROM
+      RES_DEC_QYSJGYCP
+      WHERE
+      DEC_GYCPFL IN (
+      SELECT
+      PRO_TYPECATEGORY
+      FROM
+      PRO_TYPE_INFO
+      WHERE
+      ID IN
+      <foreach collection="proTypeInfoBeanIdList" index="index" item="item" open="("
+               separator="," close=")">
+        #{item}
+      </foreach>
+      )
+      )
+    </if>
+  </select>
+
+
 </mapper>

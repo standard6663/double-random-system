@@ -11,12 +11,6 @@
   <sql id="Base_Column_List">
     TASK_ID, TASK_NAME, TASK_TYPE, CREATE_DATE, USAGE_STATE
   </sql>
-  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
-    select 
-    <include refid="Base_Column_List" />
-    from TASK_INFO
-    where TASK_ID = #{taskId,jdbcType=VARCHAR}
-  </select>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
     delete from TASK_INFO
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
@@ -90,4 +84,10 @@
       USAGE_STATE = #{usageState,jdbcType=DECIMAL}
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </update>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from TASK_INFO
+    where ID = #{taskId,jdbcType=VARCHAR}
+  </select>
 </mapper>

@@ -3,6 +3,8 @@ package www.susing.cn.doublerandomsystem.model.mapper.pqc;
 import org.apache.ibatis.annotations.Mapper;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean;
 
+import java.util.List;
+
 @Mapper
 public interface ProTypeInfoBeanMapper {
     int deleteByPrimaryKey(String id);
@@ -16,4 +18,6 @@ public interface ProTypeInfoBeanMapper {
     int updateByPrimaryKeySelective(ProTypeInfoBean record);
 
     int updateByPrimaryKey(ProTypeInfoBean record);
+
+    List<ProTypeInfoBean> selectAll();
 }

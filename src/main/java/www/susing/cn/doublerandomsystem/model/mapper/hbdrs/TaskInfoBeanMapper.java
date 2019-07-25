@@ -16,4 +16,5 @@ public interface TaskInfoBeanMapper {
     int updateByPrimaryKeySelective(TaskInfoBean record);
 
     int updateByPrimaryKey(TaskInfoBean record);
+
 }

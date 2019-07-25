@@ -20,4 +20,6 @@ public interface DxzqhBeanMapper {
     int updateByPrimaryKey(DxzqhBean record);
 
     List<DxzqhBean> selectAll();
+
+    List<DxzqhBean> selectByXzquhId(String xzqhId);
 }

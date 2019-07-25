@@ -103,4 +103,7 @@
       USAGE_STATE = #{usageState,jdbcType=DECIMAL}
     where TASK_AREA_ID = #{taskAreaId,jdbcType=VARCHAR}
   </update>
+  <select id="selectByTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    SELECT * from FILTER_CONDITION where TASK_ID = #{taskId}
+  </select>
 </mapper>
