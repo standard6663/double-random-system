@@ -12,7 +12,6 @@ import java.util.List;
 
 
 @Service
-@Transactional(isolation = Isolation.DEFAULT, propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
 public class DxzqhServiceImpl implements IDxzqhService {
     @Resource
     private DxzqhBeanMapper dxzqhBeanMapper;

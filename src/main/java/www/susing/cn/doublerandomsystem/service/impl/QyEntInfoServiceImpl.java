@@ -12,7 +12,6 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @Service
-@Transactional(isolation = Isolation.DEFAULT, propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
 public class QyEntInfoServiceImpl implements IQyEntInfoService {
     @Resource
     private QyEntInfoBeanMapper qyEntInfoBeanMapper;

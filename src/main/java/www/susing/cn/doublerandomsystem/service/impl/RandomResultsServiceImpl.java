@@ -10,7 +10,6 @@ import www.susing.cn.doublerandomsystem.service.IRandomResultsService;
 import javax.annotation.Resource;
 import java.util.List;
 @Service
-@Transactional(isolation = Isolation.DEFAULT, propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
 public class RandomResultsServiceImpl implements IRandomResultsService {
     @Resource
     private RandomResultsBeanMapper randomResultsBeanMapper;

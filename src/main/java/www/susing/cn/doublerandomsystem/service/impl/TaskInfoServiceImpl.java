@@ -11,7 +11,6 @@ import javax.annotation.Resource;
 import java.util.Date;
 import java.util.UUID;
 @Service
-@Transactional(isolation = Isolation.DEFAULT, propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
 public class TaskInfoServiceImpl implements ITaskInfoService {
     @Resource
     private TaskInfoBeanMapper taskInfoBeanMapper;

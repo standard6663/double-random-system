@@ -1,4 +1,4 @@
-package www.susing.cn.doublerandomsystem.Controller;
+package www.susing.cn.doublerandomsystem.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,6 +28,12 @@ public class TestController {
     @RequestMapping("/testXzqh")
     public Object testXzqh(){
         return mDxzqhBeanMapper.selectAll();
+    }
+
+    @ResponseBody
+    @RequestMapping("/testXzqh1")
+    public Object testXzqh1(){
+        return mDxzqhBeanMapper.selectByXzquhId("420000");
     }
 
     @ResponseBody

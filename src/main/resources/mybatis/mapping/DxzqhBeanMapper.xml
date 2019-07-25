@@ -15,6 +15,7 @@
         from D_XZQH
     </select>
 
+
     <sql id="Base_Column_List">
         ID, XZQH_FDM, XZQH_MC, XZQH_JD, XZQH_WD
     </sql>
@@ -98,6 +99,8 @@
             XZQH_WD  = #{xzqhWd,jdbcType=VARCHAR}
         where ID = #{id,jdbcType=VARCHAR}
     </update>
+
+
     <select id="selectByXzquhId" parameterType="java.lang.String" resultMap="BaseResultMap">
         select  ID , XZQH_MC  from D_XZQH
         where XZQH_FDM = #{xzqhId,jdbcType=VARCHAR} or ID = #{xzqhId,jdbcType=VARCHAR} order by ID

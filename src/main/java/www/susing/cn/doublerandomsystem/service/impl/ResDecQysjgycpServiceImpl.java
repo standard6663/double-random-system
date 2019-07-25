@@ -10,7 +10,6 @@ import www.susing.cn.doublerandomsystem.model.mapper.pqc.ResDecQysjgycpBeanMappe
 import javax.annotation.Resource;
 
 @Service
-@Transactional(isolation = Isolation.DEFAULT, propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
 public class ResDecQysjgycpServiceImpl  implements IResDecQysjgycpService{
     @Resource
     private ResDecQysjgycpBeanMapper resDecQysjgycpBeanMapper;

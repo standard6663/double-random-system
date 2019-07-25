@@ -22,4 +22,6 @@ public interface DxzqhBeanMapper {
     List<DxzqhBean> selectAll();
 
     List<DxzqhBean> selectByXzquhId(String xzqhId);
+
+    List<DxzqhBean> selectByXzquhIdNew(String xzqhId);
 }

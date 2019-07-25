@@ -1,4 +1,4 @@
-package www.susing.cn.doublerandomsystem.Controller;
+package www.susing.cn.doublerandomsystem.controller;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
