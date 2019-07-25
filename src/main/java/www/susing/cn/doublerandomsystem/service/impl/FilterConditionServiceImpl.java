@@ -12,6 +12,8 @@ import www.susing.cn.doublerandomsystem.util.DateUtil;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.UUID;
+
 @Service
 public class FilterConditionServiceImpl implements IFilterConditionService {
     @Resource
@@ -29,6 +31,7 @@ public class FilterConditionServiceImpl implements IFilterConditionService {
     @Override
     public void insert(List<FilterConditionBean> filter,String taskId) {
         filter.forEach(filterConditionBean -> {
+            filterConditionBean.setTaskAreaId(UUID.randomUUID().toString());
             filterConditionBean.setCreateDate(DateUtil.getNowPreciseToSecond());
             filterConditionBean.setTaskId(taskId);
             filterConditionBean.setUsageState((short)1);
