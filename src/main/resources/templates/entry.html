@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <link rel="stylesheet" type="text/css" href="style/main.css" />
+    <script src="./js/jquery-3.4.0.min.js"></script>
+    <script src="./js/echarts.min.js"></script>
+    <script src="./js/anime.min.js"></script>
+    <script src="./js/jquery.nicescroll.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.scroll-area').niceScroll();
+            $('.initial-list').niceScroll({
+                autohidemode: "hidden",
+            });
+        });
+        $(document).keydown(function(event){
+            if(event.keyCode == 32){
+                window.location.href="dataFlowIn.html";
+            }
+        });
+
+    </script>
+    <title>entry</title>
+</head>
+
+<body>
+    <div class="page">
+        <div class="header">
+            <div class="left-area"></div>
+            <div class="title">行政监督检查工作台</div>
+            <div class="right-area">
+                <div class="action-area">
+                    <div class="agency">湖北省市场监督管理局</div>
+                    <div class="dropdown">
+                        <div onclick="dropdown()" class="trigger">证后监督检查双随机</div>
+                        <div onclick="change()" class="option" style="opacity: 0;">证后监督检查双随机</div>
+                        <div class="option" style="opacity: 0;">产品质量监督抽查</div>
+                        <div class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab">
+            <div class="left-holder"></div>
+            <div class="tab-bar">
+                <div class="tab-item current">源数据选择</div>
+                <div class="tab-item">随机条件设置</div>
+                <div class="tab-item">随机结果</div>
+            </div>
+            <div class="right-holder"></div>
+        </div>
+        <div class="data-source-viewer">
+            <div class="map-container" id="mapContainer"></div>
+            <div class="panel region-selection">
+                <div class="top"></div>
+                <div class="center"></div>
+                <div class="bottom"></div>
+                <div class="panel-title">地区选择</div>
+                <table class="region-all-in">
+                    <tr>
+                        <td class="checkbox-grid"><label class="checkbox"><input type="checkbox" id="allQh" name="allQh" checked="checked"/></label></td>
+                        <td>选择全省</td>
+                        <td class="count-grid">1465</td>
+                    </tr>
+                </table>
+                <div class="scroll-area">
+                    <table class="region-list">
+                        <tr>
+                            <td class="checkbox-grid"><label class="checkbox"><input type="checkbox" name="qh" id="武汉市" checked="checked"/></label></td>
+
+                            <td>武汉市</td>
+                            <td class="count-grid">464</td>
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+            <div class="action">
+                <div class="start" onclick="window.location.href='randomConditionSetting.html'">检查范围设置</div>
+            </div>
+            <div class="panel product-category">
+                <div class="top"></div>
+                <div class="center"></div>
+                <div class="bottom"></div>
+                <div class="panel-title">检验检测机构分类</div>
+                <div class="initial-list">
+                    <div class="initial-item empty">A</div>
+                    <div class="initial-item empty">B</div>
+                    <div class="initial-item" onclick="scrollfl('C')">C</div>
+                    <div class="initial-item" onclick="scrollfl('D')">D</div>
+                    <div class="initial-item empty" >E</div>
+                    <div class="initial-item" onclick="scrollfl('F')">F</div>
+                    <div class="initial-item" onclick="scrollfl('G')">G</div>
+                    <div class="initial-item" onclick="scrollfl('H')">H</div>
+                    <div class="initial-item empty">I</div>
+                    <div class="initial-item" onclick="scrollfl('J')">J</div>
+                    <div class="initial-item empty">K</div>
+                    <div class="initial-item empty">L</div>
+                    <div class="initial-item empty">M</div>
+                    <div class="initial-item" onclick="scrollfl('N')">N</div>
+                    <div class="initial-item empty">O</div>
+                    <div class="initial-item empty">P</div>
+                    <div class="initial-item" onclick="scrollfl('Q')">Q</div>
+                    <div class="initial-item empty">R</div>
+                    <div class="initial-item" onclick="scrollfl('S')">S</div>
+                    <div class="initial-item empty">T</div>
+                    <div class="initial-item empty">U</div>
+                    <div class="initial-item empty">V</div>
+                    <div class="initial-item" onclick="scrollfl('W')">W</div>
+                    <div class="initial-item empty">X</div>
+                    <div class="initial-item" onclick="scrollfl('Y')">Y</div>
+                    <div class="initial-item" onclick="scrollfl('Z')">Z</div>
+                </div>
+                <div id="gycpfl" class="scroll-area">
+                    <div id="A">
+                    </div>
+                    <div id="B">
+                    </div>
+                    <div class="initial-grid" id="C">
+                        <div class="initial">C</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>采矿冶金</td>
+                                <td class="count-grid">15</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="initial-grid" id="D">
+                        <div class="initial">D</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>电子信息</td>
+                                <td class="count-grid">5</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="E">
+                    </div>
+                    <div class="initial-grid" id="F">
+                        <div class="initial">F</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>纺织服装</td>
+                                <td class="count-grid">9</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="initial-grid" id="G">
+                        <div class="initial">G</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>公安刑事技术</td>
+                                <td class="count-grid">86</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="initial-grid" id="H">
+                        <div class="initial">H</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>环境与环保</td>
+                                <td class="count-grid">155</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>化工</td>
+                                <td class="count-grid">5</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="I">
+                    </div>
+                    <div class="initial-grid" id="J">
+                        <div class="initial">J</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>建筑工程</td>
+                                <td class="count-grid">324</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>建材</td>
+                                <td class="count-grid">7</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>机动车安检</td>
+                                <td class="count-grid">229</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>机械</td>
+                                <td class="count-grid">28</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="K">
+                    </div>
+                    <div id="L">
+                    </div>
+                    <div id="M">
+                    </div>
+                    <div class="initial-grid" id="N">
+                        <div class="initial">N</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>农牧渔业</td>
+                                <td class="count-grid">23</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>能源</td>
+                                <td class="count-grid">175</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="O">
+                    </div>
+                    <div id="P">
+                    </div>
+                    <div class="initial-grid" id="Q">
+                        <div class="initial">Q</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>轻工</td>
+                                <td class="count-grid">3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>其他</td>
+                                <td class="count-grid">30</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="R">
+                    </div>
+                    <div class="initial-grid" id="S">
+                        <div class="initial">S</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>食品</td>
+                                <td class="count-grid">152</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>司法鉴定</td>
+                                <td class="count-grid">4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>水质</td>
+                                <td class="count-grid">12</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>生物安全</td>
+                                <td class="count-grid">0</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="T">
+                    </div>
+                    <div id="U">
+                    </div>
+                    <div id="V">
+                    </div>
+                    <div class="initial-grid" id="W">
+                        <div class="initial">W</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>卫生计生</td>
+                                <td class="count-grid">25</td>
+                            </tr>
+
+                        </table>
+                    </div>
+                    <div id="X">
+                    </div>
+                    <div class="initial-grid" id="Y">
+                        <div class="initial">Y</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>医疗器械</td>
+                                <td class="count-grid">1</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>医学</td>
+                                <td class="count-grid">1</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="initial-grid" id="Z">
+                        <div class="initial">Z</div>
+                        <table class="category-list">
+                            <tr>
+                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
+                                <td>综合</td>
+                                <td class="count-grid">13</td>
+                            </tr>
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./js/map.js"></script>
+    <script>
+        // 处理点击事件
+        myChart.on('click', function (params) {
+            var qy = document.getElementById(params.name);
+            if(qy.checked){
+                qy.checked=false;
+                $("#allQh").prop("checked",false);
+            }else{
+                qy.checked=true;
+            }
+        });
+
+        $("#allQh").click(function(){
+            if($("#allQh").prop("checked")){
+                $("input[name='qh']").prop("checked",true);
+            }else{
+                $("input[name='qh']").prop("checked",false);
+            }
+            setQhOption();
+        })
+
+        $("input[name='qh']").click(function () {
+            setQhOption();
+        })
+
+        function setQhOption(){
+            var data = [];
+            $("input[name='qh']:checked").each(function () {
+                var obj = {
+                    name:this.id,
+                    selected:true
+                }
+                data.push(obj);
+            });
+            myChart.setOption({
+                series: [{ //绘制地图
+                    data: data
+                }]
+            });
+        }
+
+        function scrollfl(alphabet){
+            var obj = document.getElementById(alphabet);
+            document.getElementById("gycpfl").scrollTop = obj.offsetTop;
+        }
+    </script>
+    <script>
+        var isClose = true;
+
+        function dropdown() {
+            if (isClose) {
+                anime({
+                    targets: '.dropdown .option',
+                    translateY: anime.stagger(42, {
+                        start: 12
+                    }),
+                    opacity: [0, 1],
+                    delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+                });
+            } else {
+                anime({
+                    targets: '.dropdown .option',
+                    translateY: anime.stagger(-42),
+                    opacity: [1, 0],
+                    delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+                });
+            }
+            isClose = !isClose;
+        }
+    </script>
+
+    <script>
+        // <![CDATA[
+        var numberAnime = [];
+
+        function play() {
+            alert("1");
+            for (var i = 0; i < numberAnime.length; i++) {
+                numberAnime[i].restart();
+            }
+        }
+
+        var list = document.getElementById('list');
+
+        function timedCount() {
+            var item = document.createElement('li');
+            // 创建内部信息  标题+数量
+            var ttSpan = document.createElement('span');
+            ttSpan.innerText = "我手机犯得（" + index + "）";
+            ttSpan.innerText = 0;
+            var animation = anime({
+                targets: ttSpan,
+                innerHTML: ["我手机犯得（" + 0 + "）", "我得（" + 200 * index + "）"],
+                easing: 'linear',
+                round: 1, // Will round the animated value to 1 decimal
+                duration: 200 * index * 5,
+            });
+
+            numberAnime.push(animation);
+
+            item.appendChild(ttSpan);
+            item.id = 'li-' + index;
+            list.appendChild(item);
+            // 控制延时时间  模拟重力加速度
+            var time = 200 - index * 20;
+            time = time <= 30 ? 30 : time;
+            anime({
+                targets: item,
+                translateY: [-50, 0], // from 100 to 250
+                duration: time,
+                opacity: [0, 1],
+                easing: 'linear'
+            })
+            setTimeout("timedCount()", time)
+        }
+       // ]]>
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="style/main.css" />
+    <script src="./js/jquery-3.4.0.min.js"></script>
+    <script src="./js/echarts.min.js"></script>
+    <script src="./js/jquery.nicescroll.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.random-result-displayer').niceScroll({
+                horizrailenabled: false,
+            });
+
+            $.ajax({
+                url: "./json/qyAndZj.json",
+                success: function (data) {
+                    var QY_ZJ = data.QY_ZJ;
+                    var html = "";
+                    for( var i = 0 ; i < QY_ZJ.length ; i++ ){
+                        html += "<div class=\"result-group\">";
+                        html += "<div class=\"result-card\">";
+                        html += "<div class=\"bg\">";
+                        html += "<div class=\"grid-1\"></div>";
+                        html += "<div class=\"grid-2\"></div>";
+                        html += "<div class=\"grid-3\"></div>";
+                        html += "<div class=\"grid-4\"></div>";
+                        html += "<div class=\"grid-5\"></div>";
+                        html += "<div class=\"grid-6\"></div>";
+                        html += "<div class=\"grid-7\"></div>";
+                        html += "<div class=\"grid-8\"></div>";
+                        html += "<div class=\"grid-9\"></div>";
+                        html += "</div>";
+                        html += "<div class=\"list\">";
+                        var QY = QY_ZJ[i].QY;
+                        for( var j = 0 ; j < QY.length ; j++ ){
+                            html += "<div class=\"company\">"+QY[j].LABORANAME+"</div>";
+                        }
+                        html += "</div>";
+                        html += "</div>";
+                        html += "<div class=\"line\"></div>";
+                        html += "<div class=\"result-card\">";
+                        html += "<div class=\"bg\">";
+                        html += "<div class=\"grid-1\"></div>";
+                        html += "<div class=\"grid-2\"></div>";
+                        html += "<div class=\"grid-3\"></div>";
+                        html += "<div class=\"grid-4\"></div>";
+                        html += "<div class=\"grid-5\"></div>";
+                        html += "<div class=\"grid-6\"></div>";
+                        html += "<div class=\"grid-7\"></div>";
+                        html += "<div class=\"grid-8\"></div>";
+                        html += "<div class=\"grid-9\"></div>";
+                        html += "</div>";
+                        html += "<div class=\"list\">";
+                        var ZJ = QY_ZJ[i].ZJ;
+                        for( var k = 0 ; k < ZJ.length ; k++ ){
+                            html += "<div class=\"expert\">"+ZJ[k].ZJ_NAME+"</div>";
+                        }
+                        html += "</div>";
+                        html += "</div>";
+                        html += "</div>";
+                    }
+                    $("#result").append(html);
+                }
+            });
+        });
+    </script>
+    <title>entry</title>
+</head>
+
+<body>
+    <div class="page">
+        <div class="header">
+            <div class="left-area"></div>
+            <div class="title">行政监督检查工作台</div>
+            <div class="right-area"></div>
+        </div>
+
+        <div class="tab">
+            <div class="left-holder"></div>
+            <div class="tab-bar">
+                <a href="entry.html" class="tab-item">源数据选择</a>
+                <a href="entry.html" class="tab-item">源数据选择</a>
+                <a href="dataRandom.html" class="tab-item current">随机结果</a>
+            </div>
+            <div class="right-holder"></div>
+        </div>
+        <div class="random-result-displayer" id="result">
+            <!--<div class="result-group">
+                <div class="result-card">
+                        <div class="bg">
+                                <div class="grid-1"></div>
+                                <div class="grid-2"></div>
+                                <div class="grid-3"></div>
+                                <div class="grid-4"></div>
+                                <div class="grid-5"></div>
+                                <div class="grid-6"></div>
+                                <div class="grid-7"></div>
+                                <div class="grid-8"></div>
+                                <div class="grid-9"></div>
+                            </div>
+                            <div class="list">
+                                <div class="company">公司名称</div>
+                                <div class="company">公司名称公司名称公司名称</div>
+                                <div class="company">公司名称公司名称</div>
+                                <div class="company">公司名称</div>
+                                <div class="company">公司名称</div>
+                                <div class="company">公司名称</div>
+                                <div class="company">公司名称</div>
+                                <div class="company">公司名称</div>
+                            </div>
+                </div>
+                <div class="line"></div>
+                <div class="result-card">
+                        <div class="bg">
+                                <div class="grid-1"></div>
+                                <div class="grid-2"></div>
+                                <div class="grid-3"></div>
+                                <div class="grid-4"></div>
+                                <div class="grid-5"></div>
+                                <div class="grid-6"></div>
+                                <div class="grid-7"></div>
+                                <div class="grid-8"></div>
+                                <div class="grid-9"></div>
+                            </div>
+                            <div class="list">
+                                <div class="expert">专家名</div>
+                                <div class="expert">专家</div>
+                                <div class="expert">专家</div>
+                            </div>
+                </div>
+            </div>-->
+        </div>
+    </div>
+    </div>
+</body>
+
+</html>

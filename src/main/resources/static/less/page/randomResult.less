@@ -1,0 +1,582 @@
+.random-result-viewer {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+
+    .company-list {
+        .list-title {
+            text-align: center;
+            font-size: 20px;
+            line-height: 56px;
+            color: @fontColor;
+            font-weight: bold;
+        }
+
+        .company-item {
+            background-image: url(../images/company.png);
+            width: 270px;
+            height: 32px;
+            text-align: center;
+            line-height: 32px;
+            color: @fontColor;
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            position: relative;
+            &.disappear {
+                position: absolute;
+                opacity: 0;
+                top: 50%;
+                left: 50%;
+            }
+        }
+    }
+
+    .expert-list {
+        .list-title {
+            text-align: center;
+            font-size: 20px;
+            line-height: 56px;
+            color: @fontColor;
+            font-weight: bold;
+        }
+
+        .expert-item {
+            text-align: center;
+            background-image: url(../images/expert.png);
+            width: 150px;
+            height: 32px;
+            text-align: center;
+            line-height: 32px;
+            color: @fontColor;
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            &.disappear {
+                opacity: 0;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+            }
+        }
+    }
+
+    .map-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+    }
+
+    @keyframes x11 {
+        0% {
+            transform: translate(430px, 147px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x3 {
+        0% {
+            transform: translate(723px, 302px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x7 {
+        0% {
+            transform: translate(1030px, 261px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x13 {
+        0% {
+            transform: translate(345px, 387px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x15 {
+        0% {
+            transform: translate(113px, 105px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x17 {
+        0% {
+            transform: translate(514px, 207px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x21 {
+        0% {
+            transform: translate(280px, 180px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x8 {
+        0% {
+            transform: translate(304px, 209px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x2 {
+        0% {
+            transform: translate(-389px, 160px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x8 {
+        0% {
+            transform: translate(-585px, 458px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x12 {
+        0% {
+            transform: translate(-620px, 474px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x14 {
+        0% {
+            transform: translate(-241px, 260px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x18 {
+        0% {
+            transform: translate(-781px, 325px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x22 {
+        0% {
+            transform: translate(-884px, 229px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes x5 {
+        0% {
+            transform: translate(884px, 229px);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes d9 {
+        0% {
+            margin-left: 100px;
+            margin-top: -20px;
+            opacity: 0;
+        }
+
+        10% {
+            margin-left: 100px;
+            margin-top: -20px;
+            opacity: 1;
+        }
+
+        100% {
+            margin-left: 100px;
+            margin-top: -20px;
+            opacity: 0;
+        }
+    }
+
+    @keyframes d11 {
+        0% {
+            margin-left: 300px;
+            margin-top: -90px;
+            opacity: 0;
+        }
+
+        10% {
+            margin-left: 300px;
+            margin-top: -90px;
+            opacity: 1;
+        }
+
+        100% {
+            margin-left: 300px;
+            margin-top: -90px;
+            opacity: 0;
+        }
+    }
+
+    @keyframes d19 {
+        0% {
+            margin-left: 100px;
+            margin-top: -220px;
+            opacity: 0;
+        }
+
+        10% {
+            margin-left: 100px;
+            margin-top: -220px;
+            opacity: 1;
+        }
+
+        100% {
+            margin-left: 100px;
+            margin-top: -220px;
+            opacity: 0;
+        }
+    }
+    @keyframes d1 {
+        0% {
+            margin-left: -200px;
+            margin-top: 90px;
+            opacity: 0;
+        }
+
+        10% {
+            margin-left: -200px;
+            margin-top: 90px;
+            opacity: 1;
+        }
+
+        100% {
+            margin-left: -200px;
+            margin-top: 90px;
+            opacity: 0;
+        }
+    }
+    @keyframes d4 {
+        0% {
+            margin-left: 50px;
+            margin-top: 200px;
+            opacity: 0;
+        }
+
+        10% {
+            margin-left: 50px;
+            margin-top: 200px;
+            opacity: 1;
+        }
+
+        100% {
+            margin-left: 50px;
+            margin-top: 200px;
+            opacity: 0;
+        }
+    }
+
+    @keyframes d6 {
+        0% {
+            margin-left: -200px;
+            margin-top: -200px;
+            opacity: 0;
+        }
+
+        10% {
+            margin-left: -200px;
+            margin-top: -200px;
+            opacity: 1;
+        }
+
+        100% {
+            margin-left: -200px;
+            margin-top: -200px;
+            opacity: 0;
+        }
+    }
+
+    @keyframes d10 {
+        0% {
+            margin-left: 20px;
+            margin-top: -160px;
+            opacity: 0;
+        }
+
+        10% {
+            margin-left: 20px;
+            margin-top: -160px;
+            opacity: 1;
+        }
+
+        100% {
+            margin-left: 20px;
+            margin-top: -160px;
+            opacity: 0;
+        }
+    }
+
+    @keyframes d16 {
+        0% {
+            margin-left: 160px;
+            margin-top: -160px;
+            opacity: 0;
+        }
+
+        10% {
+            margin-left: 160px;
+            margin-top: -160px;
+            opacity: 1;
+        }
+
+        100% {
+            margin-left: 160px;
+            margin-top: -160px;
+            opacity: 0;
+        }
+    }
+
+    @keyframes d20 {
+        0% {
+            margin-left: 300px;
+            margin-top: 120px;
+            opacity: 0;
+        }
+
+        10% {
+            margin-left: 300px;
+            margin-top: 120px;
+            opacity: 1;
+        }
+
+        100% {
+            margin-left: 300px;
+            margin-top: 120px;
+            opacity: 0;
+        }
+    }
+
+    .d1 {
+        animation: d1 .5s ease-in;
+    }
+
+    .trans-3 {
+        animation: x3 .5s ease-in .4s;
+    }
+    .trans-5 {
+        animation: x5 .5s ease-in .8s;
+    }
+
+    .trans-7 {
+        animation: x7 .5s ease-in 1.2s;
+    }
+
+    .trans-13 {
+        animation: x13 .5s ease-in 2.4s;
+    }
+
+    .trans-15 {
+        animation: x15 .5s ease-in 2.8s;
+    }
+
+    .trans-17 {
+        animation: x17 .5s ease-in 3.2s;
+    }
+
+    .trans-21 {
+        animation: x21 .5s ease-in 4s;
+    }
+
+    .trans-2 {
+        animation: x2 .5s ease-in .2s;
+    }
+
+    .trans-8 {
+        animation: x8 .5s ease-in 1.4s;
+    }
+
+    .trans-12 {
+        animation: x12 .5s ease-in 2.2s;
+    }
+
+    .trans-14 {
+        animation: x14 .5s ease-in 2.6s;
+    }
+
+    .trans-18 {
+        animation: x18 .5s ease-in 3.4s;
+    }
+
+    .trans-22 {
+        animation: x22 .5s ease-in 4.2s;
+    }
+
+
+    .d9 {
+        animation: d9 .5s ease-in 1.6s;
+    }
+
+    .trans-11 {
+        animation: x11 .5s ease-in 2s;
+    }
+
+    .d19 {
+        animation: d9 .5s ease-in 3.6s;
+    }
+
+    .d4 {
+        animation: d4 .5s ease-in .6s;
+    }
+
+    .d6 {
+        animation: d6 .5s ease-in 1s;
+    }
+
+    .d10 {
+        animation: d10 .5s ease-in 1.8s;
+    }
+
+    .d16 {
+        animation: d16 .5s ease-in 3s;
+    }
+
+    .d20 {
+        animation: d20 .5s ease-in 3.8s;
+    }
+}

@@ -1,0 +1,150 @@
+@import "../base/element.less";
+@import "../base/mixin.less";
+@import "../base/variables.less";
+
+.page {
+    width: 100%;
+    height: 100%;
+    background-image: url(../images/bgp.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .video-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+        z-index: 1;
+
+        .video {
+            width: 100%;
+            height: auto;
+            animation: video 3s ease-in;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes video {
+            0% {
+                opacity: 0;
+            }
+    
+            10% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+    }
+
+    .header {
+        padding-top: 12px;
+        display: flex;
+        position: relative;
+        z-index: 2;
+        .left-area,
+        .right-area {
+            flex: 1;
+            height: 92px;
+            background-image: url(../images/header-bg.png);
+            background-repeat: repeat no-repeat;
+        }
+
+        .title {
+            width: 840px;
+            height: 92px;
+            background-image: url(../images/title.png);
+            background-repeat: no-repeat;
+        }
+    }
+
+    .tab {
+        margin: 2px 50px 0 50px;
+        display: flex;
+
+        .left-holder {
+            margin-top: 13px;
+            flex: 1;
+            height: 7px;
+            position: relative;
+            background-image: url(../images/line-center.png);
+            background-repeat: repeat no-repeat;
+
+            &:before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -20px;
+                width: 20px;
+                height: 7px;
+                background-image: url(../images/line-left.png);
+                background-repeat: no-repeat;
+            }
+
+        }
+
+        .right-holder {
+            margin-top: 13px;
+            flex: 1;
+            height: 7px;
+            position: relative;
+            background-image: url(../images/line-center.png);
+            background-repeat: repeat no-repeat;
+
+            &:before {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: -20px;
+                width: 20px;
+                height: 7px;
+                background-image: url(../images/line-right.png);
+                background-repeat: no-repeat;
+            }
+
+        }
+
+        .tab-bar {
+            position: relative;
+            z-index: 2;
+            width: 428px;
+            height: 50px;
+            margin: 0 auto;
+            background-image: url(../images/tab-bar.png);
+            background-repeat: no-repeat;
+            .float-clear();
+
+            .tab-item {
+                cursor: pointer;
+                float: left;
+                color: #136c84;
+                font-size: 15px;
+                line-height: 44px;
+                width: 140px;
+                text-align: center;
+                transition: color .2s;
+                margin-left: 2px;
+
+                .highlight() {
+                    color: @fontColor;
+                }
+
+                &.current {
+                    .highlight();
+                }
+
+                &:hover {
+                    .highlight();
+                }
+            }
+        }
+    }
+}

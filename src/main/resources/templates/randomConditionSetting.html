@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="style/main.css" />
+    <script src="./js/jquery-3.4.0.min.js"></script>
+    <script src="./js/echarts.min.js"></script>
+    <script src="./js/anime.min.js"></script>
+    <script src="./js/jquery.nicescroll.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.company-list').niceScroll();
+            $('.expert-list').niceScroll();
+        });
+    </script>
+    <title>entry</title>
+</head>
+
+<body>
+    <div class="page">
+        <div class="video-bg">
+            <video src="./video/dataFlowInto.mp4" class="video" autoplay="autoplay"></video>
+        </div>
+        <div class="header">
+            <div class="left-area"></div>
+            <div class="title">行政监督检查工作台</div>
+            <div class="right-area">
+                <div class="action-area">
+                    <div class="agency">湖北省市场监督管理局</div>
+                    <div class="dropdown">
+                        <div onclick="dropdown()" class="trigger">证后监督检查双随机</div>
+                        <a href="" class="option" style="opacity: 0;">按钮</a>
+                        <a href="" class="option" style="opacity: 0;">按钮</a>
+                        <a href="" class="option" style="opacity: 0;">按钮</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab">
+            <div class="left-holder"></div>
+            <div class="tab-bar">
+                <div class="tab-item">源数据选择</div>
+                <div class="tab-item current">随机条件设置</div>
+                <div class="tab-item">随机结果</div>
+            </div>
+            <div class="right-holder"></div>
+        </div>
+        <div class="condition-setting-viewer">
+            <div class="panel company-panel">
+                <div class="background">
+                    <div class="top-left"></div>
+                    <div class="top-center"></div>
+                    <div class="top-right"></div>
+                    <div class="center-left"></div>
+                    <div class="center-center"></div>
+                    <div class="center-right"></div>
+                    <div class="bottom-left"></div>
+                    <div class="bottom-center"></div>
+                    <div class="bottom-right"></div>
+                </div>
+                <div class="panel-title">企&nbsp;业</div>
+                <div class="setting-bar">
+                    <div class="label">随机数量</div>
+                    <input type="text" class="input">
+                    <div class="count">34234家</div>
+                </div>
+                <div class="company-list">
+                    <div class="company-item">
+                        <div class="index">01</div>
+                        <div class="info-area">
+                            <div class="title">武汉数信科技</div>
+                            <div class="code">027-89888888</div>
+                            <div class="address">武汉市洪山区仁和路金地自在城</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel expert-panel">
+                <div class="background">
+                    <div class="top-left"></div>
+                    <div class="top-center"></div>
+                    <div class="top-right"></div>
+                    <div class="center-left"></div>
+                    <div class="center-center"></div>
+                    <div class="center-right"></div>
+                    <div class="bottom-left"></div>
+                    <div class="bottom-center"></div>
+                    <div class="bottom-right"></div>
+                </div>
+                <div class="panel-title">专&nbsp;家</div>
+                <div class="clear-fix" style="clear: both"></div>
+                <div class="setting-bar">
+                    <div class="label">随机数量</div>
+                    <input type="text" class="input">
+                    <div class="count">34234人</div>
+                </div>
+                <div class="expert-list">
+                    <div class="expert-item">
+                        <div class="index">01</div>
+                        <div class="title">产品类型</div>
+                        <div class="info-area">
+                            <div class="name">代用名</div>
+                            <div class="company">产品公司</div>
+                        </div>
+                    </div>
+                    <div class="expert-item">
+                        <div class="index">01</div>
+                        <div class="title">产品类型</div>
+                        <div class="info-area">
+                            <div class="name">代用名</div>
+                            <div class="company">产品公司</div>
+                        </div>
+                    </div><div class="expert-item">
+                        <div class="index">01</div>
+                        <div class="title">产品类型</div>
+                        <div class="info-area">
+                            <div class="name">代用名</div>
+                            <div class="company">产品公司</div>
+                        </div>
+                    </div><div class="expert-item">
+                        <div class="index">01</div>
+                        <div class="title">产品类型</div>
+                        <div class="info-area">
+                            <div class="name">代用名</div>
+                            <div class="company">产品公司</div>
+                        </div>
+                    </div><div class="expert-item">
+                        <div class="index">01</div>
+                        <div class="title">产品类型</div>
+                        <div class="info-area">
+                            <div class="name">代用名</div>
+                            <div class="company">产品公司</div>
+                        </div>
+                    </div><div class="expert-item">
+                        <div class="index">01</div>
+                        <div class="title">产品类型</div>
+                        <div class="info-area">
+                            <div class="name">代用名</div>
+                            <div class="company">产品公司</div>
+                        </div>
+                    </div><div class="expert-item">
+                        <div class="index">01</div>
+                        <div class="title">产品类型</div>
+                        <div class="info-area">
+                            <div class="name">代用名</div>
+                            <div class="company">产品公司</div>
+                        </div>
+                    </div><div class="expert-item">
+                        <div class="index">01</div>
+                        <div class="title">产品类型</div>
+                        <div class="info-area">
+                            <div class="name">代用名</div>
+                            <div class="company">产品公司</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="start" onclick="window.location.href='dataRandom.html'">开始随机抽取</div>
+        </div>
+
+    </div>
+    </div>
+    <script>
+        var isClose = true;
+
+        function dropdown() {
+            if (isClose) {
+                anime({
+                    targets: '.dropdown .option',
+                    translateY: anime.stagger(42, {
+                        start: 12
+                    }),
+                    opacity: [0, 1],
+                    delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+                });
+            } else {
+                anime({
+                    targets: '.dropdown .option',
+                    translateY: anime.stagger(-42),
+                    opacity: [1, 0],
+                    delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+                });
+            }
+            isClose = !isClose;
+        }
+    </script>
+</body>
+
+</html>

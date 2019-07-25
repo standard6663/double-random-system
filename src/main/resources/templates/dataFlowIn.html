@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="style/main.css" />
+    <script src="./js/jquery-3.4.0.min.js"></script>
+    <script src="./js/echarts.min.js"></script>
+    <script src="./js/jquery.nicescroll.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.company-list').niceScroll();
+            $('.expert-list').niceScroll();
+        });
+        function clicked(){
+            var sj = document.getElementById('sj');
+            var video = document.getElementById('movie');
+        if(video.paused){ //如果已暂停则播放
+                sj.innerText="停止随机";
+           video.play(); //播放控制
+        }else{ // 已播放点击则暂停
+                // sj.innerText="开始随机";
+           video.pause(); //暂停控制
+                setTimeout(function(){window.location.href="dataRandom.html";}, 100);
+        }
+            // $(".start").addClass("clicked");
+        }
+        $(document).keydown(function(event){
+            if(event.keyCode == 32){
+                clicked();
+            }
+        });
+    </script>
+    <title>entry</title>
+</head>
+
+<body>
+    <div class="page">
+        <div class="video-bg">
+            <video id="movie" src="./video/dataFlowInto.mp4" class="video" loop="loop"></video>
+        </div>
+        <div class="header">
+            <div class="left-area"></div>
+            <div class="title">行政监督检查工作台</div>
+            <div class="right-area"></div>
+        </div>
+
+        <div class="tab">
+            <div class="left-holder"></div>
+            <div class="tab-bar">
+                <a href="entry.html" class="tab-item current">源数据选择</a>
+                <a href="dataRandom.html" class="tab-item">随机结果</a>
+            </div>
+            <div class="right-holder"></div>
+        </div>
+        <div id="sjdiv" class="data-flow-viewer">
+            <a id="sj" class="start" onclick="clicked()">开始随机</a>
+        </div>
+    </div>
+    </div>
+</body>
+
+</html>
