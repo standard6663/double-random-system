@@ -11,6 +11,7 @@ import www.susing.cn.doublerandomsystem.service.IOrgZjUserService;
 import www.susing.cn.doublerandomsystem.service.IQyEntInfoService;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,16 +36,18 @@ public class DataFlowInController {
      */
     @RequestMapping("/selectQy")
     @ResponseBody
-    private Object selectQy(List<FilterConditionBean> filter){
+    private Object selectQy(HttpServletRequest request){
+        String filter = request.getParameter("filter");
+        List<FilterConditionBean> filterConditionBeanList = JSONObject.parseArray(filter, FilterConditionBean.class);
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         List<String> xzqhIdList=new ArrayList<>();
         List<String> proTypeIdList=new ArrayList<>();
-        filter.forEach(filterConditionBean -> {
-            if(filterConditionBean.getType().equals("1")){
+        filterConditionBeanList.forEach(filterConditionBean -> {
+            if(filterConditionBean.getType()==(short)1){
                 xzqhIdList.add(filterConditionBean.getRelateId());
             }
-            if(filterConditionBean.getType().equals("2")){
+            if(filterConditionBean.getType()==(short)2){
                 proTypeIdList.add(filterConditionBean.getRelateId());
             }
             List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, proTypeIdList);
@@ -61,12 +64,14 @@ public class DataFlowInController {
      */
     @RequestMapping("/selectZj")
     @ResponseBody
-    private Object selectZj(List<FilterConditionBean> filter){
-        ResultBean<JSONObject> result = new ResultBean<>();
+    private Object selectZj(HttpServletRequest request){
+        String filter = request.getParameter("filter");
+        List<FilterConditionBean> filterConditionBeanList = JSONObject.parseArray(filter, FilterConditionBean.class);
+        ResultBean<JSONObject> result = new ResultBean<>();;
         JSONObject data = new JSONObject();
         List<String> proTypeIdList=new ArrayList<>();
-        filter.forEach(filterConditionBean -> {
-            if(filterConditionBean.getType().equals("2")){
+        filterConditionBeanList.forEach(filterConditionBean -> {
+            if(filterConditionBean.getType()==(short)2){
                 proTypeIdList.add(filterConditionBean.getRelateId());
             } });
         List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(proTypeIdList);

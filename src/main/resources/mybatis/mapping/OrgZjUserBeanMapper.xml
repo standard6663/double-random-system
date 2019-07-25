@@ -379,7 +379,7 @@
     FROM
     ORG_ZJ_USER
     WHERE 1=1
-    <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList != ''">
+    <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList.size>0">
       <foreach collection="proTypeInfoBeanIdList" item="item" index="index" open="(" close=")" separator=",">
         or ZJ_PSZYXL LIKE #{item}
       </foreach>

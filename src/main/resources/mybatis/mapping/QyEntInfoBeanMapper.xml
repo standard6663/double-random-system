@@ -947,7 +947,8 @@
     QY_ENT_INFO
     WHERE
     1=1
-    <if test="xzquIdList!=null  ">
+    <if test="xzquIdList!=null and  xzquIdList.size>0 ">
+      AND
       DEC_GXQY IN (
       SELECT
       ID
@@ -964,9 +965,11 @@
         #{item}
       </foreach>
       )
-      AND
+
     </if>
-    <if test="proTypeInfoBeanIdList !=null  ">
+    <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList.size>0">
+      AND
+
       DEC_ZZJGDM IN (
       SELECT
       DEC_ZZJGDM

@@ -1,6 +1,7 @@
 package www.susing.cn.doublerandomsystem.model.mapper.pqc;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 
 import java.util.List;
@@ -19,5 +20,5 @@ public interface OrgZjUserBeanMapper {
 
     int updateByPrimaryKey(OrgZjUserBean record);
 
-    List<OrgZjUserBean> selectOrgZjUserBeanOrderByAndProTypeInfoIdList(List<String> proTypeInfoBeanIdList);
+    List<OrgZjUserBean> selectOrgZjUserBeanOrderByAndProTypeInfoIdList(@Param("proTypeInfoBeanIdList") List<String> proTypeInfoBeanIdList);
 }

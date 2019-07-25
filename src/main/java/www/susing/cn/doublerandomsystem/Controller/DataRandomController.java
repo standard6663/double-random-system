@@ -51,10 +51,10 @@ public class DataRandomController {
         List <String> xzqhIdList=new ArrayList<>();
         List <String> protypeIdList=new ArrayList<>();
         filterConditionBeanList.forEach(filterConditionBean -> {
-            if(filterConditionBean.getType().equals("1")){
+            if(filterConditionBean.getType()==((short)1)){
                 xzqhIdList.add(filterConditionBean.getRelateId());
             }
-            if(filterConditionBean.getType().equals("2")){
+            if(filterConditionBean.getType()==((short)2)){
                 protypeIdList.add(filterConditionBean.getRelateId());
             } });
         List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, protypeIdList);
@@ -75,7 +75,7 @@ public class DataRandomController {
             List <String> protypeIdList=new ArrayList<>();
             List<FilterConditionBean> filterConditionBeanList  =iFilterConditionService.selectByTaskId(taskId);
             filterConditionBeanList.forEach(filterConditionBean -> {
-                if(filterConditionBean.getType().equals("2")){
+                if(filterConditionBean.getType().equals((short)2)){
                     protypeIdList.add(filterConditionBean.getRelateId());
                 } });
             List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
