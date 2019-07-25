@@ -88,6 +88,6 @@
     select
     <include refid="Base_Column_List" />
     from TASK_INFO
-    where ID = #{taskId,jdbcType=VARCHAR}
+    where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </select>
 </mapper>
