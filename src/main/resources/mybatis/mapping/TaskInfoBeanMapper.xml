@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.hbdrs.TaskInfoBeanMapper">
+  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean">
+    <id column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="TASK_NAME" jdbcType="VARCHAR" property="taskName" />
+    <result column="TASK_TYPE" jdbcType="DECIMAL" property="taskType" />
+    <result column="CREATE_DATE" jdbcType="DATE" property="createDate" />
+    <result column="USAGE_STATE" jdbcType="DECIMAL" property="usageState" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    TASK_ID, TASK_NAME, TASK_TYPE, CREATE_DATE, USAGE_STATE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from TASK_INFO
+    where TASK_ID = #{taskId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from TASK_INFO
+    where TASK_ID = #{taskId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean">
+    insert into TASK_INFO (TASK_ID, TASK_NAME, TASK_TYPE, 
+      CREATE_DATE, USAGE_STATE)
+    values (#{taskId,jdbcType=VARCHAR}, #{taskName,jdbcType=VARCHAR}, #{taskType,jdbcType=DECIMAL}, 
+      #{createDate,jdbcType=DATE}, #{usageState,jdbcType=DECIMAL})
+  </insert>
+  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean">
+    insert into TASK_INFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="taskName != null">
+        TASK_NAME,
+      </if>
+      <if test="taskType != null">
+        TASK_TYPE,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="usageState != null">
+        USAGE_STATE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="taskName != null">
+        #{taskName,jdbcType=VARCHAR},
+      </if>
+      <if test="taskType != null">
+        #{taskType,jdbcType=DECIMAL},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=DATE},
+      </if>
+      <if test="usageState != null">
+        #{usageState,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean">
+    update TASK_INFO
+    <set>
+      <if test="taskName != null">
+        TASK_NAME = #{taskName,jdbcType=VARCHAR},
+      </if>
+      <if test="taskType != null">
+        TASK_TYPE = #{taskType,jdbcType=DECIMAL},
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE = #{createDate,jdbcType=DATE},
+      </if>
+      <if test="usageState != null">
+        USAGE_STATE = #{usageState,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where TASK_ID = #{taskId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean">
+    update TASK_INFO
+    set TASK_NAME = #{taskName,jdbcType=VARCHAR},
+      TASK_TYPE = #{taskType,jdbcType=DECIMAL},
+      CREATE_DATE = #{createDate,jdbcType=DATE},
+      USAGE_STATE = #{usageState,jdbcType=DECIMAL}
+    where TASK_ID = #{taskId,jdbcType=VARCHAR}
+  </update>
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://www.mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+	<settings>
+		<setting name="logImpl" value="STDOUT_LOGGING" />
+		<setting name="mapUnderscoreToCamelCase" value="true" />
+		<!-- 懒加载总开关 -->
+		<setting name="lazyLoadingEnabled" value="true" />
+		<!-- 当设置为‘true'的时候，懒加载的对象可能被任何懒属性全部加载。否则，每个属性都按需加载。 -->
+		<setting name="aggressiveLazyLoading" value="false" />
+		<!-- 开启全局缓存 -->
+		<setting name="cacheEnabled" value="true" />
+	</settings>
+	<!--<plugins>
+		<plugin interceptor="com.susing.cn.interceptor.PageInterceptor">
+			<property name="dialect" value="oracle" />
+		</plugin>
+	</plugins>-->
+</configuration>

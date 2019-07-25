@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.hbdrs.FilterConditionBeanMapper">
+  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean">
+    <id column="TASK_AREA_ID" jdbcType="VARCHAR" property="taskAreaId" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="RELATE_ID" jdbcType="VARCHAR" property="relateId" />
+    <result column="TYPE" jdbcType="DECIMAL" property="type" />
+    <result column="CREATE_DATE" jdbcType="DATE" property="createDate" />
+    <result column="USAGE_STATE" jdbcType="DECIMAL" property="usageState" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    TASK_AREA_ID, TASK_ID, RELATE_ID, TYPE, CREATE_DATE, USAGE_STATE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from FILTER_CONDITION
+    where TASK_AREA_ID = #{taskAreaId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from FILTER_CONDITION
+    where TASK_AREA_ID = #{taskAreaId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean">
+    insert into FILTER_CONDITION (TASK_AREA_ID, TASK_ID, RELATE_ID, 
+      TYPE, CREATE_DATE, USAGE_STATE
+      )
+    values (#{taskAreaId,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, #{relateId,jdbcType=VARCHAR}, 
+      #{type,jdbcType=DECIMAL}, #{createDate,jdbcType=DATE}, #{usageState,jdbcType=DECIMAL}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean">
+    insert into FILTER_CONDITION
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="taskAreaId != null">
+        TASK_AREA_ID,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="relateId != null">
+        RELATE_ID,
+      </if>
+      <if test="type != null">
+        TYPE,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="usageState != null">
+        USAGE_STATE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="taskAreaId != null">
+        #{taskAreaId,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="relateId != null">
+        #{relateId,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=DECIMAL},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=DATE},
+      </if>
+      <if test="usageState != null">
+        #{usageState,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean">
+    update FILTER_CONDITION
+    <set>
+      <if test="taskId != null">
+        TASK_ID = #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="relateId != null">
+        RELATE_ID = #{relateId,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        TYPE = #{type,jdbcType=DECIMAL},
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE = #{createDate,jdbcType=DATE},
+      </if>
+      <if test="usageState != null">
+        USAGE_STATE = #{usageState,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where TASK_AREA_ID = #{taskAreaId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean">
+    update FILTER_CONDITION
+    set TASK_ID = #{taskId,jdbcType=VARCHAR},
+      RELATE_ID = #{relateId,jdbcType=VARCHAR},
+      TYPE = #{type,jdbcType=DECIMAL},
+      CREATE_DATE = #{createDate,jdbcType=DATE},
+      USAGE_STATE = #{usageState,jdbcType=DECIMAL}
+    where TASK_AREA_ID = #{taskAreaId,jdbcType=VARCHAR}
+  </update>
+</mapper>

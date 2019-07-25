@@ -1,0 +1,19 @@
+package www.susing.cn.doublerandomsystem.model.mapper.hbdrs;
+
+import org.apache.ibatis.annotations.Mapper;
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
+
+@Mapper
+public interface RandomResultsBeanMapper {
+    int deleteByPrimaryKey(String randomResultId);
+
+    int insert(RandomResultsBean record);
+
+    int insertSelective(RandomResultsBean record);
+
+    RandomResultsBean selectByPrimaryKey(String randomResultId);
+
+    int updateByPrimaryKeySelective(RandomResultsBean record);
+
+    int updateByPrimaryKey(RandomResultsBean record);
+}

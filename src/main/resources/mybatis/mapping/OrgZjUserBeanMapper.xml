@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.pqc.OrgZjUserBeanMapper">
+  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="ZJ_NAME" jdbcType="VARCHAR" property="zjName" />
+    <result column="ZJ_SEX" jdbcType="VARCHAR" property="zjSex" />
+    <result column="ZJ_UNITNAME" jdbcType="VARCHAR" property="zjUnitname" />
+    <result column="ZJ_SJHM" jdbcType="VARCHAR" property="zjSjhm" />
+    <result column="SJ_GDDH" jdbcType="VARCHAR" property="sjGddh" />
+    <result column="SJ_YX" jdbcType="VARCHAR" property="sjYx" />
+    <result column="ZJ_XL" jdbcType="VARCHAR" property="zjXl" />
+    <result column="ZJ_ZY" jdbcType="VARCHAR" property="zjZy" />
+    <result column="ZJ_LY" jdbcType="VARCHAR" property="zjLy" />
+    <result column="ZJ_QY" jdbcType="VARCHAR" property="zjQy" />
+    <result column="ZJ_SSHYXT" jdbcType="VARCHAR" property="zjSshyxt" />
+    <result column="ZJ_GZZT" jdbcType="VARCHAR" property="zjGzzt" />
+    <result column="ZJ_CZ" jdbcType="VARCHAR" property="zjCz" />
+    <result column="ZJ_LXDZ" jdbcType="VARCHAR" property="zjLxdz" />
+    <result column="ZJ_YB" jdbcType="VARCHAR" property="zjYb" />
+    <result column="ZJ_ZC" jdbcType="VARCHAR" property="zjZc" />
+    <result column="ZJ_KPZSH" jdbcType="VARCHAR" property="zjKpzsh" />
+    <result column="ZJ_YXQ" jdbcType="DATE" property="zjYxq" />
+    <result column="ZJ_PSZW" jdbcType="VARCHAR" property="zjPszw" />
+    <result column="ZJ_SXLX" jdbcType="VARCHAR" property="zjSxlx" />
+    <result column="ZJ_CSNY" jdbcType="VARCHAR" property="zjCsny" />
+    <result column="ZJ_PSZZ" jdbcType="VARCHAR" property="zjPszz" />
+    <result column="ORG_ZJLY_ID" jdbcType="VARCHAR" property="orgZjlyId" />
+    <result column="XZQH_DM" jdbcType="VARCHAR" property="xzqhDm" />
+    <result column="LOGIN" jdbcType="VARCHAR" property="login" />
+    <result column="PASSWORD" jdbcType="VARCHAR" property="password" />
+    <result column="ZJ_QH" jdbcType="VARCHAR" property="zjQh" />
+    <result column="LAST_TIME" jdbcType="DATE" property="lastTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, ZJ_NAME, ZJ_SEX, ZJ_UNITNAME, ZJ_SJHM, SJ_GDDH, SJ_YX, ZJ_XL, ZJ_ZY, ZJ_LY, ZJ_QY, 
+    ZJ_SSHYXT, ZJ_GZZT, ZJ_CZ, ZJ_LXDZ, ZJ_YB, ZJ_ZC, ZJ_KPZSH, ZJ_YXQ, ZJ_PSZW, ZJ_SXLX, 
+    ZJ_CSNY, ZJ_PSZZ, ORG_ZJLY_ID, XZQH_DM, LOGIN, PASSWORD, ZJ_QH, LAST_TIME
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from ORG_ZJ_USER
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from ORG_ZJ_USER
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean">
+    insert into ORG_ZJ_USER (ID, ZJ_NAME, ZJ_SEX, 
+      ZJ_UNITNAME, ZJ_SJHM, SJ_GDDH, 
+      SJ_YX, ZJ_XL, ZJ_ZY, ZJ_LY, 
+      ZJ_QY, ZJ_SSHYXT, ZJ_GZZT, 
+      ZJ_CZ, ZJ_LXDZ, ZJ_YB, 
+      ZJ_ZC, ZJ_KPZSH, ZJ_YXQ, 
+      ZJ_PSZW, ZJ_SXLX, ZJ_CSNY, 
+      ZJ_PSZZ, ORG_ZJLY_ID, XZQH_DM, 
+      LOGIN, PASSWORD, ZJ_QH, 
+      LAST_TIME)
+    values (#{id,jdbcType=VARCHAR}, #{zjName,jdbcType=VARCHAR}, #{zjSex,jdbcType=VARCHAR}, 
+      #{zjUnitname,jdbcType=VARCHAR}, #{zjSjhm,jdbcType=VARCHAR}, #{sjGddh,jdbcType=VARCHAR}, 
+      #{sjYx,jdbcType=VARCHAR}, #{zjXl,jdbcType=VARCHAR}, #{zjZy,jdbcType=VARCHAR}, #{zjLy,jdbcType=VARCHAR}, 
+      #{zjQy,jdbcType=VARCHAR}, #{zjSshyxt,jdbcType=VARCHAR}, #{zjGzzt,jdbcType=VARCHAR}, 
+      #{zjCz,jdbcType=VARCHAR}, #{zjLxdz,jdbcType=VARCHAR}, #{zjYb,jdbcType=VARCHAR}, 
+      #{zjZc,jdbcType=VARCHAR}, #{zjKpzsh,jdbcType=VARCHAR}, #{zjYxq,jdbcType=DATE}, 
+      #{zjPszw,jdbcType=VARCHAR}, #{zjSxlx,jdbcType=VARCHAR}, #{zjCsny,jdbcType=VARCHAR}, 
+      #{zjPszz,jdbcType=VARCHAR}, #{orgZjlyId,jdbcType=VARCHAR}, #{xzqhDm,jdbcType=VARCHAR}, 
+      #{login,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR}, #{zjQh,jdbcType=VARCHAR}, 
+      #{lastTime,jdbcType=DATE})
+  </insert>
+  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean">
+    insert into ORG_ZJ_USER
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="zjName != null">
+        ZJ_NAME,
+      </if>
+      <if test="zjSex != null">
+        ZJ_SEX,
+      </if>
+      <if test="zjUnitname != null">
+        ZJ_UNITNAME,
+      </if>
+      <if test="zjSjhm != null">
+        ZJ_SJHM,
+      </if>
+      <if test="sjGddh != null">
+        SJ_GDDH,
+      </if>
+      <if test="sjYx != null">
+        SJ_YX,
+      </if>
+      <if test="zjXl != null">
+        ZJ_XL,
+      </if>
+      <if test="zjZy != null">
+        ZJ_ZY,
+      </if>
+      <if test="zjLy != null">
+        ZJ_LY,
+      </if>
+      <if test="zjQy != null">
+        ZJ_QY,
+      </if>
+      <if test="zjSshyxt != null">
+        ZJ_SSHYXT,
+      </if>
+      <if test="zjGzzt != null">
+        ZJ_GZZT,
+      </if>
+      <if test="zjCz != null">
+        ZJ_CZ,
+      </if>
+      <if test="zjLxdz != null">
+        ZJ_LXDZ,
+      </if>
+      <if test="zjYb != null">
+        ZJ_YB,
+      </if>
+      <if test="zjZc != null">
+        ZJ_ZC,
+      </if>
+      <if test="zjKpzsh != null">
+        ZJ_KPZSH,
+      </if>
+      <if test="zjYxq != null">
+        ZJ_YXQ,
+      </if>
+      <if test="zjPszw != null">
+        ZJ_PSZW,
+      </if>
+      <if test="zjSxlx != null">
+        ZJ_SXLX,
+      </if>
+      <if test="zjCsny != null">
+        ZJ_CSNY,
+      </if>
+      <if test="zjPszz != null">
+        ZJ_PSZZ,
+      </if>
+      <if test="orgZjlyId != null">
+        ORG_ZJLY_ID,
+      </if>
+      <if test="xzqhDm != null">
+        XZQH_DM,
+      </if>
+      <if test="login != null">
+        LOGIN,
+      </if>
+      <if test="password != null">
+        PASSWORD,
+      </if>
+      <if test="zjQh != null">
+        ZJ_QH,
+      </if>
+      <if test="lastTime != null">
+        LAST_TIME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="zjName != null">
+        #{zjName,jdbcType=VARCHAR},
+      </if>
+      <if test="zjSex != null">
+        #{zjSex,jdbcType=VARCHAR},
+      </if>
+      <if test="zjUnitname != null">
+        #{zjUnitname,jdbcType=VARCHAR},
+      </if>
+      <if test="zjSjhm != null">
+        #{zjSjhm,jdbcType=VARCHAR},
+      </if>
+      <if test="sjGddh != null">
+        #{sjGddh,jdbcType=VARCHAR},
+      </if>
+      <if test="sjYx != null">
+        #{sjYx,jdbcType=VARCHAR},
+      </if>
+      <if test="zjXl != null">
+        #{zjXl,jdbcType=VARCHAR},
+      </if>
+      <if test="zjZy != null">
+        #{zjZy,jdbcType=VARCHAR},
+      </if>
+      <if test="zjLy != null">
+        #{zjLy,jdbcType=VARCHAR},
+      </if>
+      <if test="zjQy != null">
+        #{zjQy,jdbcType=VARCHAR},
+      </if>
+      <if test="zjSshyxt != null">
+        #{zjSshyxt,jdbcType=VARCHAR},
+      </if>
+      <if test="zjGzzt != null">
+        #{zjGzzt,jdbcType=VARCHAR},
+      </if>
+      <if test="zjCz != null">
+        #{zjCz,jdbcType=VARCHAR},
+      </if>
+      <if test="zjLxdz != null">
+        #{zjLxdz,jdbcType=VARCHAR},
+      </if>
+      <if test="zjYb != null">
+        #{zjYb,jdbcType=VARCHAR},
+      </if>
+      <if test="zjZc != null">
+        #{zjZc,jdbcType=VARCHAR},
+      </if>
+      <if test="zjKpzsh != null">
+        #{zjKpzsh,jdbcType=VARCHAR},
+      </if>
+      <if test="zjYxq != null">
+        #{zjYxq,jdbcType=DATE},
+      </if>
+      <if test="zjPszw != null">
+        #{zjPszw,jdbcType=VARCHAR},
+      </if>
+      <if test="zjSxlx != null">
+        #{zjSxlx,jdbcType=VARCHAR},
+      </if>
+      <if test="zjCsny != null">
+        #{zjCsny,jdbcType=VARCHAR},
+      </if>
+      <if test="zjPszz != null">
+        #{zjPszz,jdbcType=VARCHAR},
+      </if>
+      <if test="orgZjlyId != null">
+        #{orgZjlyId,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqhDm != null">
+        #{xzqhDm,jdbcType=VARCHAR},
+      </if>
+      <if test="login != null">
+        #{login,jdbcType=VARCHAR},
+      </if>
+      <if test="password != null">
+        #{password,jdbcType=VARCHAR},
+      </if>
+      <if test="zjQh != null">
+        #{zjQh,jdbcType=VARCHAR},
+      </if>
+      <if test="lastTime != null">
+        #{lastTime,jdbcType=DATE},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean">
+    update ORG_ZJ_USER
+    <set>
+      <if test="zjName != null">
+        ZJ_NAME = #{zjName,jdbcType=VARCHAR},
+      </if>
+      <if test="zjSex != null">
+        ZJ_SEX = #{zjSex,jdbcType=VARCHAR},
+      </if>
+      <if test="zjUnitname != null">
+        ZJ_UNITNAME = #{zjUnitname,jdbcType=VARCHAR},
+      </if>
+      <if test="zjSjhm != null">
+        ZJ_SJHM = #{zjSjhm,jdbcType=VARCHAR},
+      </if>
+      <if test="sjGddh != null">
+        SJ_GDDH = #{sjGddh,jdbcType=VARCHAR},
+      </if>
+      <if test="sjYx != null">
+        SJ_YX = #{sjYx,jdbcType=VARCHAR},
+      </if>
+      <if test="zjXl != null">
+        ZJ_XL = #{zjXl,jdbcType=VARCHAR},
+      </if>
+      <if test="zjZy != null">
+        ZJ_ZY = #{zjZy,jdbcType=VARCHAR},
+      </if>
+      <if test="zjLy != null">
+        ZJ_LY = #{zjLy,jdbcType=VARCHAR},
+      </if>
+      <if test="zjQy != null">
+        ZJ_QY = #{zjQy,jdbcType=VARCHAR},
+      </if>
+      <if test="zjSshyxt != null">
+        ZJ_SSHYXT = #{zjSshyxt,jdbcType=VARCHAR},
+      </if>
+      <if test="zjGzzt != null">
+        ZJ_GZZT = #{zjGzzt,jdbcType=VARCHAR},
+      </if>
+      <if test="zjCz != null">
+        ZJ_CZ = #{zjCz,jdbcType=VARCHAR},
+      </if>
+      <if test="zjLxdz != null">
+        ZJ_LXDZ = #{zjLxdz,jdbcType=VARCHAR},
+      </if>
+      <if test="zjYb != null">
+        ZJ_YB = #{zjYb,jdbcType=VARCHAR},
+      </if>
+      <if test="zjZc != null">
+        ZJ_ZC = #{zjZc,jdbcType=VARCHAR},
+      </if>
+      <if test="zjKpzsh != null">
+        ZJ_KPZSH = #{zjKpzsh,jdbcType=VARCHAR},
+      </if>
+      <if test="zjYxq != null">
+        ZJ_YXQ = #{zjYxq,jdbcType=DATE},
+      </if>
+      <if test="zjPszw != null">
+        ZJ_PSZW = #{zjPszw,jdbcType=VARCHAR},
+      </if>
+      <if test="zjSxlx != null">
+        ZJ_SXLX = #{zjSxlx,jdbcType=VARCHAR},
+      </if>
+      <if test="zjCsny != null">
+        ZJ_CSNY = #{zjCsny,jdbcType=VARCHAR},
+      </if>
+      <if test="zjPszz != null">
+        ZJ_PSZZ = #{zjPszz,jdbcType=VARCHAR},
+      </if>
+      <if test="orgZjlyId != null">
+        ORG_ZJLY_ID = #{orgZjlyId,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqhDm != null">
+        XZQH_DM = #{xzqhDm,jdbcType=VARCHAR},
+      </if>
+      <if test="login != null">
+        LOGIN = #{login,jdbcType=VARCHAR},
+      </if>
+      <if test="password != null">
+        PASSWORD = #{password,jdbcType=VARCHAR},
+      </if>
+      <if test="zjQh != null">
+        ZJ_QH = #{zjQh,jdbcType=VARCHAR},
+      </if>
+      <if test="lastTime != null">
+        LAST_TIME = #{lastTime,jdbcType=DATE},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean">
+    update ORG_ZJ_USER
+    set ZJ_NAME = #{zjName,jdbcType=VARCHAR},
+      ZJ_SEX = #{zjSex,jdbcType=VARCHAR},
+      ZJ_UNITNAME = #{zjUnitname,jdbcType=VARCHAR},
+      ZJ_SJHM = #{zjSjhm,jdbcType=VARCHAR},
+      SJ_GDDH = #{sjGddh,jdbcType=VARCHAR},
+      SJ_YX = #{sjYx,jdbcType=VARCHAR},
+      ZJ_XL = #{zjXl,jdbcType=VARCHAR},
+      ZJ_ZY = #{zjZy,jdbcType=VARCHAR},
+      ZJ_LY = #{zjLy,jdbcType=VARCHAR},
+      ZJ_QY = #{zjQy,jdbcType=VARCHAR},
+      ZJ_SSHYXT = #{zjSshyxt,jdbcType=VARCHAR},
+      ZJ_GZZT = #{zjGzzt,jdbcType=VARCHAR},
+      ZJ_CZ = #{zjCz,jdbcType=VARCHAR},
+      ZJ_LXDZ = #{zjLxdz,jdbcType=VARCHAR},
+      ZJ_YB = #{zjYb,jdbcType=VARCHAR},
+      ZJ_ZC = #{zjZc,jdbcType=VARCHAR},
+      ZJ_KPZSH = #{zjKpzsh,jdbcType=VARCHAR},
+      ZJ_YXQ = #{zjYxq,jdbcType=DATE},
+      ZJ_PSZW = #{zjPszw,jdbcType=VARCHAR},
+      ZJ_SXLX = #{zjSxlx,jdbcType=VARCHAR},
+      ZJ_CSNY = #{zjCsny,jdbcType=VARCHAR},
+      ZJ_PSZZ = #{zjPszz,jdbcType=VARCHAR},
+      ORG_ZJLY_ID = #{orgZjlyId,jdbcType=VARCHAR},
+      XZQH_DM = #{xzqhDm,jdbcType=VARCHAR},
+      LOGIN = #{login,jdbcType=VARCHAR},
+      PASSWORD = #{password,jdbcType=VARCHAR},
+      ZJ_QH = #{zjQh,jdbcType=VARCHAR},
+      LAST_TIME = #{lastTime,jdbcType=DATE}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+</mapper>

@@ -1,0 +1,55 @@
+package www.susing.cn.doublerandomsystem.model.bean.hbdrs;
+
+import java.util.Date;
+
+public class TaskInfoBean {
+    private String taskId;
+
+    private String taskName;
+
+    private Short taskType;
+
+    private Date createDate;
+
+    private Short usageState;
+
+    public String getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(String taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getTaskName() {
+        return taskName;
+    }
+
+    public void setTaskName(String taskName) {
+        this.taskName = taskName;
+    }
+
+    public Short getTaskType() {
+        return taskType;
+    }
+
+    public void setTaskType(Short taskType) {
+        this.taskType = taskType;
+    }
+
+    public Date getCreateDate() {
+        return createDate;
+    }
+
+    public void setCreateDate(Date createDate) {
+        this.createDate = createDate;
+    }
+
+    public Short getUsageState() {
+        return usageState;
+    }
+
+    public void setUsageState(Short usageState) {
+        this.usageState = usageState;
+    }
+}

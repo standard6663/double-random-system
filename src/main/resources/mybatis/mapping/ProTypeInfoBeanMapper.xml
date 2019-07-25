@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.pqc.ProTypeInfoBeanMapper" >
+  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean" >
+    <id column="ID" property="id" jdbcType="VARCHAR" />
+    <result column="PRO_UNIT" property="proUnit" jdbcType="VARCHAR" />
+    <result column="PRO_TYPENAME" property="proTypename" jdbcType="VARCHAR" />
+    <result column="PRO_MODEL" property="proModel" jdbcType="VARCHAR" />
+    <result column="PRO_STANDNAME" property="proStandname" jdbcType="VARCHAR" />
+    <result column="PRO_TYPECATEGORY" property="proTypecategory" jdbcType="VARCHAR" />
+    <result column="PRO_MARK" property="proMark" jdbcType="DECIMAL" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    ID, PRO_UNIT, PRO_TYPENAME, PRO_MODEL, PRO_STANDNAME, PRO_TYPECATEGORY, PRO_MARK
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />
+    from PRO_TYPE_INFO
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from PRO_TYPE_INFO
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean" >
+    insert into PRO_TYPE_INFO (ID, PRO_UNIT, PRO_TYPENAME, 
+      PRO_MODEL, PRO_STANDNAME, PRO_TYPECATEGORY, 
+      PRO_MARK)
+    values (#{id,jdbcType=VARCHAR}, #{proUnit,jdbcType=VARCHAR}, #{proTypename,jdbcType=VARCHAR}, 
+      #{proModel,jdbcType=VARCHAR}, #{proStandname,jdbcType=VARCHAR}, #{proTypecategory,jdbcType=VARCHAR}, 
+      #{proMark,jdbcType=DECIMAL})
+  </insert>
+  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean" >
+    insert into PRO_TYPE_INFO
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID,
+      </if>
+      <if test="proUnit != null" >
+        PRO_UNIT,
+      </if>
+      <if test="proTypename != null" >
+        PRO_TYPENAME,
+      </if>
+      <if test="proModel != null" >
+        PRO_MODEL,
+      </if>
+      <if test="proStandname != null" >
+        PRO_STANDNAME,
+      </if>
+      <if test="proTypecategory != null" >
+        PRO_TYPECATEGORY,
+      </if>
+      <if test="proMark != null" >
+        PRO_MARK,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="proUnit != null" >
+        #{proUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="proTypename != null" >
+        #{proTypename,jdbcType=VARCHAR},
+      </if>
+      <if test="proModel != null" >
+        #{proModel,jdbcType=VARCHAR},
+      </if>
+      <if test="proStandname != null" >
+        #{proStandname,jdbcType=VARCHAR},
+      </if>
+      <if test="proTypecategory != null" >
+        #{proTypecategory,jdbcType=VARCHAR},
+      </if>
+      <if test="proMark != null" >
+        #{proMark,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean" >
+    update PRO_TYPE_INFO
+    <set >
+      <if test="proUnit != null" >
+        PRO_UNIT = #{proUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="proTypename != null" >
+        PRO_TYPENAME = #{proTypename,jdbcType=VARCHAR},
+      </if>
+      <if test="proModel != null" >
+        PRO_MODEL = #{proModel,jdbcType=VARCHAR},
+      </if>
+      <if test="proStandname != null" >
+        PRO_STANDNAME = #{proStandname,jdbcType=VARCHAR},
+      </if>
+      <if test="proTypecategory != null" >
+        PRO_TYPECATEGORY = #{proTypecategory,jdbcType=VARCHAR},
+      </if>
+      <if test="proMark != null" >
+        PRO_MARK = #{proMark,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean" >
+    update PRO_TYPE_INFO
+    set PRO_UNIT = #{proUnit,jdbcType=VARCHAR},
+      PRO_TYPENAME = #{proTypename,jdbcType=VARCHAR},
+      PRO_MODEL = #{proModel,jdbcType=VARCHAR},
+      PRO_STANDNAME = #{proStandname,jdbcType=VARCHAR},
+      PRO_TYPECATEGORY = #{proTypecategory,jdbcType=VARCHAR},
+      PRO_MARK = #{proMark,jdbcType=DECIMAL}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+</mapper>

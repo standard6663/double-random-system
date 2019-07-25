@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.pqc.ResDecQysjgycpBeanMapper" >
+  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.pqc.ResDecQysjgycpBean" >
+    <id column="ID" property="id" jdbcType="VARCHAR" />
+    <result column="DEC_ZZJGDM" property="decZzjgdm" jdbcType="VARCHAR" />
+    <result column="DEC_GYCPFL" property="decGycpfl" jdbcType="VARCHAR" />
+    <result column="DEC_GYCPSCXKFW" property="decGycpscxkfw" jdbcType="VARCHAR" />
+    <result column="DEC_GYCPSCXKZSBH" property="decGycpscxkzsbh" jdbcType="VARCHAR" />
+    <result column="DEC_GYCPSCXKZSBFDW" property="decGycpscxkzsbfdw" jdbcType="VARCHAR" />
+    <result column="DEC_GYCPSCXKBFRQ" property="decGycpscxkbfrq" jdbcType="VARCHAR" />
+    <result column="DEC_GYCPSCXKZSYXQX" property="decGycpscxkzsyxqx" jdbcType="VARCHAR" />
+    <result column="DEC_DWMC" property="decDwmc" jdbcType="VARCHAR" />
+    <result column="DEC_EID" property="decEid" jdbcType="VARCHAR" />
+    <result column="DEC_GYCPFLBM" property="decGycpflbm" jdbcType="VARCHAR" />
+    <result column="DEC_TYSHXYDM" property="decTyshxydm" jdbcType="VARCHAR" />
+    <result column="DEC_CPMC" property="decCpmc" jdbcType="VARCHAR" />
+    <result column="DEC_LB" property="decLb" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    ID, DEC_ZZJGDM, DEC_GYCPFL, DEC_GYCPSCXKFW, DEC_GYCPSCXKZSBH, DEC_GYCPSCXKZSBFDW, 
+    DEC_GYCPSCXKBFRQ, DEC_GYCPSCXKZSYXQX, DEC_DWMC, DEC_EID, DEC_GYCPFLBM, DEC_TYSHXYDM, 
+    DEC_CPMC, DEC_LB
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />
+    from RES_DEC_QYSJGYCP
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from RES_DEC_QYSJGYCP
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.ResDecQysjgycpBean" >
+    insert into RES_DEC_QYSJGYCP (ID, DEC_ZZJGDM, DEC_GYCPFL, 
+      DEC_GYCPSCXKFW, DEC_GYCPSCXKZSBH, DEC_GYCPSCXKZSBFDW, 
+      DEC_GYCPSCXKBFRQ, DEC_GYCPSCXKZSYXQX, DEC_DWMC, 
+      DEC_EID, DEC_GYCPFLBM, DEC_TYSHXYDM, 
+      DEC_CPMC, DEC_LB)
+    values (#{id,jdbcType=VARCHAR}, #{decZzjgdm,jdbcType=VARCHAR}, #{decGycpfl,jdbcType=VARCHAR}, 
+      #{decGycpscxkfw,jdbcType=VARCHAR}, #{decGycpscxkzsbh,jdbcType=VARCHAR}, #{decGycpscxkzsbfdw,jdbcType=VARCHAR}, 
+      #{decGycpscxkbfrq,jdbcType=VARCHAR}, #{decGycpscxkzsyxqx,jdbcType=VARCHAR}, #{decDwmc,jdbcType=VARCHAR}, 
+      #{decEid,jdbcType=VARCHAR}, #{decGycpflbm,jdbcType=VARCHAR}, #{decTyshxydm,jdbcType=VARCHAR}, 
+      #{decCpmc,jdbcType=VARCHAR}, #{decLb,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.ResDecQysjgycpBean" >
+    insert into RES_DEC_QYSJGYCP
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID,
+      </if>
+      <if test="decZzjgdm != null" >
+        DEC_ZZJGDM,
+      </if>
+      <if test="decGycpfl != null" >
+        DEC_GYCPFL,
+      </if>
+      <if test="decGycpscxkfw != null" >
+        DEC_GYCPSCXKFW,
+      </if>
+      <if test="decGycpscxkzsbh != null" >
+        DEC_GYCPSCXKZSBH,
+      </if>
+      <if test="decGycpscxkzsbfdw != null" >
+        DEC_GYCPSCXKZSBFDW,
+      </if>
+      <if test="decGycpscxkbfrq != null" >
+        DEC_GYCPSCXKBFRQ,
+      </if>
+      <if test="decGycpscxkzsyxqx != null" >
+        DEC_GYCPSCXKZSYXQX,
+      </if>
+      <if test="decDwmc != null" >
+        DEC_DWMC,
+      </if>
+      <if test="decEid != null" >
+        DEC_EID,
+      </if>
+      <if test="decGycpflbm != null" >
+        DEC_GYCPFLBM,
+      </if>
+      <if test="decTyshxydm != null" >
+        DEC_TYSHXYDM,
+      </if>
+      <if test="decCpmc != null" >
+        DEC_CPMC,
+      </if>
+      <if test="decLb != null" >
+        DEC_LB,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="decZzjgdm != null" >
+        #{decZzjgdm,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpfl != null" >
+        #{decGycpfl,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkfw != null" >
+        #{decGycpscxkfw,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkzsbh != null" >
+        #{decGycpscxkzsbh,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkzsbfdw != null" >
+        #{decGycpscxkzsbfdw,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkbfrq != null" >
+        #{decGycpscxkbfrq,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkzsyxqx != null" >
+        #{decGycpscxkzsyxqx,jdbcType=VARCHAR},
+      </if>
+      <if test="decDwmc != null" >
+        #{decDwmc,jdbcType=VARCHAR},
+      </if>
+      <if test="decEid != null" >
+        #{decEid,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpflbm != null" >
+        #{decGycpflbm,jdbcType=VARCHAR},
+      </if>
+      <if test="decTyshxydm != null" >
+        #{decTyshxydm,jdbcType=VARCHAR},
+      </if>
+      <if test="decCpmc != null" >
+        #{decCpmc,jdbcType=VARCHAR},
+      </if>
+      <if test="decLb != null" >
+        #{decLb,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.ResDecQysjgycpBean" >
+    update RES_DEC_QYSJGYCP
+    <set >
+      <if test="decZzjgdm != null" >
+        DEC_ZZJGDM = #{decZzjgdm,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpfl != null" >
+        DEC_GYCPFL = #{decGycpfl,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkfw != null" >
+        DEC_GYCPSCXKFW = #{decGycpscxkfw,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkzsbh != null" >
+        DEC_GYCPSCXKZSBH = #{decGycpscxkzsbh,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkzsbfdw != null" >
+        DEC_GYCPSCXKZSBFDW = #{decGycpscxkzsbfdw,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkbfrq != null" >
+        DEC_GYCPSCXKBFRQ = #{decGycpscxkbfrq,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpscxkzsyxqx != null" >
+        DEC_GYCPSCXKZSYXQX = #{decGycpscxkzsyxqx,jdbcType=VARCHAR},
+      </if>
+      <if test="decDwmc != null" >
+        DEC_DWMC = #{decDwmc,jdbcType=VARCHAR},
+      </if>
+      <if test="decEid != null" >
+        DEC_EID = #{decEid,jdbcType=VARCHAR},
+      </if>
+      <if test="decGycpflbm != null" >
+        DEC_GYCPFLBM = #{decGycpflbm,jdbcType=VARCHAR},
+      </if>
+      <if test="decTyshxydm != null" >
+        DEC_TYSHXYDM = #{decTyshxydm,jdbcType=VARCHAR},
+      </if>
+      <if test="decCpmc != null" >
+        DEC_CPMC = #{decCpmc,jdbcType=VARCHAR},
+      </if>
+      <if test="decLb != null" >
+        DEC_LB = #{decLb,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.ResDecQysjgycpBean" >
+    update RES_DEC_QYSJGYCP
+    set DEC_ZZJGDM = #{decZzjgdm,jdbcType=VARCHAR},
+      DEC_GYCPFL = #{decGycpfl,jdbcType=VARCHAR},
+      DEC_GYCPSCXKFW = #{decGycpscxkfw,jdbcType=VARCHAR},
+      DEC_GYCPSCXKZSBH = #{decGycpscxkzsbh,jdbcType=VARCHAR},
+      DEC_GYCPSCXKZSBFDW = #{decGycpscxkzsbfdw,jdbcType=VARCHAR},
+      DEC_GYCPSCXKBFRQ = #{decGycpscxkbfrq,jdbcType=VARCHAR},
+      DEC_GYCPSCXKZSYXQX = #{decGycpscxkzsyxqx,jdbcType=VARCHAR},
+      DEC_DWMC = #{decDwmc,jdbcType=VARCHAR},
+      DEC_EID = #{decEid,jdbcType=VARCHAR},
+      DEC_GYCPFLBM = #{decGycpflbm,jdbcType=VARCHAR},
+      DEC_TYSHXYDM = #{decTyshxydm,jdbcType=VARCHAR},
+      DEC_CPMC = #{decCpmc,jdbcType=VARCHAR},
+      DEC_LB = #{decLb,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+</mapper>
