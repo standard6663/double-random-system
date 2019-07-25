@@ -83,7 +83,7 @@ $.get('json/hubei.json', function (mapJson) {
                 name: "随州市",
                 selected:true
             }, {
-                name: "恩施土家族苗族自治州",
+                name: "恩施州",
                 selected:true
             }, {
                 name: "仙桃市",
@@ -95,7 +95,7 @@ $.get('json/hubei.json', function (mapJson) {
                 name: "天门市",
                 selected:true
             }, {
-                name: "神农架林区",
+                name: "神农架",
                 selected:true
             }],
         }]

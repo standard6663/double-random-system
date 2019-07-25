@@ -1,4 +1,4 @@
-package com.susing.hbxzjdjcgzt.util;
+package www.susing.cn.doublerandomsystem.util;
 
 import javax.servlet.http.HttpServletRequest;
 

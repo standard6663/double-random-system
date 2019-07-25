@@ -1,4 +1,4 @@
-package com.susing.hbxzjdjcgzt.util;
+package www.susing.cn.doublerandomsystem.util;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;

@@ -1,5 +1,4 @@
-package com.susing.hbxzjdjcgzt.util;
-
+package www.susing.cn.doublerandomsystem.util;
 import java.lang.reflect.Field;
 
 public class ReflectUtil {
