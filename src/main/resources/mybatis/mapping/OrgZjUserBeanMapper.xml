@@ -338,10 +338,12 @@
         FROM
         ORG_ZJ_USER
         WHERE
-        ID IN  <foreach collection="orgZjUserIdList" index="index" item="item" open="("
+        ID IN
+        <foreach collection="orgZjUserIdList" index="index" item="item" open="("
                         separator="," close=")">
         #{item,jdbcType=VARCHAR}
         </foreach>
+
         <if test="count!=1">
         ORDER BY
         SYS_GUID ()
@@ -350,6 +352,7 @@
         <if test="count!=1">
         WHERE
 
-        ROWNUM  &lt; #{count,jdbcType=DECIMAL} </if>
+        ROWNUM  &lt; #{count,jdbcType=DECIMAL}
+        </if>
     </select>
 </mapper>

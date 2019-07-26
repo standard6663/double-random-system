@@ -994,28 +994,28 @@
   </select>
   
   <select id="selectQySjByQyEntInfoBeanList" resultMap="BaseResultMap">
-    SELECT
-    *
-    FROM
-    (
-    SELECT
-    ID , DEC_DWMC
-    FROM
-    QY_ENT_INFO
-    WHERE
-    ID IN   <foreach collection="qyEntInfoBeanList" index="index" item="item" open="("
-                     separator="," close=")">
-    #{item,jdbcType=VARCHAR}
-  </foreach>
-    <if test="count!=1">
-    ORDER BY
-    SYS_GUID ()
+      SELECT
+      *
+      FROM
+      (
+      SELECT
+      ID , DEC_DWMC
+      FROM
+      QY_ENT_INFO
+      WHERE
+      ID IN   <foreach collection="qyEntInfoBeanList" index="index" item="item" open="("
+                       separator="," close=")">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+      <if test="count!=1">
+      ORDER BY
+      SYS_GUID ()
+        </if>
+      )
+      <if test="count!=1">
+      WHERE
+      ROWNUM &lt; #{count,jdbcType=DECIMAL}
       </if>
-    )
-    <if test="count!=1">
-    WHERE
-    ROWNUM &lt; #{count,jdbcType=DECIMAL}
-    </if>
   </select>
 
 
