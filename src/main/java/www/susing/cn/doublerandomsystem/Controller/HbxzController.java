@@ -3,6 +3,8 @@ package www.susing.cn.doublerandomsystem.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import javax.servlet.http.HttpServletRequest;
+
 @Controller
 @RequestMapping("/")
 public class HbxzController {
@@ -13,17 +15,23 @@ public class HbxzController {
     }
 
     @RequestMapping("/entry")
-    public String entry(){
+    public String entry(HttpServletRequest request){
+        String taskId = request.getParameter("taskId");
+        request.setAttribute("taskId",taskId);
         return "/entry";
     }
 
     @RequestMapping("/randomConditionSetting")
-    public String randomConditionSetting(){
+    public String randomConditionSetting(HttpServletRequest request){
+        String taskId = request.getParameter("taskId");
+        request.setAttribute("taskId",taskId);
         return "/randomConditionSetting";
     }
 
     @RequestMapping("/dataRandom")
-    public String dataRandom(){
+    public String dataRandom(HttpServletRequest request){
+        String taskId = request.getParameter("taskId");
+        request.setAttribute("taskId",taskId);
         return "/dataRandom";
     }
 }

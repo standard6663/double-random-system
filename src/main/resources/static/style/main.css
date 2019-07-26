@@ -741,7 +741,7 @@
   font-weight: bold;
   font-size: 30px;
   font-family: helvetica;
-  width: 120px;
+  width: 94px;
 }
 .condition-setting-viewer .expert-panel .expert-list .expert-item .title {
   float: left;
@@ -754,14 +754,21 @@
   float: right;
   color: #2cd5ff;
   text-align: right;
+  width: 50%;
 }
-.condition-setting-viewer .expert-panel .expert-list .expert-item .info-area .code {
+.condition-setting-viewer .expert-panel .expert-list .expert-item .info-area .name {
   font-size: 14px;
   line-height: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.condition-setting-viewer .expert-panel .expert-list .expert-item .info-area .address {
+.condition-setting-viewer .expert-panel .expert-list .expert-item .info-area .company {
   font-size: 14px;
   line-height: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .condition-setting-viewer .start {
   opacity: 0;
