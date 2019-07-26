@@ -49,17 +49,15 @@ public class OrgZjUserBean {
 
     private String zjPszz;
 
-    private String orgZjlyId;
+    private String zjPszyxl;
 
-    private String xzqhDm;
+    public String getZjPszyxl() {
+        return zjPszyxl;
+    }
 
-    private String login;
-
-    private String password;
-
-    private String zjQh;
-
-    private Date lastTime;
+    public void setZjPszyxl(String zjPszyxl) {
+        this.zjPszyxl = zjPszyxl;
+    }
 
     public String getId() {
         return id;
@@ -245,51 +243,4 @@ public class OrgZjUserBean {
         this.zjPszz = zjPszz;
     }
 
-    public String getOrgZjlyId() {
-        return orgZjlyId;
-    }
-
-    public void setOrgZjlyId(String orgZjlyId) {
-        this.orgZjlyId = orgZjlyId;
-    }
-
-    public String getXzqhDm() {
-        return xzqhDm;
-    }
-
-    public void setXzqhDm(String xzqhDm) {
-        this.xzqhDm = xzqhDm;
-    }
-
-    public String getLogin() {
-        return login;
-    }
-
-    public void setLogin(String login) {
-        this.login = login;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getZjQh() {
-        return zjQh;
-    }
-
-    public void setZjQh(String zjQh) {
-        this.zjQh = zjQh;
-    }
-
-    public Date getLastTime() {
-        return lastTime;
-    }
-
-    public void setLastTime(Date lastTime) {
-        this.lastTime = lastTime;
-    }
 }
