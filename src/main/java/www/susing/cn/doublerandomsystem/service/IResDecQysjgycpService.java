@@ -1,4 +1,4 @@
-package com.susing.hbxzjdjcgzt.service;
+package www.susing.cn.doublerandomsystem.service;
 
 
 

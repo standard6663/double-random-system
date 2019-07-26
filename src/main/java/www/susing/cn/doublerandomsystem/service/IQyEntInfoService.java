@@ -37,4 +37,11 @@ public interface IQyEntInfoService {
     List<QyEntInfoBean> selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(List<String> xzquIdList, List<String> proTypeInfoBeanIdList);
 
 
+    /**
+     *  通过企业集合和数量查询企业
+     *  @param  qyEntInfoBeanList 企业集合
+     *  @param  count 数量
+     * @return List 企业集合
+     */
+    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<QyEntInfoBean> qyEntInfoBeanList, int count);
 }

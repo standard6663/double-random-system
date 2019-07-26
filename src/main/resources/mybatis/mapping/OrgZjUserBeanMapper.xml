@@ -317,14 +317,36 @@
     </update>
     <select id="selectOrgZjUserBeanOrderByAndProTypeInfoIdList" resultMap="BaseResultMap">
         SELECT
-        ZJ_UnitName , ZJ_Name , ZJ_PSZYXL
+      ID,  ZJ_UnitName , ZJ_Name , ZJ_PSZYXL
         FROM
         ORG_ZJ_USER
         WHERE 1=1
-        <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList != ''">
+        <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList.size>0">
             <foreach collection="proTypeInfoBeanIdList" item="item" index="index" open="(" close=")" separator=",">
                 or ZJ_PSZYXL LIKE #{item}
             </foreach>
         </if>
+    </select>
+    <select id="selectZjSjByorgZjUserBeanList" resultMap="BaseResultMap">
+        SELECT
+        *
+        FROM
+        (
+        SELECT
+        ID,
+        ZJ_NAME
+        FROM
+        ORG_ZJ_USER
+        WHERE
+        ID IN  <foreach collection="orgZjUserIdList" index="index" item="item" open="("
+                        separator="," close=")">
+        #{item,jdbcType=VARCHAR}
+        </foreach>
+        ORDER BY
+        SYS_GUID ()
+        )
+        WHERE
+
+        ROWNUM  &lt; #{count,jdbcType=DECIMAL}
     </select>
 </mapper>

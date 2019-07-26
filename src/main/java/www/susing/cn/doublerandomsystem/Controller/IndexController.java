@@ -145,7 +145,7 @@ public class IndexController {
             List<FilterConditionBean> filterConditionBeans = JSONObject.parseArray(filter, FilterConditionBean.class);
         ResultBean<Object> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        if(taskId==null){
+        if(taskId==null&&taskId.equals("")){
             String taskInfoId = iTaskInfoService.insert();
            iFilterConditionService.insert(filterConditionBeans,taskInfoId);
            data.put("taskInfoId",taskInfoId);

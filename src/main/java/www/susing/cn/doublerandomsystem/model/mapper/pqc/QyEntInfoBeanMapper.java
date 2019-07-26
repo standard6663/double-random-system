@@ -25,7 +25,7 @@ public interface QyEntInfoBeanMapper {
      * @mbg.generated 2019-07-20
      * @return int
      */
-    Integer selectCountOrderByXzqhId(String xzqhId);
+    Integer selectCountOrderByXzqhId(@Param("xzqhId") String xzqhId);
     /**
      *  通过行政区划集合和工业生产许可证分类ID
      *  注：市级查询总数包含区县的数量
@@ -42,4 +42,12 @@ public interface QyEntInfoBeanMapper {
      * @return List 查询企业
      */
     List<QyEntInfoBean> selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(@Param("xzquIdList") List<String> xzquIdList, @Param("proTypeInfoBeanIdList") List<String> proTypeInfoBeanIdList);
+
+    /**
+     *  通过企业集合和数量查询企业
+     *  @param  qyEntInfoIdList 企业Id集合
+     *  @param  count 数量
+     * @return List 企业集合
+     */
+    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(@Param("qyEntInfoBeanList") List<String> qyEntInfoIdList, @Param("count") int count);
 }

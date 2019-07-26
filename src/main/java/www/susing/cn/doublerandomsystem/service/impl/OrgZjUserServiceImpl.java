@@ -1,13 +1,11 @@
 package www.susing.cn.doublerandomsystem.service.impl;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Isolation;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 import www.susing.cn.doublerandomsystem.model.mapper.pqc.OrgZjUserBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IOrgZjUserService;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 @Service
 public class OrgZjUserServiceImpl implements IOrgZjUserService {
@@ -23,5 +21,20 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
     @Override
     public List<OrgZjUserBean> selectOrgZjUserBeanOrderByAndProTypeInfoIdList(List<String> proTypeInfoBeanIdList) {
         return orgZjUserBeanMapper.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(proTypeInfoBeanIdList);
+    }
+    /**
+     *通过行政的集合Id和企业证书类型ID集合查询专家
+     * @param orgZjUserBeanList  专家集合
+     * @param count 数量
+     * @mbg.generated 2019-07-22
+     * @return  List 查询专家
+     */
+    @Override
+    public List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(List<OrgZjUserBean> orgZjUserBeanList, int count) {
+        List<String> orgZjUserIdList=new ArrayList<>();
+        orgZjUserBeanList.forEach(orgZjUserBean -> {
+            orgZjUserIdList.add(orgZjUserBean.getId());
+        });
+        return orgZjUserBeanMapper.selectZjSjByorgZjUserBeanList(orgZjUserIdList,count);
     }
 }

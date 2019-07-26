@@ -881,7 +881,7 @@
     where ID = #{id,jdbcType=VARCHAR}
   </update>
 
-  <select id="selectCountOrderByXzqhId" parameterType="java.lang.String" resultType="integer" >
+  <select id="selectCountOrderByXzqhId"  resultType="integer" >
 
     select
 
@@ -889,7 +889,7 @@
     from
     QY_ENT_INFO
     where
-
+    <if test=" xzqhId != null and  xzqhId != '420000' ">
     DEC_GXQY in (
     select
     ID
@@ -897,7 +897,8 @@
     D_XZQH
     where
     XZQH_FDM = #{xzqhId,jdbcType=VARCHAR}  or  id = #{xzqhId,jdbcType=VARCHAR}
-    ) and DEC_ZZJGDM in ( select DEC_ZZJGDM  from RES_DEC_QYSJGYCP  )
+    ) and  </if>
+    DEC_ZZJGDM in ( select DEC_ZZJGDM  from RES_DEC_QYSJGYCP  )
   </select>
   <select id="selectByXzqhIdListAndProTypeInfoBeanId" resultType="java.lang.Integer">
     SELECT
@@ -942,7 +943,7 @@
   <select id="selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList" resultMap="BaseResultMap" >
 
     SELECT
-    DEC_DWMC , DEC_TYSHXYDM ,DEC_JYCS
+    DEC_DWMC , DEC_TYSHXYDM ,DEC_JYCS , ID
     FROM
     QY_ENT_INFO
     WHERE
@@ -991,6 +992,32 @@
       )
     </if>
   </select>
+  
+  <select id="selectQySjByQyEntInfoBeanList" resultMap="BaseResultMap">
+    SELECT
+    *
+    FROM
+    (
+    SELECT
+    ID , DEC_DWMC
+    FROM
+    QY_ENT_INFO
+    WHERE
+    ID IN   <foreach collection="qyEntInfoBeanList" index="index" item="item" open="("
+                     separator="," close=")">
+    #{item,jdbcType=VARCHAR}
+  </foreach>
+    <if test="count!=null">
+    ORDER BY
+    SYS_GUID ()
+      </if>
+    )
+    <if test="count!=null">
+    WHERE
+    ROWNUM &lt; #{count,jdbcType=DECIMAL}
+    </if>
+  </select>
+
 
 
 </mapper>

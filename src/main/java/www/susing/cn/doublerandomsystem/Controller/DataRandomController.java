@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
+import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserFzBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
+import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoFzBean;
 import www.susing.cn.doublerandomsystem.service.IFilterConditionService;
 import www.susing.cn.doublerandomsystem.service.IOrgZjUserService;
 import www.susing.cn.doublerandomsystem.service.IQyEntInfoService;
@@ -56,7 +58,16 @@ public class DataRandomController {
                 protypeIdList.add(filterConditionBean.getRelateId());
             } });
         List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, protypeIdList);
-        data.put("qyEntInfoBeans",qyEntInfoBeans);
+        List<QyEntInfoFzBean> qyEntInfoFzBeans=new ArrayList<>();
+        qyEntInfoBeans.forEach(qyEntInfoBean -> {
+            QyEntInfoFzBean qyEntInfoFzBean=new QyEntInfoFzBean();
+            qyEntInfoFzBean.setId(qyEntInfoBean.getId());
+            qyEntInfoFzBean.setDecDwmc(qyEntInfoBean.getDecDwmc());
+            qyEntInfoFzBean.setDecJycs(qyEntInfoBean.getDecJycs());
+            qyEntInfoFzBean.setDecTyshxydm(qyEntInfoBean.getDecTyshxydm());
+            qyEntInfoFzBeans.add(qyEntInfoFzBean);
+        });
+        data.put("qyEntInfoFzBeans",qyEntInfoFzBeans);
 
         return result.success(data,"转换成功");
     }
@@ -77,7 +88,17 @@ public class DataRandomController {
                     protypeIdList.add(filterConditionBean.getRelateId());
                 } });
             List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
-            data.put("orgZjUserBeans", orgZjUserBeans);
+            List<OrgZjUserFzBean> orgZjUserFzBeans =new ArrayList<>();
+
+            orgZjUserBeans.forEach(orgZjUserBean -> {
+                OrgZjUserFzBean orgZjUserFzBean =new OrgZjUserFzBean();
+                orgZjUserFzBean.setId(orgZjUserBean.getId());
+                orgZjUserFzBean.setZjUnitname(orgZjUserBean.getZjUnitname());
+                orgZjUserFzBean.setZjName(orgZjUserBean.getZjName());
+                orgZjUserFzBean.setZjPszyxl(orgZjUserBean.getZjPszyxl());
+                orgZjUserFzBeans.add(orgZjUserFzBean);
+            });
+            data.put("orgZjUserFzBeans", orgZjUserFzBeans);
             data.put("OrgZjUserBeanCount",orgZjUserBeans.size());
             return result.success(data,"转换成功");
         }

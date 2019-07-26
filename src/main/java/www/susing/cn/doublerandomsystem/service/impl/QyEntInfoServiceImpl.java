@@ -9,6 +9,7 @@ import www.susing.cn.doublerandomsystem.model.mapper.pqc.QyEntInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IQyEntInfoService;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -48,6 +49,20 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
     @Override
     public List<QyEntInfoBean> selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(List<String> xzquIdList, List<String> proTypeInfoBeanIdList) {
         return qyEntInfoBeanMapper.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzquIdList,proTypeInfoBeanIdList);
+    }
+    /**
+     *  通过企业集合和数量查询企业
+     *  @param  qyEntInfoBeanList 企业集合
+     *  @param  count 数量
+     * @return List 企业集合
+     */
+    @Override
+    public List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<QyEntInfoBean> qyEntInfoBeanList, int count) {
+        List<String> qyEntInfoIdList=new ArrayList<>();
+        qyEntInfoBeanList.forEach(qyEntInfoBean -> {
+            qyEntInfoIdList.add(qyEntInfoBean.getId());
+        });
+        return qyEntInfoBeanMapper.selectQySjByQyEntInfoBeanList(qyEntInfoIdList,count);
     }
 
 }
