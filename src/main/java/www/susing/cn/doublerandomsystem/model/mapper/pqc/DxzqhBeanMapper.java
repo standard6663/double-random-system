@@ -21,7 +21,12 @@ public interface DxzqhBeanMapper {
 
     List<DxzqhBean> selectAll();
 
+
+    /**
+     * 通过行政区划父级Id查行政区划
+     * @param xzqhId 行政区划ID
+     * @return List 查询行政区划
+     */
     List<DxzqhBean> selectByXzquhId(String xzqhId);
 
-    List<DxzqhBean> selectByXzquhIdNew(String xzqhId);
 }

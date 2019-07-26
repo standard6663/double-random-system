@@ -11,7 +11,6 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import www.susing.cn.doublerandomsystem.service.IFilterConditionService;
 import www.susing.cn.doublerandomsystem.service.IOrgZjUserService;
 import www.susing.cn.doublerandomsystem.service.IQyEntInfoService;
-import www.susing.cn.doublerandomsystem.service.ITaskInfoService;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 import javax.annotation.Resource;
 import java.util.ArrayList;
@@ -32,8 +31,7 @@ public class DataRandomController {
     private IQyEntInfoService iQyEntInfoService;
     @Resource
     private IOrgZjUserService iOrgZjUserService;
-    @Resource
-    private ITaskInfoService iTaskInfoService;
+
 
 
 

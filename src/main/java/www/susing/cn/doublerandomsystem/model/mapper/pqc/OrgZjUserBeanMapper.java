@@ -19,6 +19,11 @@ public interface OrgZjUserBeanMapper {
     int updateByPrimaryKeySelective(OrgZjUserBean record);
 
     int updateByPrimaryKey(OrgZjUserBean record);
-
+    /**
+     *通过行政的集合Id和企业证书类型ID集合查询专家
+     * @param proTypeInfoBeanIdList  企业证书类型ID
+     * @mbg.generated 2019-07-22
+     * @return  List 查询专家
+     */
     List<OrgZjUserBean> selectOrgZjUserBeanOrderByAndProTypeInfoIdList(@Param("proTypeInfoBeanIdList") List<String> proTypeInfoBeanIdList);
 }

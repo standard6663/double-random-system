@@ -15,6 +15,12 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
     @Resource
     private TaskInfoBeanMapper taskInfoBeanMapper;
 
+
+    /**
+     * 插入过滤条件到任务表
+     * @mbg.generated 2019-07-23
+     * @return String 任务Id
+     */
     @Override
     public String insert() {
         TaskInfoBean taskInfoBean=new TaskInfoBean();
@@ -27,6 +33,12 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         return taskInfoBean.getTaskId();
     }
 
+    /**
+     *  通过任务Id查询实体
+     *@param id 任务Id
+     * @mbg.generated 2019-07-23
+     * @return TaskInfoBean 实体
+     */
     @Override
     public TaskInfoBean selectByPrimaryKey(String id) {
         return taskInfoBeanMapper.selectByPrimaryKey(id);

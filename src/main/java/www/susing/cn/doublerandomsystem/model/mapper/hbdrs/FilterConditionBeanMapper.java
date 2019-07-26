@@ -19,5 +19,11 @@ public interface FilterConditionBeanMapper {
 
     int updateByPrimaryKey(FilterConditionBean record);
 
+    /**
+     * 通过任务ID查询企业名称
+     *@param taskId 任务Id
+     * @mbg.generated 2019-07-23
+     * @return List 过滤条件集合
+     */
     List<FilterConditionBean> selectByTaskId(String taskId);
 }
