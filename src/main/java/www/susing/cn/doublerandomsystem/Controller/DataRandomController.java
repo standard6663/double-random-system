@@ -68,6 +68,7 @@ public class DataRandomController {
             qyEntInfoFzBeans.add(qyEntInfoFzBean);
         });
         data.put("qyEntInfoFzBeans",qyEntInfoFzBeans);
+        data.put("qyEntInfoFzBeanSize",qyEntInfoFzBeans.size());
 
         return result.success(data,"转换成功");
     }

@@ -34,5 +34,5 @@ public interface OrgZjUserBeanMapper {
      * @mbg.generated 2019-07-22
      * @return  List 查询专家
      */
-    List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(List<String> orgZjUserIdList, int count);
+    List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(@Param("orgZjUserIdList") List<String> orgZjUserIdList,@Param("count") int count);
 }

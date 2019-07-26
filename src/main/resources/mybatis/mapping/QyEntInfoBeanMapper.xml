@@ -1007,12 +1007,12 @@
                      separator="," close=")">
     #{item,jdbcType=VARCHAR}
   </foreach>
-    <if test="count!=null">
+    <if test="count!=1">
     ORDER BY
     SYS_GUID ()
       </if>
     )
-    <if test="count!=null">
+    <if test="count!=1">
     WHERE
     ROWNUM &lt; #{count,jdbcType=DECIMAL}
     </if>

@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
+import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserFzBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoFzBean;
 import www.susing.cn.doublerandomsystem.service.IFilterConditionService;
@@ -34,57 +35,6 @@ public class DataFlowInController {
     private IRandomResultsService iRandomResultsService;
     @Resource
     private IFilterConditionService iFilterConditionService;
-/*
-    *//**
-     * 通过任务ID和查询过滤条件集合查询企业
-     * @param
-     * @mbg.generated 2019-06-27
-     *//*
-    @RequestMapping("/selectQy")
-    @ResponseBody
-    private Object selectQy(HttpServletRequest request){
-        String filter = request.getParameter("filter");
-        List<FilterConditionBean> filterConditionBeanList = JSONObject.parseArray(filter, FilterConditionBean.class);
-        ResultBean<JSONObject> result = new ResultBean<>();
-        JSONObject data = new JSONObject();
-        List<String> xzqhIdList=new ArrayList<>();
-        List<String> proTypeIdList=new ArrayList<>();
-        filterConditionBeanList.forEach(filterConditionBean -> {
-            if(filterConditionBean.getType()==(short)1){
-                xzqhIdList.add(filterConditionBean.getRelateId());
-            }
-            if(filterConditionBean.getType()==(short)2){
-                proTypeIdList.add(filterConditionBean.getRelateId());
-            }
-            List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, proTypeIdList);
-            data.put("qyEntInfoBeans",qyEntInfoBeans);
-            data.put("QyEntInfoBeanCount",qyEntInfoBeans.size());
-        });
-        return result.success(data,"转换成功");
-    }
-
-    *//**
-     * 查询过滤条件集合查询专家
-     * @param
-     * @mbg.generated 2019-06-27
-     *//*
-    @RequestMapping("/selectZj")
-    @ResponseBody
-    private Object selectZj(HttpServletRequest request){
-        String filter = request.getParameter("filter");
-        List<FilterConditionBean> filterConditionBeanList = JSONObject.parseArray(filter, FilterConditionBean.class);
-        ResultBean<JSONObject> result = new ResultBean<>();;
-        JSONObject data = new JSONObject();
-        List<String> proTypeIdList=new ArrayList<>();
-        filterConditionBeanList.forEach(filterConditionBean -> {
-            if(filterConditionBean.getType()==(short)2){
-                proTypeIdList.add(filterConditionBean.getRelateId());
-            } });
-        List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(proTypeIdList);
-        data.put("orgZjUserBeans", orgZjUserBeans);
-        data.put("OrgZjUserBeanCount",orgZjUserBeans.size());
-        return result.success(data,"转换成功");
-    }*/
         /**
          * 通过任务ID插入结果数据并返回企业
          * @param
@@ -92,7 +42,7 @@ public class DataFlowInController {
          */
         @RequestMapping("/selectByQy")
         @ResponseBody
-        private Object selectByQy(String taskId,int count){
+        private Object selectByQy(String taskId,Integer count){
             ResultBean<JSONObject> result = new ResultBean<>();
             JSONObject data = new JSONObject();
             List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
@@ -104,8 +54,10 @@ public class DataFlowInController {
                     }if (filterConditionBean.getType()==(short)2){
                         protypeIdList.add(filterConditionBean.getRelateId()); } });
             List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, protypeIdList);
-            List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(qyEntInfoBeanList,count+1);
-            iRandomResultsService.insert(qyEntInfoBeanSjList,taskId);
+           if(count==null){
+            count=1; }
+            List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(qyEntInfoBeanList,count);
+            iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList,taskId);
             List<QyEntInfoFzBean> qyEntInfoFzBeans=new ArrayList<>();
             qyEntInfoBeanSjList.forEach(qyEntInfoBean -> {
                 QyEntInfoFzBean qyEntInfoFzBean=new QyEntInfoFzBean();
@@ -123,7 +75,9 @@ public class DataFlowInController {
      */
     @RequestMapping("/selectZj")
     @ResponseBody
-    private Object selectZj(String taskId,int count){
+    private Object selectZj(String taskId,Integer count){
+        if(count==null){
+            count=1; }
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         List <String> protypeIdList=new ArrayList<>();
@@ -133,7 +87,15 @@ public class DataFlowInController {
                 protypeIdList.add(filterConditionBean.getRelateId());
             } });
         List<OrgZjUserBean> orgZjUserBeanList =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
-        List<OrgZjUserBean> orgZjUserBeans=iOrgZjUserService.selectZjSjByorgZjUserBeanList(orgZjUserBeanList,count+1);
+        List<OrgZjUserBean> orgZjSjUserBeanList=iOrgZjUserService.selectZjSjByorgZjUserBeanList(orgZjUserBeanList,count+1);
+        iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList,taskId);
+        List <OrgZjUserFzBean> orgZjUserBeans =new ArrayList<>();
+        orgZjSjUserBeanList.forEach(orgZjUserBean -> {
+            OrgZjUserFzBean orgZjUserFzBean=new OrgZjUserFzBean();
+            orgZjUserFzBean.setId(orgZjUserBean.getId());
+            orgZjUserFzBean.setZjName(orgZjUserBean.getZjName());
+            orgZjUserBeans.add(orgZjUserFzBean);
+        });
         data.put("orgZjUserBeans",orgZjUserBeans);
         return result.success(data,"转换成功");
     }

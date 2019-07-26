@@ -1,6 +1,7 @@
 package www.susing.cn.doublerandomsystem.service.impl;
 import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
+import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.RandomResultsBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IRandomResultsService;
@@ -17,8 +18,11 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
     private RandomResultsBeanMapper randomResultsBeanMapper;
 
 
+
+
+
     @Override
-    public void insert(List<QyEntInfoBean> qyEntInfoBeanSjList,String taskId) {
+    public void insertQyEntInfoBean(List<QyEntInfoBean> qyEntInfoBeanSjList, String taskId) {
         qyEntInfoBeanSjList.forEach(qyEntInfoBean -> {
             RandomResultsBean randomResultsBean=new RandomResultsBean();
             randomResultsBean.setRandomResultId(UUID.randomUUID().toString());
@@ -33,4 +37,23 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
 
     }
 
+    @Override
+    public void insertOrgZjUserBean(List<OrgZjUserBean> orgZjSjUserBeanList, String taskId) {
+        orgZjSjUserBeanList.forEach(qyEntInfoBean -> {
+            RandomResultsBean randomResultsBean=new RandomResultsBean();
+            randomResultsBean.setRandomResultId(UUID.randomUUID().toString());
+            randomResultsBean.setTaskId(taskId);
+            randomResultsBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+            randomResultsBean.setType((short)2);
+            randomResultsBean.setRelateId(qyEntInfoBean.getId());
+            randomResultsBean.setUsageState((short)1);
+            randomResultsBeanMapper.insert(randomResultsBean);
+        });
+
+    }
+
+    @Override
+    public List<QyEntInfoBean> selectQyByTaskId(String taskId) {
+        return null;
+    }
 }
