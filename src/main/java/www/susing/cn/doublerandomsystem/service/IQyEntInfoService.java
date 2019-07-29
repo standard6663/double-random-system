@@ -38,12 +38,19 @@ public interface IQyEntInfoService {
 
 
     /**
-     *  通过企业集合和数量查询企业
-     *  @param
+     *  通过企业Id集合和和行政区划Id数量查询企业
+     *  @param xzqhIdList 行政区划集合Id
+     *  @param  protypeIdList 分类Id集合
      *  @param  count 数量
      * @return List 企业集合
      */
-    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList,  int count);
+    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList, int count);
 
+    /**
+     *通过企业Id集合查询企业
+     * @param qyIdList 任务ID
+     * @mbg.generated 2019-07-22
+     * @return List
+     */
     List<QyEntInfoBean> selectQyEntInfoByqyIdList(List<String> qyIdList);
 }

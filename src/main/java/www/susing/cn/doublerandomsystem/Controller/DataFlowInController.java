@@ -37,13 +37,13 @@ public class DataFlowInController {
     @Resource
     private IFilterConditionService iFilterConditionService;
         /**
-         * 通过任务ID插入结果数据
+         * 通过任务ID插入随机结果数据
          * @param
          * @mbg.generated 2019-06-27
          */
-        @RequestMapping("/selectByQyMcAndZjMc")
+        @RequestMapping("/insertToRandomResultsBean")
         @ResponseBody
-        private Object selectByQyMcAndZjMc(String taskId,Integer count1,Integer count2){
+        private Object insertToRandomResultsBean(String taskId,Integer count1,Integer count2){
                 if(count1==null||count1.equals("")){
                 count1=1; }
                 if(count2==null||count1.equals("")){
@@ -60,36 +60,18 @@ public class DataFlowInController {
                         protypeIdList.add(filterConditionBean.getRelateId()); } });
             List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count1);
             iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList,taskId);
-            /*List<QyEntInfoFzBean> qyEntInfoFzBeans=new ArrayList<>();
-            qyEntInfoBeanSjList.forEach(qyEntInfoBean -> {
-                QyEntInfoFzBean qyEntInfoFzBean=new QyEntInfoFzBean();
-                qyEntInfoFzBean.setId(qyEntInfoBean.getId());
-                qyEntInfoFzBean.setDecDwmc(qyEntInfoBean.getDecDwmc());
-                qyEntInfoFzBeans.add(qyEntInfoFzBean); });
-            data.put("qyEntInfoFzBeans",qyEntInfoFzBeans);*/
-
-            /*List<OrgZjUserBean> orgZjUserBeanList =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);*/
             List<OrgZjUserBean> orgZjSjUserBeanList=iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList,count2);
             iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList,taskId);
-           /* List <OrgZjUserFzBean> orgZjUserBeans =new ArrayList<>();
-            orgZjSjUserBeanList.forEach(orgZjUserBean -> {
-                OrgZjUserFzBean orgZjUserFzBean=new OrgZjUserFzBean();
-                orgZjUserFzBean.setId(orgZjUserBean.getId());
-                orgZjUserFzBean.setZjName(orgZjUserBean.getZjName());
-                orgZjUserBeans.add(orgZjUserFzBean);
-            });
-            data.put("orgZjUserBeans",orgZjUserBeans);*/
             return result.success(null,"转换成功"); }
 
-
     /**
-     * 通过任务ID查询并返回企业和专家
+     * 通过任务ID查询并返回企业和专家信息
      * @param
      * @mbg.generated 2019-06-27
      */
-    @RequestMapping("/selectByQyAnd")
+    @RequestMapping("/selectQyAndZj")
     @ResponseBody
-    private Object selectByQy1(String taskId){
+    private Object selectQyAndZj(String taskId){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         List<RandomResultsBean> RandomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
@@ -109,21 +91,12 @@ public class DataFlowInController {
             qyEntInfoFzBean.setDecDwmc(qyEntInfoBean.getDecDwmc());
             qyEntInfoFzBeans.add(qyEntInfoFzBean); });
         data.put("qyEntInfoFzBeans",qyEntInfoFzBeans);
-
-
         List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(zjIdList);
         List <OrgZjUserFzBean> orgZjUserBeans =new ArrayList<>();
         orgZjUserBeanList.forEach(orgZjUserBean -> {
             OrgZjUserFzBean orgZjUserFzBean=new OrgZjUserFzBean();
             orgZjUserFzBean.setId(orgZjUserBean.getId());
             orgZjUserFzBean.setZjName(orgZjUserBean.getZjName());
-            orgZjUserBeans.add(orgZjUserFzBean);
-        });
+            orgZjUserBeans.add(orgZjUserFzBean); });
         data.put("orgZjUserBeans",orgZjUserBeans);
-        return result.success(data,"转换成功");
-    }
-
-
-
-
-}
+        return result.success(data,"转换成功"); }}

@@ -328,32 +328,7 @@
         </if>
     </select>
     <select id="selectZjSjByorgZjUserBeanList" resultMap="BaseResultMap">
-    <!--    SELECT
-        *
-        FROM
-        (
-        SELECT
-        ID,
-        ZJ_NAME
-        FROM
-        ORG_ZJ_USER
-        WHERE
-        ID IN
-        <foreach collection="orgZjUserIdList" index="index" item="item" open="("
-                        separator="," close=")">
-        #{item,jdbcType=VARCHAR}
-        </foreach>
 
-        <if test="count!=1">
-        ORDER BY
-        SYS_GUID ()
-        </if>
-        )
-        <if test="count!=1">
-        WHERE
-
-        ROWNUM  &lt; #{count,jdbcType=DECIMAL}
-        </if>-->
         SELECT * FROM (
         SELECT
         ID, ZJ_Name

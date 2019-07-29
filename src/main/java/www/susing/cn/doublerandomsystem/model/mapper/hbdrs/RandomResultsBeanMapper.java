@@ -19,5 +19,12 @@ public interface RandomResultsBeanMapper {
 
     int updateByPrimaryKey(RandomResultsBean record);
 
+    /**
+     *通过任务Id查询结果数据
+     * @param taskId 任务ID
+     * @param
+     * @mbg.generated 2019-07-22
+     * @return List
+     */
     List<RandomResultsBean> selectByTaskId(String taskId);
 }

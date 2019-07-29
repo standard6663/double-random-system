@@ -7,8 +7,28 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import java.util.List;
 
 public interface IRandomResultsService {
+    /**
+     *  插入数据到数据库
+     * @param taskId 任务ID
+     * @param qyEntInfoBeanSjList 企业集合
+     * @mbg.generated 2019-07-22
+     */
     void insertQyEntInfoBean(List<QyEntInfoBean> qyEntInfoBeanSjList,String taskId);
+
+    /**
+     *插入数据到数据库
+     * @param taskId 任务ID
+     * @param orgZjSjUserBeanList 专家集合
+     * @mbg.generated 2019-07-22
+     */
     void insertOrgZjUserBean(List<OrgZjUserBean> orgZjSjUserBeanList, String taskId);
 
+    /**
+     *通过任务Id查询结果数据
+     * @param taskId 任务ID
+     * @param
+     * @mbg.generated 2019-07-22
+     * @return List
+     */
     List<RandomResultsBean> selectByTaskId(String taskId);
 }

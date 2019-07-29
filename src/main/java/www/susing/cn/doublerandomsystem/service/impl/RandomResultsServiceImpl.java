@@ -20,7 +20,12 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
 
 
 
-
+    /**
+     *通过分类Id和企业证书类型ID集合查询专家
+     * @param taskId 任务ID
+     * @param qyEntInfoBeanSjList 企业集合
+     * @mbg.generated 2019-07-22
+     */
     @Override
     public void insertQyEntInfoBean(List<QyEntInfoBean> qyEntInfoBeanSjList, String taskId) {
         qyEntInfoBeanSjList.forEach(qyEntInfoBean -> {
@@ -36,6 +41,12 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
         });
 
     }
+    /**
+     *插入数据到数据库
+     * @param taskId 任务ID
+     * @param orgZjSjUserBeanList 专家集合
+     * @mbg.generated 2019-07-22
+     */
 
     @Override
     public void insertOrgZjUserBean(List<OrgZjUserBean> orgZjSjUserBeanList, String taskId) {
@@ -51,6 +62,13 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
         });
 
     }
+    /**
+     *通过任务Id查询结果数据
+     * @param taskId 任务ID
+     * @param
+     * @mbg.generated 2019-07-22
+     * @return List
+     */
 
     @Override
     public List<RandomResultsBean> selectByTaskId(String taskId) {
