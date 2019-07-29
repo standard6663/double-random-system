@@ -3,6 +3,8 @@ package www.susing.cn.doublerandomsystem.model.mapper.hbdrs;
 import org.apache.ibatis.annotations.Mapper;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
 
+import java.util.List;
+
 @Mapper
 public interface RandomResultsBeanMapper {
     int deleteByPrimaryKey(String randomResultId);
@@ -16,4 +18,6 @@ public interface RandomResultsBeanMapper {
     int updateByPrimaryKeySelective(RandomResultsBean record);
 
     int updateByPrimaryKey(RandomResultsBean record);
+
+    List<RandomResultsBean> selectByTaskId(String taskId);
 }

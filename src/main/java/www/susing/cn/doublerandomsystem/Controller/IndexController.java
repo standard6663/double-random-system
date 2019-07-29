@@ -90,7 +90,7 @@ public class IndexController {
      * @mbg.generated 2019-06-27
      */
     @ResponseBody
-    @RequestMapping(value = "/getXzqhCount")
+    @RequestMapping(value = "/getXzqhBeanAndCount")
     public Object getXzqhBeanAndCount(){
         List<DxzqhBean> dxzqhBeanList = iDxzqhService.selectByXzquhId("420000");
         ResultBean<JSONObject> result = new ResultBean<>();

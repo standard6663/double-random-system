@@ -53,7 +53,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
     }
 
     @Override
-    public List<QyEntInfoBean> selectQyByTaskId(String taskId) {
-        return null;
+    public List<RandomResultsBean> selectByTaskId(String taskId) {
+        return randomResultsBeanMapper.selectByTaskId(taskId);
     }
 }

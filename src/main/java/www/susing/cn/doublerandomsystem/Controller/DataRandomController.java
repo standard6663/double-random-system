@@ -42,9 +42,9 @@ public class DataRandomController {
      * @param
      * @mbg.generated 2019-06-27
      */
-    @RequestMapping(value ="/selectMc" ,method = RequestMethod.POST)
+    @RequestMapping(value ="/selectByQy" ,method = RequestMethod.POST)
     @ResponseBody
-    public Object selectMc(String taskId){
+    public Object selectByQy(String taskId){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         List<FilterConditionBean> filterConditionBeanList  =iFilterConditionService.selectByTaskId(taskId);
