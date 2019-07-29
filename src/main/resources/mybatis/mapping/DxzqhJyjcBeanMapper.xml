@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.jyjc.DxzqhJyjcBeanMapper">
+  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.jyjc.DxzqhJyjcBean">
+    <id column="XZQH_DM" jdbcType="VARCHAR" property="xzqhDm" />
+    <result column="XZQH_FDM" jdbcType="VARCHAR" property="xzqhFdm" />
+    <result column="XZQH_MC" jdbcType="VARCHAR" property="xzqhMc" />
+    <result column="XZQH_JD" jdbcType="VARCHAR" property="xzqhJd" />
+    <result column="XZQH_WD" jdbcType="VARCHAR" property="xzqhWd" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    XZQH_DM, XZQH_FDM, XZQH_MC, XZQH_JD, XZQH_WD
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from D_XZQH
+    where XZQH_DM = #{xzqhDm,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from D_XZQH
+    where XZQH_DM = #{xzqhDm,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.DxzqhJyjcBean">
+    insert into D_XZQH (XZQH_DM, XZQH_FDM, XZQH_MC, 
+      XZQH_JD, XZQH_WD)
+    values (#{xzqhDm,jdbcType=VARCHAR}, #{xzqhFdm,jdbcType=VARCHAR}, #{xzqhMc,jdbcType=VARCHAR}, 
+      #{xzqhJd,jdbcType=VARCHAR}, #{xzqhWd,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.DxzqhJyjcBean">
+    insert into D_XZQH
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="xzqhDm != null">
+        XZQH_DM,
+      </if>
+      <if test="xzqhFdm != null">
+        XZQH_FDM,
+      </if>
+      <if test="xzqhMc != null">
+        XZQH_MC,
+      </if>
+      <if test="xzqhJd != null">
+        XZQH_JD,
+      </if>
+      <if test="xzqhWd != null">
+        XZQH_WD,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="xzqhDm != null">
+        #{xzqhDm,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqhFdm != null">
+        #{xzqhFdm,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqhMc != null">
+        #{xzqhMc,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqhJd != null">
+        #{xzqhJd,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqhWd != null">
+        #{xzqhWd,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.DxzqhJyjcBean">
+    update D_XZQH
+    <set>
+      <if test="xzqhFdm != null">
+        XZQH_FDM = #{xzqhFdm,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqhMc != null">
+        XZQH_MC = #{xzqhMc,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqhJd != null">
+        XZQH_JD = #{xzqhJd,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqhWd != null">
+        XZQH_WD = #{xzqhWd,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where XZQH_DM = #{xzqhDm,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.DxzqhJyjcBean">
+    update D_XZQH
+    set XZQH_FDM = #{xzqhFdm,jdbcType=VARCHAR},
+      XZQH_MC = #{xzqhMc,jdbcType=VARCHAR},
+      XZQH_JD = #{xzqhJd,jdbcType=VARCHAR},
+      XZQH_WD = #{xzqhWd,jdbcType=VARCHAR}
+    where XZQH_DM = #{xzqhDm,jdbcType=VARCHAR}
+  </update>
+</mapper>

@@ -1,0 +1,910 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.jyjc.JgLaboraInfoBeanMapper">
+  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean">
+    <id column="LIID" jdbcType="VARCHAR" property="liid" />
+    <result column="LABORANAME" jdbcType="VARCHAR" property="laboraname" />
+    <result column="JGDM" jdbcType="VARCHAR" property="jgdm" />
+    <result column="DEC_TYSHXYDM" jdbcType="VARCHAR" property="decTyshxydm" />
+    <result column="LABORAADDRESS" jdbcType="VARCHAR" property="laboraaddress" />
+    <result column="XZQH" jdbcType="VARCHAR" property="xzqh" />
+    <result column="POSTALCODE" jdbcType="VARCHAR" property="postalcode" />
+    <result column="FAXNUM" jdbcType="VARCHAR" property="faxnum" />
+    <result column="EMAIL" jdbcType="VARCHAR" property="email" />
+    <result column="HEADER" jdbcType="VARCHAR" property="header" />
+    <result column="HEADERPOST" jdbcType="VARCHAR" property="headerpost" />
+    <result column="HEADERPHONE" jdbcType="VARCHAR" property="headerphone" />
+    <result column="HEADERMOBILE" jdbcType="VARCHAR" property="headermobile" />
+    <result column="CONTACTMEN" jdbcType="VARCHAR" property="contactmen" />
+    <result column="CONTACTPOST" jdbcType="VARCHAR" property="contactpost" />
+    <result column="CONTACTPHONE" jdbcType="VARCHAR" property="contactphone" />
+    <result column="CONTACTMOBILE" jdbcType="VARCHAR" property="contactmobile" />
+    <result column="UNITNAME" jdbcType="VARCHAR" property="unitname" />
+    <result column="UNITADDRESS" jdbcType="VARCHAR" property="unitaddress" />
+    <result column="UNITXZQH" jdbcType="VARCHAR" property="unitxzqh" />
+    <result column="UNITPOSTAL" jdbcType="VARCHAR" property="unitpostal" />
+    <result column="UNITFAX" jdbcType="VARCHAR" property="unitfax" />
+    <result column="UNITEMAIL" jdbcType="VARCHAR" property="unitemail" />
+    <result column="UNITHEADER" jdbcType="VARCHAR" property="unitheader" />
+    <result column="UNITHEADERPOST" jdbcType="VARCHAR" property="unitheaderpost" />
+    <result column="UNITHEADERPHONE" jdbcType="VARCHAR" property="unitheaderphone" />
+    <result column="DEPARTNAME" jdbcType="VARCHAR" property="departname" />
+    <result column="DEPARTADDRESS" jdbcType="VARCHAR" property="departaddress" />
+    <result column="DEPARTXZQH" jdbcType="VARCHAR" property="departxzqh" />
+    <result column="DEPARTPOSTAL" jdbcType="VARCHAR" property="departpostal" />
+    <result column="DEPARTFAX" jdbcType="VARCHAR" property="departfax" />
+    <result column="DEPARTEMAIL" jdbcType="VARCHAR" property="departemail" />
+    <result column="DEPARTHEADER" jdbcType="VARCHAR" property="departheader" />
+    <result column="DEPARTHEADERPOST" jdbcType="VARCHAR" property="departheaderpost" />
+    <result column="DEPARTHEADERPHONE" jdbcType="VARCHAR" property="departheaderphone" />
+    <result column="LABORAFEATURE" jdbcType="VARCHAR" property="laborafeature" />
+    <result column="GRADE" jdbcType="VARCHAR" property="grade" />
+    <result column="INDEPENTYPE" jdbcType="VARCHAR" property="indepentype" />
+    <result column="LEGALTYPE" jdbcType="VARCHAR" property="legaltype" />
+    <result column="TOTALNUMBER" jdbcType="DECIMAL" property="totalnumber" />
+    <result column="MANANGERNUMBER" jdbcType="DECIMAL" property="manangernumber" />
+    <result column="TECHNOTESTNUMBER" jdbcType="DECIMAL" property="technotestnumber" />
+    <result column="SENIORPROFENUMBER" jdbcType="DECIMAL" property="seniorprofenumber" />
+    <result column="SENIORPROFERATIO" jdbcType="DECIMAL" property="seniorproferatio" />
+    <result column="INTERMEDPROFENUMBER" jdbcType="DECIMAL" property="intermedprofenumber" />
+    <result column="INTERMEDPROFERATIO" jdbcType="DECIMAL" property="intermedproferatio" />
+    <result column="PRIMARYPROFENUMBER" jdbcType="DECIMAL" property="primaryprofenumber" />
+    <result column="PRIMARYPROFERATIO" jdbcType="DECIMAL" property="primaryproferatio" />
+    <result column="YJSNUMBER" jdbcType="DECIMAL" property="yjsnumber" />
+    <result column="DXBKNUMBER" jdbcType="DECIMAL" property="dxbknumber" />
+    <result column="ZKNUMBER" jdbcType="DECIMAL" property="zknumber" />
+    <result column="OTHERPROFENUMBER" jdbcType="DECIMAL" property="otherprofenumber" />
+    <result column="OTHERPROFERATIO" jdbcType="DECIMAL" property="otherproferatio" />
+    <result column="ASSETSVALUE" jdbcType="DECIMAL" property="assetsvalue" />
+    <result column="EQUIPMENTTOTAL" jdbcType="DECIMAL" property="equipmenttotal" />
+    <result column="IMPORTEDTOTAL" jdbcType="DECIMAL" property="importedtotal" />
+    <result column="PROPERSITUA" jdbcType="DECIMAL" property="propersitua" />
+    <result column="PROPERSITUARATIO" jdbcType="DECIMAL" property="propersituaratio" />
+    <result column="LABORAAREA" jdbcType="DECIMAL" property="laboraarea" />
+    <result column="TESTROOMAREA" jdbcType="DECIMAL" property="testroomarea" />
+    <result column="WENHENAREA" jdbcType="DECIMAL" property="wenhenarea" />
+    <result column="OUTDOORAREA" jdbcType="DECIMAL" property="outdoorarea" />
+    <result column="REPORTNUM" jdbcType="DECIMAL" property="reportnum" />
+    <result column="INDUSTRY" jdbcType="VARCHAR" property="industry" />
+    <result column="SHOURU" jdbcType="VARCHAR" property="shouru" />
+    <result column="WTJYBG" jdbcType="VARCHAR" property="wtjybg" />
+    <result column="WTJYBGSR" jdbcType="VARCHAR" property="wtjybgsr" />
+    <result column="ZFJDCCBG" jdbcType="VARCHAR" property="zfjdccbg" />
+    <result column="ZFJDCCBGSR" jdbcType="VARCHAR" property="zfjdccbgsr" />
+    <result column="LABORATYPE" jdbcType="DECIMAL" property="laboratype" />
+    <result column="ISBLACK" jdbcType="VARCHAR" property="isblack" />
+    <result column="REGISTTIME" jdbcType="DATE" property="registtime" />
+    <result column="LASTDATE" jdbcType="DATE" property="lastdate" />
+    <result column="LOGINPWD" jdbcType="VARCHAR" property="loginpwd" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    LIID, LABORANAME, JGDM, DEC_TYSHXYDM, LABORAADDRESS, XZQH, POSTALCODE, FAXNUM, EMAIL, 
+    HEADER, HEADERPOST, HEADERPHONE, HEADERMOBILE, CONTACTMEN, CONTACTPOST, CONTACTPHONE, 
+    CONTACTMOBILE, UNITNAME, UNITADDRESS, UNITXZQH, UNITPOSTAL, UNITFAX, UNITEMAIL, UNITHEADER, 
+    UNITHEADERPOST, UNITHEADERPHONE, DEPARTNAME, DEPARTADDRESS, DEPARTXZQH, DEPARTPOSTAL, 
+    DEPARTFAX, DEPARTEMAIL, DEPARTHEADER, DEPARTHEADERPOST, DEPARTHEADERPHONE, LABORAFEATURE, 
+    GRADE, INDEPENTYPE, LEGALTYPE, TOTALNUMBER, MANANGERNUMBER, TECHNOTESTNUMBER, SENIORPROFENUMBER, 
+    SENIORPROFERATIO, INTERMEDPROFENUMBER, INTERMEDPROFERATIO, PRIMARYPROFENUMBER, PRIMARYPROFERATIO, 
+    YJSNUMBER, DXBKNUMBER, ZKNUMBER, OTHERPROFENUMBER, OTHERPROFERATIO, ASSETSVALUE, 
+    EQUIPMENTTOTAL, IMPORTEDTOTAL, PROPERSITUA, PROPERSITUARATIO, LABORAAREA, TESTROOMAREA, 
+    WENHENAREA, OUTDOORAREA, REPORTNUM, INDUSTRY, SHOURU, WTJYBG, WTJYBGSR, ZFJDCCBG, 
+    ZFJDCCBGSR, LABORATYPE, ISBLACK, REGISTTIME, LASTDATE, LOGINPWD
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from JG_LABORA_INFO
+    where LIID = #{liid,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from JG_LABORA_INFO
+    where LIID = #{liid,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean">
+    insert into JG_LABORA_INFO (LIID, LABORANAME, JGDM, 
+      DEC_TYSHXYDM, LABORAADDRESS, XZQH, 
+      POSTALCODE, FAXNUM, EMAIL, 
+      HEADER, HEADERPOST, HEADERPHONE, 
+      HEADERMOBILE, CONTACTMEN, CONTACTPOST, 
+      CONTACTPHONE, CONTACTMOBILE, UNITNAME, 
+      UNITADDRESS, UNITXZQH, UNITPOSTAL, 
+      UNITFAX, UNITEMAIL, UNITHEADER, 
+      UNITHEADERPOST, UNITHEADERPHONE, DEPARTNAME, 
+      DEPARTADDRESS, DEPARTXZQH, DEPARTPOSTAL, 
+      DEPARTFAX, DEPARTEMAIL, DEPARTHEADER, 
+      DEPARTHEADERPOST, DEPARTHEADERPHONE, LABORAFEATURE, 
+      GRADE, INDEPENTYPE, LEGALTYPE, 
+      TOTALNUMBER, MANANGERNUMBER, TECHNOTESTNUMBER, 
+      SENIORPROFENUMBER, SENIORPROFERATIO, INTERMEDPROFENUMBER, 
+      INTERMEDPROFERATIO, PRIMARYPROFENUMBER, 
+      PRIMARYPROFERATIO, YJSNUMBER, DXBKNUMBER, 
+      ZKNUMBER, OTHERPROFENUMBER, OTHERPROFERATIO, 
+      ASSETSVALUE, EQUIPMENTTOTAL, IMPORTEDTOTAL, 
+      PROPERSITUA, PROPERSITUARATIO, LABORAAREA, 
+      TESTROOMAREA, WENHENAREA, OUTDOORAREA, 
+      REPORTNUM, INDUSTRY, SHOURU, 
+      WTJYBG, WTJYBGSR, ZFJDCCBG, 
+      ZFJDCCBGSR, LABORATYPE, ISBLACK, 
+      REGISTTIME, LASTDATE, LOGINPWD
+      )
+    values (#{liid,jdbcType=VARCHAR}, #{laboraname,jdbcType=VARCHAR}, #{jgdm,jdbcType=VARCHAR}, 
+      #{decTyshxydm,jdbcType=VARCHAR}, #{laboraaddress,jdbcType=VARCHAR}, #{xzqh,jdbcType=VARCHAR}, 
+      #{postalcode,jdbcType=VARCHAR}, #{faxnum,jdbcType=VARCHAR}, #{email,jdbcType=VARCHAR}, 
+      #{header,jdbcType=VARCHAR}, #{headerpost,jdbcType=VARCHAR}, #{headerphone,jdbcType=VARCHAR}, 
+      #{headermobile,jdbcType=VARCHAR}, #{contactmen,jdbcType=VARCHAR}, #{contactpost,jdbcType=VARCHAR}, 
+      #{contactphone,jdbcType=VARCHAR}, #{contactmobile,jdbcType=VARCHAR}, #{unitname,jdbcType=VARCHAR}, 
+      #{unitaddress,jdbcType=VARCHAR}, #{unitxzqh,jdbcType=VARCHAR}, #{unitpostal,jdbcType=VARCHAR}, 
+      #{unitfax,jdbcType=VARCHAR}, #{unitemail,jdbcType=VARCHAR}, #{unitheader,jdbcType=VARCHAR}, 
+      #{unitheaderpost,jdbcType=VARCHAR}, #{unitheaderphone,jdbcType=VARCHAR}, #{departname,jdbcType=VARCHAR}, 
+      #{departaddress,jdbcType=VARCHAR}, #{departxzqh,jdbcType=VARCHAR}, #{departpostal,jdbcType=VARCHAR}, 
+      #{departfax,jdbcType=VARCHAR}, #{departemail,jdbcType=VARCHAR}, #{departheader,jdbcType=VARCHAR}, 
+      #{departheaderpost,jdbcType=VARCHAR}, #{departheaderphone,jdbcType=VARCHAR}, #{laborafeature,jdbcType=VARCHAR}, 
+      #{grade,jdbcType=VARCHAR}, #{indepentype,jdbcType=VARCHAR}, #{legaltype,jdbcType=VARCHAR}, 
+      #{totalnumber,jdbcType=DECIMAL}, #{manangernumber,jdbcType=DECIMAL}, #{technotestnumber,jdbcType=DECIMAL}, 
+      #{seniorprofenumber,jdbcType=DECIMAL}, #{seniorproferatio,jdbcType=DECIMAL}, #{intermedprofenumber,jdbcType=DECIMAL}, 
+      #{intermedproferatio,jdbcType=DECIMAL}, #{primaryprofenumber,jdbcType=DECIMAL}, 
+      #{primaryproferatio,jdbcType=DECIMAL}, #{yjsnumber,jdbcType=DECIMAL}, #{dxbknumber,jdbcType=DECIMAL}, 
+      #{zknumber,jdbcType=DECIMAL}, #{otherprofenumber,jdbcType=DECIMAL}, #{otherproferatio,jdbcType=DECIMAL}, 
+      #{assetsvalue,jdbcType=DECIMAL}, #{equipmenttotal,jdbcType=DECIMAL}, #{importedtotal,jdbcType=DECIMAL}, 
+      #{propersitua,jdbcType=DECIMAL}, #{propersituaratio,jdbcType=DECIMAL}, #{laboraarea,jdbcType=DECIMAL}, 
+      #{testroomarea,jdbcType=DECIMAL}, #{wenhenarea,jdbcType=DECIMAL}, #{outdoorarea,jdbcType=DECIMAL}, 
+      #{reportnum,jdbcType=DECIMAL}, #{industry,jdbcType=VARCHAR}, #{shouru,jdbcType=VARCHAR}, 
+      #{wtjybg,jdbcType=VARCHAR}, #{wtjybgsr,jdbcType=VARCHAR}, #{zfjdccbg,jdbcType=VARCHAR}, 
+      #{zfjdccbgsr,jdbcType=VARCHAR}, #{laboratype,jdbcType=DECIMAL}, #{isblack,jdbcType=VARCHAR}, 
+      #{registtime,jdbcType=DATE}, #{lastdate,jdbcType=DATE}, #{loginpwd,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean">
+    insert into JG_LABORA_INFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="liid != null">
+        LIID,
+      </if>
+      <if test="laboraname != null">
+        LABORANAME,
+      </if>
+      <if test="jgdm != null">
+        JGDM,
+      </if>
+      <if test="decTyshxydm != null">
+        DEC_TYSHXYDM,
+      </if>
+      <if test="laboraaddress != null">
+        LABORAADDRESS,
+      </if>
+      <if test="xzqh != null">
+        XZQH,
+      </if>
+      <if test="postalcode != null">
+        POSTALCODE,
+      </if>
+      <if test="faxnum != null">
+        FAXNUM,
+      </if>
+      <if test="email != null">
+        EMAIL,
+      </if>
+      <if test="header != null">
+        HEADER,
+      </if>
+      <if test="headerpost != null">
+        HEADERPOST,
+      </if>
+      <if test="headerphone != null">
+        HEADERPHONE,
+      </if>
+      <if test="headermobile != null">
+        HEADERMOBILE,
+      </if>
+      <if test="contactmen != null">
+        CONTACTMEN,
+      </if>
+      <if test="contactpost != null">
+        CONTACTPOST,
+      </if>
+      <if test="contactphone != null">
+        CONTACTPHONE,
+      </if>
+      <if test="contactmobile != null">
+        CONTACTMOBILE,
+      </if>
+      <if test="unitname != null">
+        UNITNAME,
+      </if>
+      <if test="unitaddress != null">
+        UNITADDRESS,
+      </if>
+      <if test="unitxzqh != null">
+        UNITXZQH,
+      </if>
+      <if test="unitpostal != null">
+        UNITPOSTAL,
+      </if>
+      <if test="unitfax != null">
+        UNITFAX,
+      </if>
+      <if test="unitemail != null">
+        UNITEMAIL,
+      </if>
+      <if test="unitheader != null">
+        UNITHEADER,
+      </if>
+      <if test="unitheaderpost != null">
+        UNITHEADERPOST,
+      </if>
+      <if test="unitheaderphone != null">
+        UNITHEADERPHONE,
+      </if>
+      <if test="departname != null">
+        DEPARTNAME,
+      </if>
+      <if test="departaddress != null">
+        DEPARTADDRESS,
+      </if>
+      <if test="departxzqh != null">
+        DEPARTXZQH,
+      </if>
+      <if test="departpostal != null">
+        DEPARTPOSTAL,
+      </if>
+      <if test="departfax != null">
+        DEPARTFAX,
+      </if>
+      <if test="departemail != null">
+        DEPARTEMAIL,
+      </if>
+      <if test="departheader != null">
+        DEPARTHEADER,
+      </if>
+      <if test="departheaderpost != null">
+        DEPARTHEADERPOST,
+      </if>
+      <if test="departheaderphone != null">
+        DEPARTHEADERPHONE,
+      </if>
+      <if test="laborafeature != null">
+        LABORAFEATURE,
+      </if>
+      <if test="grade != null">
+        GRADE,
+      </if>
+      <if test="indepentype != null">
+        INDEPENTYPE,
+      </if>
+      <if test="legaltype != null">
+        LEGALTYPE,
+      </if>
+      <if test="totalnumber != null">
+        TOTALNUMBER,
+      </if>
+      <if test="manangernumber != null">
+        MANANGERNUMBER,
+      </if>
+      <if test="technotestnumber != null">
+        TECHNOTESTNUMBER,
+      </if>
+      <if test="seniorprofenumber != null">
+        SENIORPROFENUMBER,
+      </if>
+      <if test="seniorproferatio != null">
+        SENIORPROFERATIO,
+      </if>
+      <if test="intermedprofenumber != null">
+        INTERMEDPROFENUMBER,
+      </if>
+      <if test="intermedproferatio != null">
+        INTERMEDPROFERATIO,
+      </if>
+      <if test="primaryprofenumber != null">
+        PRIMARYPROFENUMBER,
+      </if>
+      <if test="primaryproferatio != null">
+        PRIMARYPROFERATIO,
+      </if>
+      <if test="yjsnumber != null">
+        YJSNUMBER,
+      </if>
+      <if test="dxbknumber != null">
+        DXBKNUMBER,
+      </if>
+      <if test="zknumber != null">
+        ZKNUMBER,
+      </if>
+      <if test="otherprofenumber != null">
+        OTHERPROFENUMBER,
+      </if>
+      <if test="otherproferatio != null">
+        OTHERPROFERATIO,
+      </if>
+      <if test="assetsvalue != null">
+        ASSETSVALUE,
+      </if>
+      <if test="equipmenttotal != null">
+        EQUIPMENTTOTAL,
+      </if>
+      <if test="importedtotal != null">
+        IMPORTEDTOTAL,
+      </if>
+      <if test="propersitua != null">
+        PROPERSITUA,
+      </if>
+      <if test="propersituaratio != null">
+        PROPERSITUARATIO,
+      </if>
+      <if test="laboraarea != null">
+        LABORAAREA,
+      </if>
+      <if test="testroomarea != null">
+        TESTROOMAREA,
+      </if>
+      <if test="wenhenarea != null">
+        WENHENAREA,
+      </if>
+      <if test="outdoorarea != null">
+        OUTDOORAREA,
+      </if>
+      <if test="reportnum != null">
+        REPORTNUM,
+      </if>
+      <if test="industry != null">
+        INDUSTRY,
+      </if>
+      <if test="shouru != null">
+        SHOURU,
+      </if>
+      <if test="wtjybg != null">
+        WTJYBG,
+      </if>
+      <if test="wtjybgsr != null">
+        WTJYBGSR,
+      </if>
+      <if test="zfjdccbg != null">
+        ZFJDCCBG,
+      </if>
+      <if test="zfjdccbgsr != null">
+        ZFJDCCBGSR,
+      </if>
+      <if test="laboratype != null">
+        LABORATYPE,
+      </if>
+      <if test="isblack != null">
+        ISBLACK,
+      </if>
+      <if test="registtime != null">
+        REGISTTIME,
+      </if>
+      <if test="lastdate != null">
+        LASTDATE,
+      </if>
+      <if test="loginpwd != null">
+        LOGINPWD,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="liid != null">
+        #{liid,jdbcType=VARCHAR},
+      </if>
+      <if test="laboraname != null">
+        #{laboraname,jdbcType=VARCHAR},
+      </if>
+      <if test="jgdm != null">
+        #{jgdm,jdbcType=VARCHAR},
+      </if>
+      <if test="decTyshxydm != null">
+        #{decTyshxydm,jdbcType=VARCHAR},
+      </if>
+      <if test="laboraaddress != null">
+        #{laboraaddress,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqh != null">
+        #{xzqh,jdbcType=VARCHAR},
+      </if>
+      <if test="postalcode != null">
+        #{postalcode,jdbcType=VARCHAR},
+      </if>
+      <if test="faxnum != null">
+        #{faxnum,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="header != null">
+        #{header,jdbcType=VARCHAR},
+      </if>
+      <if test="headerpost != null">
+        #{headerpost,jdbcType=VARCHAR},
+      </if>
+      <if test="headerphone != null">
+        #{headerphone,jdbcType=VARCHAR},
+      </if>
+      <if test="headermobile != null">
+        #{headermobile,jdbcType=VARCHAR},
+      </if>
+      <if test="contactmen != null">
+        #{contactmen,jdbcType=VARCHAR},
+      </if>
+      <if test="contactpost != null">
+        #{contactpost,jdbcType=VARCHAR},
+      </if>
+      <if test="contactphone != null">
+        #{contactphone,jdbcType=VARCHAR},
+      </if>
+      <if test="contactmobile != null">
+        #{contactmobile,jdbcType=VARCHAR},
+      </if>
+      <if test="unitname != null">
+        #{unitname,jdbcType=VARCHAR},
+      </if>
+      <if test="unitaddress != null">
+        #{unitaddress,jdbcType=VARCHAR},
+      </if>
+      <if test="unitxzqh != null">
+        #{unitxzqh,jdbcType=VARCHAR},
+      </if>
+      <if test="unitpostal != null">
+        #{unitpostal,jdbcType=VARCHAR},
+      </if>
+      <if test="unitfax != null">
+        #{unitfax,jdbcType=VARCHAR},
+      </if>
+      <if test="unitemail != null">
+        #{unitemail,jdbcType=VARCHAR},
+      </if>
+      <if test="unitheader != null">
+        #{unitheader,jdbcType=VARCHAR},
+      </if>
+      <if test="unitheaderpost != null">
+        #{unitheaderpost,jdbcType=VARCHAR},
+      </if>
+      <if test="unitheaderphone != null">
+        #{unitheaderphone,jdbcType=VARCHAR},
+      </if>
+      <if test="departname != null">
+        #{departname,jdbcType=VARCHAR},
+      </if>
+      <if test="departaddress != null">
+        #{departaddress,jdbcType=VARCHAR},
+      </if>
+      <if test="departxzqh != null">
+        #{departxzqh,jdbcType=VARCHAR},
+      </if>
+      <if test="departpostal != null">
+        #{departpostal,jdbcType=VARCHAR},
+      </if>
+      <if test="departfax != null">
+        #{departfax,jdbcType=VARCHAR},
+      </if>
+      <if test="departemail != null">
+        #{departemail,jdbcType=VARCHAR},
+      </if>
+      <if test="departheader != null">
+        #{departheader,jdbcType=VARCHAR},
+      </if>
+      <if test="departheaderpost != null">
+        #{departheaderpost,jdbcType=VARCHAR},
+      </if>
+      <if test="departheaderphone != null">
+        #{departheaderphone,jdbcType=VARCHAR},
+      </if>
+      <if test="laborafeature != null">
+        #{laborafeature,jdbcType=VARCHAR},
+      </if>
+      <if test="grade != null">
+        #{grade,jdbcType=VARCHAR},
+      </if>
+      <if test="indepentype != null">
+        #{indepentype,jdbcType=VARCHAR},
+      </if>
+      <if test="legaltype != null">
+        #{legaltype,jdbcType=VARCHAR},
+      </if>
+      <if test="totalnumber != null">
+        #{totalnumber,jdbcType=DECIMAL},
+      </if>
+      <if test="manangernumber != null">
+        #{manangernumber,jdbcType=DECIMAL},
+      </if>
+      <if test="technotestnumber != null">
+        #{technotestnumber,jdbcType=DECIMAL},
+      </if>
+      <if test="seniorprofenumber != null">
+        #{seniorprofenumber,jdbcType=DECIMAL},
+      </if>
+      <if test="seniorproferatio != null">
+        #{seniorproferatio,jdbcType=DECIMAL},
+      </if>
+      <if test="intermedprofenumber != null">
+        #{intermedprofenumber,jdbcType=DECIMAL},
+      </if>
+      <if test="intermedproferatio != null">
+        #{intermedproferatio,jdbcType=DECIMAL},
+      </if>
+      <if test="primaryprofenumber != null">
+        #{primaryprofenumber,jdbcType=DECIMAL},
+      </if>
+      <if test="primaryproferatio != null">
+        #{primaryproferatio,jdbcType=DECIMAL},
+      </if>
+      <if test="yjsnumber != null">
+        #{yjsnumber,jdbcType=DECIMAL},
+      </if>
+      <if test="dxbknumber != null">
+        #{dxbknumber,jdbcType=DECIMAL},
+      </if>
+      <if test="zknumber != null">
+        #{zknumber,jdbcType=DECIMAL},
+      </if>
+      <if test="otherprofenumber != null">
+        #{otherprofenumber,jdbcType=DECIMAL},
+      </if>
+      <if test="otherproferatio != null">
+        #{otherproferatio,jdbcType=DECIMAL},
+      </if>
+      <if test="assetsvalue != null">
+        #{assetsvalue,jdbcType=DECIMAL},
+      </if>
+      <if test="equipmenttotal != null">
+        #{equipmenttotal,jdbcType=DECIMAL},
+      </if>
+      <if test="importedtotal != null">
+        #{importedtotal,jdbcType=DECIMAL},
+      </if>
+      <if test="propersitua != null">
+        #{propersitua,jdbcType=DECIMAL},
+      </if>
+      <if test="propersituaratio != null">
+        #{propersituaratio,jdbcType=DECIMAL},
+      </if>
+      <if test="laboraarea != null">
+        #{laboraarea,jdbcType=DECIMAL},
+      </if>
+      <if test="testroomarea != null">
+        #{testroomarea,jdbcType=DECIMAL},
+      </if>
+      <if test="wenhenarea != null">
+        #{wenhenarea,jdbcType=DECIMAL},
+      </if>
+      <if test="outdoorarea != null">
+        #{outdoorarea,jdbcType=DECIMAL},
+      </if>
+      <if test="reportnum != null">
+        #{reportnum,jdbcType=DECIMAL},
+      </if>
+      <if test="industry != null">
+        #{industry,jdbcType=VARCHAR},
+      </if>
+      <if test="shouru != null">
+        #{shouru,jdbcType=VARCHAR},
+      </if>
+      <if test="wtjybg != null">
+        #{wtjybg,jdbcType=VARCHAR},
+      </if>
+      <if test="wtjybgsr != null">
+        #{wtjybgsr,jdbcType=VARCHAR},
+      </if>
+      <if test="zfjdccbg != null">
+        #{zfjdccbg,jdbcType=VARCHAR},
+      </if>
+      <if test="zfjdccbgsr != null">
+        #{zfjdccbgsr,jdbcType=VARCHAR},
+      </if>
+      <if test="laboratype != null">
+        #{laboratype,jdbcType=DECIMAL},
+      </if>
+      <if test="isblack != null">
+        #{isblack,jdbcType=VARCHAR},
+      </if>
+      <if test="registtime != null">
+        #{registtime,jdbcType=DATE},
+      </if>
+      <if test="lastdate != null">
+        #{lastdate,jdbcType=DATE},
+      </if>
+      <if test="loginpwd != null">
+        #{loginpwd,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean">
+    update JG_LABORA_INFO
+    <set>
+      <if test="laboraname != null">
+        LABORANAME = #{laboraname,jdbcType=VARCHAR},
+      </if>
+      <if test="jgdm != null">
+        JGDM = #{jgdm,jdbcType=VARCHAR},
+      </if>
+      <if test="decTyshxydm != null">
+        DEC_TYSHXYDM = #{decTyshxydm,jdbcType=VARCHAR},
+      </if>
+      <if test="laboraaddress != null">
+        LABORAADDRESS = #{laboraaddress,jdbcType=VARCHAR},
+      </if>
+      <if test="xzqh != null">
+        XZQH = #{xzqh,jdbcType=VARCHAR},
+      </if>
+      <if test="postalcode != null">
+        POSTALCODE = #{postalcode,jdbcType=VARCHAR},
+      </if>
+      <if test="faxnum != null">
+        FAXNUM = #{faxnum,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        EMAIL = #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="header != null">
+        HEADER = #{header,jdbcType=VARCHAR},
+      </if>
+      <if test="headerpost != null">
+        HEADERPOST = #{headerpost,jdbcType=VARCHAR},
+      </if>
+      <if test="headerphone != null">
+        HEADERPHONE = #{headerphone,jdbcType=VARCHAR},
+      </if>
+      <if test="headermobile != null">
+        HEADERMOBILE = #{headermobile,jdbcType=VARCHAR},
+      </if>
+      <if test="contactmen != null">
+        CONTACTMEN = #{contactmen,jdbcType=VARCHAR},
+      </if>
+      <if test="contactpost != null">
+        CONTACTPOST = #{contactpost,jdbcType=VARCHAR},
+      </if>
+      <if test="contactphone != null">
+        CONTACTPHONE = #{contactphone,jdbcType=VARCHAR},
+      </if>
+      <if test="contactmobile != null">
+        CONTACTMOBILE = #{contactmobile,jdbcType=VARCHAR},
+      </if>
+      <if test="unitname != null">
+        UNITNAME = #{unitname,jdbcType=VARCHAR},
+      </if>
+      <if test="unitaddress != null">
+        UNITADDRESS = #{unitaddress,jdbcType=VARCHAR},
+      </if>
+      <if test="unitxzqh != null">
+        UNITXZQH = #{unitxzqh,jdbcType=VARCHAR},
+      </if>
+      <if test="unitpostal != null">
+        UNITPOSTAL = #{unitpostal,jdbcType=VARCHAR},
+      </if>
+      <if test="unitfax != null">
+        UNITFAX = #{unitfax,jdbcType=VARCHAR},
+      </if>
+      <if test="unitemail != null">
+        UNITEMAIL = #{unitemail,jdbcType=VARCHAR},
+      </if>
+      <if test="unitheader != null">
+        UNITHEADER = #{unitheader,jdbcType=VARCHAR},
+      </if>
+      <if test="unitheaderpost != null">
+        UNITHEADERPOST = #{unitheaderpost,jdbcType=VARCHAR},
+      </if>
+      <if test="unitheaderphone != null">
+        UNITHEADERPHONE = #{unitheaderphone,jdbcType=VARCHAR},
+      </if>
+      <if test="departname != null">
+        DEPARTNAME = #{departname,jdbcType=VARCHAR},
+      </if>
+      <if test="departaddress != null">
+        DEPARTADDRESS = #{departaddress,jdbcType=VARCHAR},
+      </if>
+      <if test="departxzqh != null">
+        DEPARTXZQH = #{departxzqh,jdbcType=VARCHAR},
+      </if>
+      <if test="departpostal != null">
+        DEPARTPOSTAL = #{departpostal,jdbcType=VARCHAR},
+      </if>
+      <if test="departfax != null">
+        DEPARTFAX = #{departfax,jdbcType=VARCHAR},
+      </if>
+      <if test="departemail != null">
+        DEPARTEMAIL = #{departemail,jdbcType=VARCHAR},
+      </if>
+      <if test="departheader != null">
+        DEPARTHEADER = #{departheader,jdbcType=VARCHAR},
+      </if>
+      <if test="departheaderpost != null">
+        DEPARTHEADERPOST = #{departheaderpost,jdbcType=VARCHAR},
+      </if>
+      <if test="departheaderphone != null">
+        DEPARTHEADERPHONE = #{departheaderphone,jdbcType=VARCHAR},
+      </if>
+      <if test="laborafeature != null">
+        LABORAFEATURE = #{laborafeature,jdbcType=VARCHAR},
+      </if>
+      <if test="grade != null">
+        GRADE = #{grade,jdbcType=VARCHAR},
+      </if>
+      <if test="indepentype != null">
+        INDEPENTYPE = #{indepentype,jdbcType=VARCHAR},
+      </if>
+      <if test="legaltype != null">
+        LEGALTYPE = #{legaltype,jdbcType=VARCHAR},
+      </if>
+      <if test="totalnumber != null">
+        TOTALNUMBER = #{totalnumber,jdbcType=DECIMAL},
+      </if>
+      <if test="manangernumber != null">
+        MANANGERNUMBER = #{manangernumber,jdbcType=DECIMAL},
+      </if>
+      <if test="technotestnumber != null">
+        TECHNOTESTNUMBER = #{technotestnumber,jdbcType=DECIMAL},
+      </if>
+      <if test="seniorprofenumber != null">
+        SENIORPROFENUMBER = #{seniorprofenumber,jdbcType=DECIMAL},
+      </if>
+      <if test="seniorproferatio != null">
+        SENIORPROFERATIO = #{seniorproferatio,jdbcType=DECIMAL},
+      </if>
+      <if test="intermedprofenumber != null">
+        INTERMEDPROFENUMBER = #{intermedprofenumber,jdbcType=DECIMAL},
+      </if>
+      <if test="intermedproferatio != null">
+        INTERMEDPROFERATIO = #{intermedproferatio,jdbcType=DECIMAL},
+      </if>
+      <if test="primaryprofenumber != null">
+        PRIMARYPROFENUMBER = #{primaryprofenumber,jdbcType=DECIMAL},
+      </if>
+      <if test="primaryproferatio != null">
+        PRIMARYPROFERATIO = #{primaryproferatio,jdbcType=DECIMAL},
+      </if>
+      <if test="yjsnumber != null">
+        YJSNUMBER = #{yjsnumber,jdbcType=DECIMAL},
+      </if>
+      <if test="dxbknumber != null">
+        DXBKNUMBER = #{dxbknumber,jdbcType=DECIMAL},
+      </if>
+      <if test="zknumber != null">
+        ZKNUMBER = #{zknumber,jdbcType=DECIMAL},
+      </if>
+      <if test="otherprofenumber != null">
+        OTHERPROFENUMBER = #{otherprofenumber,jdbcType=DECIMAL},
+      </if>
+      <if test="otherproferatio != null">
+        OTHERPROFERATIO = #{otherproferatio,jdbcType=DECIMAL},
+      </if>
+      <if test="assetsvalue != null">
+        ASSETSVALUE = #{assetsvalue,jdbcType=DECIMAL},
+      </if>
+      <if test="equipmenttotal != null">
+        EQUIPMENTTOTAL = #{equipmenttotal,jdbcType=DECIMAL},
+      </if>
+      <if test="importedtotal != null">
+        IMPORTEDTOTAL = #{importedtotal,jdbcType=DECIMAL},
+      </if>
+      <if test="propersitua != null">
+        PROPERSITUA = #{propersitua,jdbcType=DECIMAL},
+      </if>
+      <if test="propersituaratio != null">
+        PROPERSITUARATIO = #{propersituaratio,jdbcType=DECIMAL},
+      </if>
+      <if test="laboraarea != null">
+        LABORAAREA = #{laboraarea,jdbcType=DECIMAL},
+      </if>
+      <if test="testroomarea != null">
+        TESTROOMAREA = #{testroomarea,jdbcType=DECIMAL},
+      </if>
+      <if test="wenhenarea != null">
+        WENHENAREA = #{wenhenarea,jdbcType=DECIMAL},
+      </if>
+      <if test="outdoorarea != null">
+        OUTDOORAREA = #{outdoorarea,jdbcType=DECIMAL},
+      </if>
+      <if test="reportnum != null">
+        REPORTNUM = #{reportnum,jdbcType=DECIMAL},
+      </if>
+      <if test="industry != null">
+        INDUSTRY = #{industry,jdbcType=VARCHAR},
+      </if>
+      <if test="shouru != null">
+        SHOURU = #{shouru,jdbcType=VARCHAR},
+      </if>
+      <if test="wtjybg != null">
+        WTJYBG = #{wtjybg,jdbcType=VARCHAR},
+      </if>
+      <if test="wtjybgsr != null">
+        WTJYBGSR = #{wtjybgsr,jdbcType=VARCHAR},
+      </if>
+      <if test="zfjdccbg != null">
+        ZFJDCCBG = #{zfjdccbg,jdbcType=VARCHAR},
+      </if>
+      <if test="zfjdccbgsr != null">
+        ZFJDCCBGSR = #{zfjdccbgsr,jdbcType=VARCHAR},
+      </if>
+      <if test="laboratype != null">
+        LABORATYPE = #{laboratype,jdbcType=DECIMAL},
+      </if>
+      <if test="isblack != null">
+        ISBLACK = #{isblack,jdbcType=VARCHAR},
+      </if>
+      <if test="registtime != null">
+        REGISTTIME = #{registtime,jdbcType=DATE},
+      </if>
+      <if test="lastdate != null">
+        LASTDATE = #{lastdate,jdbcType=DATE},
+      </if>
+      <if test="loginpwd != null">
+        LOGINPWD = #{loginpwd,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where LIID = #{liid,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean">
+    update JG_LABORA_INFO
+    set LABORANAME = #{laboraname,jdbcType=VARCHAR},
+      JGDM = #{jgdm,jdbcType=VARCHAR},
+      DEC_TYSHXYDM = #{decTyshxydm,jdbcType=VARCHAR},
+      LABORAADDRESS = #{laboraaddress,jdbcType=VARCHAR},
+      XZQH = #{xzqh,jdbcType=VARCHAR},
+      POSTALCODE = #{postalcode,jdbcType=VARCHAR},
+      FAXNUM = #{faxnum,jdbcType=VARCHAR},
+      EMAIL = #{email,jdbcType=VARCHAR},
+      HEADER = #{header,jdbcType=VARCHAR},
+      HEADERPOST = #{headerpost,jdbcType=VARCHAR},
+      HEADERPHONE = #{headerphone,jdbcType=VARCHAR},
+      HEADERMOBILE = #{headermobile,jdbcType=VARCHAR},
+      CONTACTMEN = #{contactmen,jdbcType=VARCHAR},
+      CONTACTPOST = #{contactpost,jdbcType=VARCHAR},
+      CONTACTPHONE = #{contactphone,jdbcType=VARCHAR},
+      CONTACTMOBILE = #{contactmobile,jdbcType=VARCHAR},
+      UNITNAME = #{unitname,jdbcType=VARCHAR},
+      UNITADDRESS = #{unitaddress,jdbcType=VARCHAR},
+      UNITXZQH = #{unitxzqh,jdbcType=VARCHAR},
+      UNITPOSTAL = #{unitpostal,jdbcType=VARCHAR},
+      UNITFAX = #{unitfax,jdbcType=VARCHAR},
+      UNITEMAIL = #{unitemail,jdbcType=VARCHAR},
+      UNITHEADER = #{unitheader,jdbcType=VARCHAR},
+      UNITHEADERPOST = #{unitheaderpost,jdbcType=VARCHAR},
+      UNITHEADERPHONE = #{unitheaderphone,jdbcType=VARCHAR},
+      DEPARTNAME = #{departname,jdbcType=VARCHAR},
+      DEPARTADDRESS = #{departaddress,jdbcType=VARCHAR},
+      DEPARTXZQH = #{departxzqh,jdbcType=VARCHAR},
+      DEPARTPOSTAL = #{departpostal,jdbcType=VARCHAR},
+      DEPARTFAX = #{departfax,jdbcType=VARCHAR},
+      DEPARTEMAIL = #{departemail,jdbcType=VARCHAR},
+      DEPARTHEADER = #{departheader,jdbcType=VARCHAR},
+      DEPARTHEADERPOST = #{departheaderpost,jdbcType=VARCHAR},
+      DEPARTHEADERPHONE = #{departheaderphone,jdbcType=VARCHAR},
+      LABORAFEATURE = #{laborafeature,jdbcType=VARCHAR},
+      GRADE = #{grade,jdbcType=VARCHAR},
+      INDEPENTYPE = #{indepentype,jdbcType=VARCHAR},
+      LEGALTYPE = #{legaltype,jdbcType=VARCHAR},
+      TOTALNUMBER = #{totalnumber,jdbcType=DECIMAL},
+      MANANGERNUMBER = #{manangernumber,jdbcType=DECIMAL},
+      TECHNOTESTNUMBER = #{technotestnumber,jdbcType=DECIMAL},
+      SENIORPROFENUMBER = #{seniorprofenumber,jdbcType=DECIMAL},
+      SENIORPROFERATIO = #{seniorproferatio,jdbcType=DECIMAL},
+      INTERMEDPROFENUMBER = #{intermedprofenumber,jdbcType=DECIMAL},
+      INTERMEDPROFERATIO = #{intermedproferatio,jdbcType=DECIMAL},
+      PRIMARYPROFENUMBER = #{primaryprofenumber,jdbcType=DECIMAL},
+      PRIMARYPROFERATIO = #{primaryproferatio,jdbcType=DECIMAL},
+      YJSNUMBER = #{yjsnumber,jdbcType=DECIMAL},
+      DXBKNUMBER = #{dxbknumber,jdbcType=DECIMAL},
+      ZKNUMBER = #{zknumber,jdbcType=DECIMAL},
+      OTHERPROFENUMBER = #{otherprofenumber,jdbcType=DECIMAL},
+      OTHERPROFERATIO = #{otherproferatio,jdbcType=DECIMAL},
+      ASSETSVALUE = #{assetsvalue,jdbcType=DECIMAL},
+      EQUIPMENTTOTAL = #{equipmenttotal,jdbcType=DECIMAL},
+      IMPORTEDTOTAL = #{importedtotal,jdbcType=DECIMAL},
+      PROPERSITUA = #{propersitua,jdbcType=DECIMAL},
+      PROPERSITUARATIO = #{propersituaratio,jdbcType=DECIMAL},
+      LABORAAREA = #{laboraarea,jdbcType=DECIMAL},
+      TESTROOMAREA = #{testroomarea,jdbcType=DECIMAL},
+      WENHENAREA = #{wenhenarea,jdbcType=DECIMAL},
+      OUTDOORAREA = #{outdoorarea,jdbcType=DECIMAL},
+      REPORTNUM = #{reportnum,jdbcType=DECIMAL},
+      INDUSTRY = #{industry,jdbcType=VARCHAR},
+      SHOURU = #{shouru,jdbcType=VARCHAR},
+      WTJYBG = #{wtjybg,jdbcType=VARCHAR},
+      WTJYBGSR = #{wtjybgsr,jdbcType=VARCHAR},
+      ZFJDCCBG = #{zfjdccbg,jdbcType=VARCHAR},
+      ZFJDCCBGSR = #{zfjdccbgsr,jdbcType=VARCHAR},
+      LABORATYPE = #{laboratype,jdbcType=DECIMAL},
+      ISBLACK = #{isblack,jdbcType=VARCHAR},
+      REGISTTIME = #{registtime,jdbcType=DATE},
+      LASTDATE = #{lastdate,jdbcType=DATE},
+      LOGINPWD = #{loginpwd,jdbcType=VARCHAR}
+    where LIID = #{liid,jdbcType=VARCHAR}
+  </update>
+</mapper>
