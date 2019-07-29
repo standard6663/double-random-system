@@ -115,7 +115,7 @@ public class IndexController {
         List<String> xzqhList = JSON.parseArray(request.getParameter("xzqhList"),String.class);
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        List<ProTypeInfoBean> proTypeInfoBeans = iProTypeInfoService.selectAll();
+            List<ProTypeInfoBean> proTypeInfoBeans = iProTypeInfoService.selectAll();
         if(xzqhList!=null){
             proTypeInfoBeans.forEach(proTypeInfoBean -> {
                         String proTypeInfoBeanId = proTypeInfoBean.getId();
