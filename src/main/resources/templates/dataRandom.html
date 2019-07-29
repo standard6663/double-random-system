@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +40,7 @@
             setTimeout(function(){
                 $(".company .list").append("<div class='list-item' id='"+LABORANAME+"'>"+LABORANAME+"</div>");
                 var obj = document.getElementById(LABORANAME);
-                document.getElementById("JYJCJG").scrollTop = obj.offsetTop;
+                document.getElementById("qy").scrollTop = obj.offsetTop;
             }, 1500);
         }
         function expertRandom(ZJ_NAME) {
@@ -51,7 +52,7 @@
             setTimeout(function(){
                 $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>"+ZJ_NAME+"</div>");
                 var obj = document.getElementById(ZJ_NAME);
-                document.getElementById("JCZRY").scrollTop = obj.offsetTop;
+                document.getElementById("zj").scrollTop = obj.offsetTop;
             }, 1500);
         }
         $(document).ready(function () {
@@ -59,38 +60,45 @@
                 horizrailenabled: false,
                 autohidemode: 'hidden',
             });
+            var taskId = "[[${taskId}]]";
+            if(taskId==null || taskId==""){
+                alert("任务不存在");
+            }else{
+                $.ajax({
+                    url: "dataFlowInController/selectByQyAnd",
+                    type:"post",
+                    data:{taskId:taskId},
+                    success: function (data) {
 
-            $.ajax({
-                url: "./json/qyAndZj.json",
-                success: function (data) {
+                        var QYINFO = data.data.qyEntInfoFzBeans;
 
-                    var QYINFO = data.QYINFO;
+                        for( var i = 0 ; i < QYINFO.length ; i++ ){
+                            (function(i) {
+                                var LABORANAME = QYINFO[i].decDwmc;
+                                setTimeout(function() {
+                                    companyRandom(LABORANAME);
+                                }, (i + 1) * 90);
+                            })(i)
+                        }
+                        var ZJINFO = data.data.orgZjUserBeans;
+                        for( var j = 0 ; j < ZJINFO.length ; j++ ){
+                            (function(j) {
+                                var ZJ_NAME = ZJINFO[j].zjName;
+                                setTimeout(function() {
+                                    expertRandom(ZJ_NAME);
+                                }, (j + 1) * 300);
+                            })(j)
+                        }
 
-                    for( var i = 0 ; i < QYINFO.length ; i++ ){
-                        (function(i) {
-                            var LABORANAME = QYINFO[i].LABORANAME;
-                            setTimeout(function() {
-                                companyRandom(LABORANAME);
-                            }, (i + 1) * 90);
-                        })(i)
+                        // setTimeout(function(){window.location.href="resultDisplay.html";}, QYINFO.length * 90 +1500);
+
                     }
-                    var ZJINFO = data.ZJINFO;
-                    for( var j = 0 ; j < ZJINFO.length ; j++ ){
-                        (function(j) {
-                            var ZJ_NAME = ZJINFO[j].ZJ_NAME;
-                            setTimeout(function() {
-                                expertRandom(ZJ_NAME);
-                            }, (j + 1) * 300);
-                        })(j)
-                    }
+                });
+            }
 
-                    // setTimeout(function(){window.location.href="resultDisplay.html";}, QYINFO.length * 90 +1500);
-
-                }
-            });
         });
     </script>
-    <title>entry</title>
+    <title>行政监督检查工作台</title>
 </head>
 
 <body style="overflow: hidden">
@@ -114,9 +122,9 @@
         <div class="tab">
             <div class="left-holder"></div>
             <div class="tab-bar">
-                <div class="tab-item">源数据选择</div>
-                <div class="tab-item">随机条件设置</div>
-                <div class="tab-item current">随机结果</div>
+                <a class="tab-item" th:href="@{/entry}">源数据选择</a>
+                <a class="tab-item" th:href="@{/randomConditionSetting}">随机条件设置</a>
+                <a class="tab-item current" th:href="@{/dataRandom(taskId=${taskId})}">随机结果</a>
             </div>
             <div class="right-holder"></div>
         </div>
@@ -127,16 +135,16 @@
                 <div class="top"></div>
                 <div class="center"></div>
                 <div class="bottom"></div>
-                <div class="panel-title">检验检测机构</div>
-                <div class="list scroll-area" id="JYJCJG">
+                <div class="panel-title">企&nbsp;业</div>
+                <div class="list scroll-area" id="qy">
                 </div>
             </div>
             <div class="panel expert">
                 <div class="top"></div>
                 <div class="center"></div>
                 <div class="bottom"></div>
-                <div class="panel-title">检查组人员</div>
-                <div class="list scroll-area" id="JCZRY">
+                <div class="panel-title">专&nbsp;家</div>
+                <div class="list scroll-area" id="zj">
                 </div>
             </div>
         </div>

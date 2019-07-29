@@ -4,6 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.TaskInfoBeanMapper;
+import www.susing.cn.doublerandomsystem.model.mapper.jyjc.HyflBeanMapper;
 import www.susing.cn.doublerandomsystem.model.mapper.pqc.DxzqhBeanMapper;
 
 import javax.annotation.Resource;
@@ -24,6 +25,9 @@ public class TestController {
     @Resource
     private TaskInfoBeanMapper mTaskInfoBeanMapper;
 
+    @Resource
+    private HyflBeanMapper mHyflBeanMapper;
+
     @ResponseBody
     @RequestMapping("/testXzqh")
     public Object testXzqh(){
@@ -40,6 +44,12 @@ public class TestController {
     @RequestMapping("/testTaskInfo")
     public Object testTaskInfo(){
         return mTaskInfoBeanMapper.selectByPrimaryKey("1");
+    }
+
+    @ResponseBody
+    @RequestMapping("/testHyfl")
+    public Object testHyfl(){
+        return mHyflBeanMapper.selectByPrimaryKey("00");
     }
 
 }

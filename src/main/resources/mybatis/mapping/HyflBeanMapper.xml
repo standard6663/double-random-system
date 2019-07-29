@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.jyjc.HyflBeanMapper">
+  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.jyjc.HyflBean">
+    <id column="HYFL_DM" jdbcType="VARCHAR" property="hyflDm" />
+    <result column="HYFL_MC" jdbcType="VARCHAR" property="hyflMc" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    HYFL_DM, HYFL_MC
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from HYFL
+    where HYFL_DM = #{hyflDm,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from HYFL
+    where HYFL_DM = #{hyflDm,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.HyflBean">
+    insert into HYFL (HYFL_DM, HYFL_MC)
+    values (#{hyflDm,jdbcType=VARCHAR}, #{hyflMc,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.HyflBean">
+    insert into HYFL
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="hyflDm != null">
+        HYFL_DM,
+      </if>
+      <if test="hyflMc != null">
+        HYFL_MC,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="hyflDm != null">
+        #{hyflDm,jdbcType=VARCHAR},
+      </if>
+      <if test="hyflMc != null">
+        #{hyflMc,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.HyflBean">
+    update HYFL
+    <set>
+      <if test="hyflMc != null">
+        HYFL_MC = #{hyflMc,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where HYFL_DM = #{hyflDm,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.jyjc.HyflBean">
+    update HYFL
+    set HYFL_MC = #{hyflMc,jdbcType=VARCHAR}
+    where HYFL_DM = #{hyflDm,jdbcType=VARCHAR}
+  </update>
+</mapper>

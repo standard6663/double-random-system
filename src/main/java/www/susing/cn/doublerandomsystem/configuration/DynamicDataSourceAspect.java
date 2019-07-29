@@ -35,9 +35,9 @@ public class DynamicDataSourceAspect {
     private static final String TABLE_PQC = "pqc";
 
     /**
-     * 特种设备数据库
+     * 检验检测数据库
      */
-    private static final String TABLE_RDPUSH = "rdpush";
+    private static final String TABLE_JYJC= "jyjc";
 
     /**
      * Dao aspect.
@@ -57,7 +57,7 @@ public class DynamicDataSourceAspect {
         String declaringTypeName = point.getSignature().getDeclaringTypeName();
         if (declaringTypeName.contains(TABLE_PQC)) {
             DynamicDataSourceContextHolder.setDataSourceKey(DataSourceKey.slavePqc.name());
-        }else if(declaringTypeName.contains(TABLE_RDPUSH)){
+        }else if(declaringTypeName.contains(TABLE_JYJC)){
             DynamicDataSourceContextHolder.setDataSourceKey(DataSourceKey.slaveRdPush.name());
         }
     }

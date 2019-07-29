@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout">
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -12,19 +13,21 @@
     <script src="./js/jquery.nicescroll.min.js"></script>
     <script>
         $(document).ready(function () {
-            $('.scroll-area').niceScroll();
-            $('.initial-list').niceScroll({
-                autohidemode: "hidden",
+            $('.scroll-area').niceScroll({
+                autohidemode: "leave",
+                cursorcolor: "#2cd5ff",
+                cursoropacitymax: .7,
+                zindex: "100",
             });
         });
         $(document).keydown(function(event){
             if(event.keyCode == 32){
-                window.location.href="dataFlowIn.html";
+
             }
         });
 
     </script>
-    <title>entry</title>
+    <title>行政监督检查工作台</title>
 </head>
 
 <body>
@@ -48,9 +51,9 @@
         <div class="tab">
             <div class="left-holder"></div>
             <div class="tab-bar">
-                <div class="tab-item current">源数据选择</div>
-                <div class="tab-item">随机条件设置</div>
-                <div class="tab-item">随机结果</div>
+                <a class="tab-item current" th:href="@{/entry(taskId=${taskId})}">源数据选择</a>
+                <a class="tab-item" th:href="@{/randomConditionSetting(taskId=${taskId})}">随机条件设置</a>
+                <a class="tab-item" th:href="@{/dataRandom(taskId=${taskId})}">随机结果</a>
             </div>
             <div class="right-holder"></div>
         </div>
@@ -64,7 +67,7 @@
                 <table class="region-all-in">
                     <tr>
                         <td class="checkbox-grid"><label class="checkbox"><input type="checkbox" id="allQh" name="allQh" checked="checked"/></label></td>
-                        <td>选择全省</td>
+                        <td>选择全部</td>
                         <td class="count-grid"></td>
                     </tr>
                 </table>
@@ -75,242 +78,21 @@
                 </div>
             </div>
             <div class="action">
-                <div class="start" onclick="window.location.href='randomConditionSetting.html'">检查范围设置</div>
+                <div class="start" onclick="start()">检查范围设置</div>
             </div>
             <div class="panel product-category">
                 <div class="top"></div>
                 <div class="center"></div>
                 <div class="bottom"></div>
                 <div class="panel-title">检验检测机构分类</div>
-                <div class="initial-list">
-                    <div class="initial-item empty">A</div>
-                    <div class="initial-item empty">B</div>
-                    <div class="initial-item" onclick="scrollfl('C')">C</div>
-                    <div class="initial-item" onclick="scrollfl('D')">D</div>
-                    <div class="initial-item empty" >E</div>
-                    <div class="initial-item" onclick="scrollfl('F')">F</div>
-                    <div class="initial-item" onclick="scrollfl('G')">G</div>
-                    <div class="initial-item" onclick="scrollfl('H')">H</div>
-                    <div class="initial-item empty">I</div>
-                    <div class="initial-item" onclick="scrollfl('J')">J</div>
-                    <div class="initial-item empty">K</div>
-                    <div class="initial-item empty">L</div>
-                    <div class="initial-item empty">M</div>
-                    <div class="initial-item" onclick="scrollfl('N')">N</div>
-                    <div class="initial-item empty">O</div>
-                    <div class="initial-item empty">P</div>
-                    <div class="initial-item" onclick="scrollfl('Q')">Q</div>
-                    <div class="initial-item empty">R</div>
-                    <div class="initial-item" onclick="scrollfl('S')">S</div>
-                    <div class="initial-item empty">T</div>
-                    <div class="initial-item empty">U</div>
-                    <div class="initial-item empty">V</div>
-                    <div class="initial-item" onclick="scrollfl('W')">W</div>
-                    <div class="initial-item empty">X</div>
-                    <div class="initial-item" onclick="scrollfl('Y')">Y</div>
-                    <div class="initial-item" onclick="scrollfl('Z')">Z</div>
+                <div class="initial-list" id="letterArea">
+
+
                 </div>
                 <div id="gycpfl" class="scroll-area">
-                    <div id="A">
-                    </div>
-                    <div id="B">
-                    </div>
-                    <div class="initial-grid" id="C">
-                        <div class="initial">C</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>采矿冶金</td>
-                                <td class="count-grid">15</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div class="initial-grid" id="D">
-                        <div class="initial">D</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>电子信息</td>
-                                <td class="count-grid">5</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div id="E">
-                    </div>
-                    <div class="initial-grid" id="F">
-                        <div class="initial">F</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>纺织服装</td>
-                                <td class="count-grid">9</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div class="initial-grid" id="G">
-                        <div class="initial">G</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>公安刑事技术</td>
-                                <td class="count-grid">86</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div class="initial-grid" id="H">
-                        <div class="initial">H</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>环境与环保</td>
-                                <td class="count-grid">155</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>化工</td>
-                                <td class="count-grid">5</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div id="I">
-                    </div>
-                    <div class="initial-grid" id="J">
-                        <div class="initial">J</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>建筑工程</td>
-                                <td class="count-grid">324</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>建材</td>
-                                <td class="count-grid">7</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>机动车安检</td>
-                                <td class="count-grid">229</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>机械</td>
-                                <td class="count-grid">28</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div id="K">
-                    </div>
-                    <div id="L">
-                    </div>
-                    <div id="M">
-                    </div>
-                    <div class="initial-grid" id="N">
-                        <div class="initial">N</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>农牧渔业</td>
-                                <td class="count-grid">23</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>能源</td>
-                                <td class="count-grid">175</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div id="O">
-                    </div>
-                    <div id="P">
-                    </div>
-                    <div class="initial-grid" id="Q">
-                        <div class="initial">Q</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>轻工</td>
-                                <td class="count-grid">3</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>其他</td>
-                                <td class="count-grid">30</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div id="R">
-                    </div>
-                    <div class="initial-grid" id="S">
-                        <div class="initial">S</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>食品</td>
-                                <td class="count-grid">152</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>司法鉴定</td>
-                                <td class="count-grid">4</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>水质</td>
-                                <td class="count-grid">12</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>生物安全</td>
-                                <td class="count-grid">0</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div id="T">
-                    </div>
-                    <div id="U">
-                    </div>
-                    <div id="V">
-                    </div>
-                    <div class="initial-grid" id="W">
-                        <div class="initial">W</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>卫生计生</td>
-                                <td class="count-grid">25</td>
-                            </tr>
 
-                        </table>
-                    </div>
-                    <div id="X">
-                    </div>
-                    <div class="initial-grid" id="Y">
-                        <div class="initial">Y</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>医疗器械</td>
-                                <td class="count-grid">1</td>
-                            </tr>
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>医学</td>
-                                <td class="count-grid">1</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div class="initial-grid" id="Z">
-                        <div class="initial">Z</div>
-                        <table class="category-list">
-                            <tr>
-                                <td class="checkbox-grid"><label class="checkbox"><input type="checkbox"/></label></td>
-                                <td>综合</td>
-                                <td class="count-grid">13</td>
-                            </tr>
 
-                        </table>
-                    </div>
+
                 </div>
             </div>
         </div>
@@ -342,30 +124,26 @@
         }
     </script>
 
-    <script>
+    <script>//加载地区动画
         var xzqhListBean;
         var xzqhCountList;
         $(function() {
             $.ajax({
                 url: "indexController/getXzqhIdAndMc",
-                async:false,
+                type:"post",
                 success: function (data) {
                     xzqhListBean=data.data.jsonArray;
                     timedCount();
                 }
             });
             $.ajax({
-                url: "indexController/getXzqhCount",
-                async:false,
+                url: "indexController/getXzqhBeanAndCount",
+                type:"post",
                 success: function (data) {
                     xzqhCountList = data.data;
                 }
             });
-
         });
-
-
-       var numberAnime = [];
 
         var index = 0;
         function timedCount() {
@@ -374,7 +152,11 @@
                 var spanId = "spanNumber-"+index;
                 var trhtml = "";
                 trhtml += "<tr>";
-                trhtml += "<td class=\"checkbox-grid\"><label class=\"checkbox\"><input onclick=\"setQhOption()\" type=\"checkbox\" name=\"qh\" id=\""+xzqhListBean[index-1].name+"\"  checked=\"checked\"/></label></td>";
+                trhtml += "<td class=\"checkbox-grid\"><label class=\"checkbox\">" +
+                    "<input onclick=\"setQhOption()\" type=\"checkbox\" name=\"qh\" id=\""+xzqhListBean[index-1].name+"\"  checked=\"checked\"/>" +
+                    "<input type=\"hidden\" id=\""+xzqhListBean[index-1].name+"-id\" value=\""+xzqhListBean[index-1].relateId+"\"/>" +
+                    "<input type=\"hidden\" id=\""+xzqhListBean[index-1].name+"-type\" value=\""+xzqhListBean[index-1].type+"\"/>" +
+                    "</label></td>";
                 trhtml += "<td>"+xzqhListBean[index-1].name+"</td>";
                 trhtml += "<td class=\"count-grid\"><span id=\""+spanId+"\">0</span></td>";
                 trhtml += "</tr>";
@@ -398,6 +180,8 @@
 
         }
 
+        var numberAnime = [];
+
         function play(i) {
                 var spanId = "spanNumber-"+(i+1);
                 var spanTag = document.getElementById(spanId);
@@ -408,16 +192,202 @@
                     innerHTML: [0, count],
                     easing: 'linear',
                     round: 1, // Will round the animated value to 1 decimal
-                    duration: count,
+                    duration: count*10,
                 });
 
                 numberAnime.push(animation);
                 numberAnime[i].restart();
-
         }
     </script>
+    <script type="text/javascript" src="./js/pinyin_dict_firstletter.js"></script>
+    <script type="text/javascript" src="./js/pinyinUtil.js"></script>
+    <script type="text/javascript">
+        pinyinUtil.getFirstLetter('公');
+    </script>
+
+    <script>//加载机构动画
+        var proTypeInfo;
+        var proTypeCountList;
+        var a=new Array(),b=new Array(),c=new Array(),d=new Array(),e=new Array(),f=new Array(),g=new Array(),
+            h=new Array(),i=new Array(),j=new Array(),k=new Array(),l=new Array(),m=new Array(),n=new Array(),
+            o=new Array(),p=new Array(),q=new Array(),r=new Array(),s=new Array(),t=new Array(),u=new Array(),
+            v=new Array(),w=new Array(),x=new Array(),y=new Array(),z=new Array();
+        var proTypeList=[{type:"A",con:a},{type:"B",con:b},{type:"C",con:c},{type:"D",con:d},{type:"E",con:e},{type:"F",con:f},{type:"G",con:g},
+            {type:"H",con:h},{type:"I",con:i},{type:"J",con:j},{type:"K",con:k},{type:"L",con:l},{type:"M",con:m},{type:"N",con:n},
+            {type:"O",con:o},{type:"P",con:p},{type:"Q",con:q},{type:"R",con:r},{type:"S",con:s},{type:"T",con:t},
+            {type:"U",con:u},{type:"V",con:v},{type:"W",con:w},{type:"X",con:x},{type:"Y",con:y},{type:"Z",con:z}];
+
+        $(function() {
+            $.ajax({
+                url: "indexController/getProtypeInfoIdAndMc",
+                type:"post",
+                success: function (data) {
+                    proTypeInfo=data.data.jsonArray;
+                    for(var i=0;i<proTypeInfo.length;i++){
+                        var firstChinese = proTypeInfo[i].name.substr(0,1);
+                        proTypeInfo[i].firstetter=pinyinUtil.getFirstLetter(firstChinese);
+                        if(proTypeInfo[i].firstetter=="A"){
+                            a.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="B"){
+                            b.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="C"){
+                            c.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="D"){
+                            d.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="E"){
+                            e.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="F"){
+                            f.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="G"){
+                            g.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="H"){
+                            h.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="I"){
+                            i.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="J"){
+                            j.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="K"){
+                            k.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="L"){
+                            l.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="M"){
+                            m.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="N"){
+                            n.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="O"){
+                            o.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="P"){
+                            p.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="Q"){
+                            q.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="R"){
+                            r.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="S"){
+                            s.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="T"){
+                            t.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="U"){
+                            u.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="V"){
+                            v.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="W"){
+                            w.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="X"){
+                            x.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="Y"){
+                            y.push(proTypeInfo[i]);
+                        }else if(proTypeInfo[i].firstetter=="Z"){
+                            z.push(proTypeInfo[i]);
+                        }
+                    }
+                    letterArea()
+                    timedCount2();
+                }
+            });
+            $.ajax({
+                url: "indexController/getProTypeInfoCount",
+                type:"post",
+                async:false,
+                success: function (data) {
+                    proTypeCountList = data.data;
+                }
+            });
+        });
+
+        function letterArea() {
+            var html="";
+            for(var i=0;i<proTypeList.length;i++){
+                if(proTypeList[i].con.length>0){
+                    html += "<div class=\"initial-item\" onclick=\"scrollfl('"+proTypeList[i].type+"')\">"+proTypeList[i].type+"</div>";
+                }else{
+                    html += "<div class=\"initial-item empty\">"+proTypeList[i].type+"</div>";
+                }
+                $("#letterArea").html(html);
+            }
+        }
+        var index2 = 0;
+        var index3 = 0;
+        var index4 = 0;
+        function timedCount2() {
+
+            index2++;
+            if (index2 <= proTypeList.length) {
+
+                var con = proTypeList[index2-1].con;
+                var type = proTypeList[index2-1].type;
+                if(con.length>0){
+                    index3++;
+                    var divhtml = "";
+                    divhtml += "<div class=\"initial-grid\" id=\""+type+"\">";
+                    divhtml += "<div class=\"initial\">"+type+"</div>";
+                    divhtml += "<table class=\"category-list\">";
+                    for(var j=0;j<con.length;j++){
+                        index4++;
+                        var spanTypeId = "typeNumber-"+index4;
+                        divhtml += "<tr>";
+                        divhtml += "<td class=\"checkbox-grid\"><label class=\"checkbox\">";
+                        divhtml += "<input name=\"fllx\" id=\""+con[j].relateId+"\" class=\""+con[j].type+"\" type=\"checkbox\"/>";
+                        divhtml += "</label></td>";
+                        divhtml += "<td>"+con[j].name+"</td>";
+                        divhtml += "<td class=\"count-grid\"><span id=\""+spanTypeId+"\" class=\""+con[j].relateId+"\">0</span></td>";
+                        divhtml += "</tr>";
+                    }
+                    divhtml += "</table>";
+                    divhtml += "</div>";
+                    $("#gycpfl").append(divhtml);
+
+                    // 控制延时时间  模拟重力加速度
+                    var time2 = 200 - index3 * 20;
+                    time2 = time2 <= 30 ? 30 : time2;
+                    anime({
+                        targets: divhtml,
+                        translateY: [-50, 0], // from 100 to 250
+                        duration: time2,
+                        opacity: [0, 1],
+                        easing: 'linear'
+                    });
+
+                    (function(index3) {
+                        var start = index4-con.length;
+                        var end = index4;
+                        setTimeout(function (){
+                            timedCount2();
+                            play2(start,end);
+                        }, time2)
+                    })(index3)
+                }else{
+                    var divhtml = "<div id=\""+type+"\"></div>";
+                    $("#gycpfl").append(divhtml);
+                    timedCount2();
+                }
+            }
+        }
+
+        var numberAnime2 = [];
+
+        function play2(start,end) {
+            for(var k=0;k<(end-start);k++){
+                var spanTypeId = "typeNumber-"+(start+k+1);
+                var spanTag = document.getElementById(spanTypeId);
+                var count = proTypeCountList[spanTag.className];
+                // 创建内部信息  标题+数量
+                var animation = anime({
+                    targets: spanTag,
+                    innerHTML: [0, count],
+                    easing: 'linear',
+                    round: 1, // Will round the animated value to 1 decimal
+                    duration: count*20,
+                });
+
+                numberAnime2.push(animation);
+                numberAnime2[start+k].restart();
+            }
+        }
+    </script>
+
     <script src="./js/map.js"></script>
-    <script>
+
+    <script>//地区选择与地图联动
         // 处理点击事件
         myChart.on('click', function (params) {
             var qy = document.getElementById(params.name);
@@ -440,24 +410,94 @@
 
         function setQhOption(){
             var data = [];
+            var xzqhList = new Array();
             $("input[name='qh']:checked").each(function () {
                 var obj = {
                     name:this.id,
                     selected:true
                 }
                 data.push(obj);
+                xzqhList.push($("#"+this.id+"-id").val());
             });
             myChart.setOption({
                 series: [{ //绘制地图
                     data: data
                 }]
             });
+            play3(xzqhList);
         }
 
+        function play3(xzqhList) {
+            numberAnime2.length=0;
+            $.ajax({
+                url: "indexController/getProTypeInfoCount",
+                type:"post",
+                async:false,
+                dataType: "json",
+                data:{xzqhList:JSON.stringify(xzqhList)},
+                success: function (data) {
+                    proTypeCountList = data.data;
+                }
+            });
+            for(var i = 0;i<index4;i++){
+                var spanTypeId = "typeNumber-"+(i+1);
+                var spanTag = document.getElementById(spanTypeId);
+                var count = proTypeCountList[spanTag.className];
+                // 创建内部信息  标题+数量
+                var animation = anime({
+                    targets: spanTag,
+                    innerHTML: [0, count],
+                    easing: 'linear',
+                    round: 1, // Will round the animated value to 1 decimal
+                    duration: count*20,
+                });
+
+                numberAnime2.push(animation);
+                numberAnime2[i].restart();
+            }
+        }
         function scrollfl(alphabet){
             var obj = document.getElementById(alphabet);
             document.getElementById("gycpfl").scrollTop = obj.offsetTop;
         }
+    </script>
+    <script th:inline="javascript">//提交
+    // <![CDATA[
+        function start() {
+            var m = 0;
+            var filter = new Array();
+            $("input[name='qh']:checked").each(function () {
+                var FilterConditionBean={};
+                FilterConditionBean['relateId']=$("#"+this.id+"-id").val();
+                FilterConditionBean['type']=$("#"+this.id+"-type").val();
+                filter.push(FilterConditionBean);
+                m++;
+            });
+            $("input[name='fllx']:checked").each(function () {
+                var FilterConditionBean={};
+                FilterConditionBean['relateId']=this.id;
+                FilterConditionBean['type']=this.className;
+                filter.push(FilterConditionBean);
+            });
+            var taskId = "[[${taskId}]]";
+            if(m==0){
+                alert("请选择地区");
+            }else{
+                $.ajax({
+                    url: "indexController/saveFilter",
+                    type:"post",
+                    data:{taskId:taskId,filter:JSON.stringify(filter)},
+                    success: function (data) {
+                        if(data.code==200){
+                            window.location.href="randomConditionSetting?taskId="+data.data.taskInfoId;
+                        }else{
+                            alert("范围设置出错");
+                        }
+                    }
+                });
+            }
+        }
+    // ]]>
     </script>
 </body>
 
