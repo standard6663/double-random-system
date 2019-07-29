@@ -24,7 +24,7 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
     }
     /**
      *通过行政的集合Id和企业证书类型ID集合查询专家
-     * @param 
+     * @param
      * @param count 数量
      * @mbg.generated 2019-07-22
      * @return  List 查询专家
@@ -33,5 +33,10 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
     public List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(List<String> protypeIdList, int count) {
 
         return orgZjUserBeanMapper.selectZjSjByorgZjUserBeanList(protypeIdList,count);
+    }
+
+    @Override
+    public List<OrgZjUserBean> selectOrgZjUserBeanByzjIdList(List<String> zjIdList) {
+        return orgZjUserBeanMapper.selectOrgZjUserBeanByzjIdList(zjIdList);
     }
 }

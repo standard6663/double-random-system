@@ -44,4 +44,6 @@ public interface IQyEntInfoService {
      * @return List 企业集合
      */
     List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList,  int count);
+
+    List<QyEntInfoBean> selectQyEntInfoByqyIdList(List<String> qyIdList);
 }

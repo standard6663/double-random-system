@@ -20,4 +20,6 @@ public interface IOrgZjUserService {
      * @return  List 查询专家
      */
     List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(List<String> protypeIdList, int count);
+
+    List<OrgZjUserBean> selectOrgZjUserBeanByzjIdList(List<String> zjIdList);
 }

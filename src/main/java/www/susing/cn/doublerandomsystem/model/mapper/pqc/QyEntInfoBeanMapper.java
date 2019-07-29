@@ -50,4 +50,6 @@ public interface QyEntInfoBeanMapper {
      * @return List 企业集合
      */
     List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(@Param("xzqhIdList") List<String> xzqhIdList,@Param("protypeIdList") List<String> protypeIdList, @Param("count") int count);
+
+    List<QyEntInfoBean> selectQyEntInfoByqyIdList(@Param("qyIdList") List<String> qyIdList);
 }

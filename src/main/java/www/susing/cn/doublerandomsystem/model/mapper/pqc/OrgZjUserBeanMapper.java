@@ -34,4 +34,6 @@ public interface OrgZjUserBeanMapper {
      * @return  List 查询专家
      */
     List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(@Param("protypeIdList") List<String> protypeIdList,@Param("count") int count);
+
+    List<OrgZjUserBean> selectOrgZjUserBeanByzjIdList(@Param("zjIdList") List<String> zjIdList);
 }

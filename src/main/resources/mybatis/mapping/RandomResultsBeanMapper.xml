@@ -103,4 +103,7 @@
       USAGE_STATE = #{usageState,jdbcType=DECIMAL}
     where RANDOM_RESULT_ID = #{randomResultId,jdbcType=VARCHAR}
   </update>
+  <select id="selectByTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    SELECT * from RANDOM_RESULTS where TASK_ID = #{taskId}
+  </select>
 </mapper>

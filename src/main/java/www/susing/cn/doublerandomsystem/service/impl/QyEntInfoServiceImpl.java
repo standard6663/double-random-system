@@ -58,11 +58,12 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
      */
     @Override
     public List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList,  int count) {
-       /* List<String> qyEntInfoIdList=new ArrayList<>();
-        qyEntInfoBeanList.forEach(qyEntInfoBean -> {
-            qyEntInfoIdList.add(qyEntInfoBean.getId());
-        });*/
         return qyEntInfoBeanMapper.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count);
+    }
+
+    @Override
+    public List<QyEntInfoBean> selectQyEntInfoByqyIdList(List<String> qyIdList) {
+        return qyEntInfoBeanMapper.selectQyEntInfoByqyIdList(qyIdList);
     }
 
 }
