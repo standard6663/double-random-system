@@ -52,17 +52,17 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
     }
     /**
      *  通过企业集合和数量查询企业
-     *  @param  qyEntInfoBeanList 企业集合
+     *
      *  @param  count 数量
      * @return List 企业集合
      */
     @Override
-    public List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<QyEntInfoBean> qyEntInfoBeanList, int count) {
-        List<String> qyEntInfoIdList=new ArrayList<>();
+    public List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList,  int count) {
+       /* List<String> qyEntInfoIdList=new ArrayList<>();
         qyEntInfoBeanList.forEach(qyEntInfoBean -> {
             qyEntInfoIdList.add(qyEntInfoBean.getId());
-        });
-        return qyEntInfoBeanMapper.selectQySjByQyEntInfoBeanList(qyEntInfoIdList,count);
+        });*/
+        return qyEntInfoBeanMapper.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count);
     }
 
 }

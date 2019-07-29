@@ -45,9 +45,9 @@ public interface QyEntInfoBeanMapper {
 
     /**
      *  通过企业集合和数量查询企业
-     *  @param  qyEntInfoIdList 企业Id集合
+     *  @param
      *  @param  count 数量
      * @return List 企业集合
      */
-    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(@Param("qyEntInfoBeanList") List<String> qyEntInfoIdList, @Param("count") int count);
+    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(@Param("xzqhIdList") List<String> xzqhIdList,@Param("protypeIdList") List<String> protypeIdList, @Param("count") int count);
 }

@@ -29,10 +29,9 @@ public interface OrgZjUserBeanMapper {
 
     /**
      *通过行政的集合Id和企业证书类型ID集合查询专家
-     * @param orgZjUserIdList  专家Id集合
      * @param count 数量
      * @mbg.generated 2019-07-22
      * @return  List 查询专家
      */
-    List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(@Param("orgZjUserIdList") List<String> orgZjUserIdList,@Param("count") int count);
+    List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(@Param("protypeIdList") List<String> protypeIdList,@Param("count") int count);
 }

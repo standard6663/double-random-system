@@ -328,7 +328,7 @@
         </if>
     </select>
     <select id="selectZjSjByorgZjUserBeanList" resultMap="BaseResultMap">
-        SELECT
+    <!--    SELECT
         *
         FROM
         (
@@ -353,6 +353,26 @@
         WHERE
 
         ROWNUM  &lt; #{count,jdbcType=DECIMAL}
+        </if>-->
+        SELECT * FROM (
+        SELECT
+        ID, ZJ_Name
+        FROM
+        ORG_ZJ_USER
+        WHERE 1=1
+        <if test="protypeIdList !=null and protypeIdList.size>0">
+            <foreach collection="protypeIdList" item="item" index="index" open="(" close=")" separator=",">
+                or ZJ_PSZYXL LIKE #{item}
+            </foreach>
+        </if>
+        <if test="count!=1">
+            ORDER BY
+            SYS_GUID ()
+        </if> )
+        <if test="count!=1">
+            WHERE
+
+            ROWNUM  &lt; #{count,jdbcType=DECIMAL}
         </if>
     </select>
 </mapper>
