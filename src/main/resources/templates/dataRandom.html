@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,25 +65,25 @@
                 alert("任务不存在");
             }else{
                 $.ajax({
-                    url: "dataFlowInController/selectByQy",
+                    url: "dataFlowInController/selectByQyAnd",
                     type:"post",
                     data:{taskId:taskId},
                     success: function (data) {
 
-                        var QYINFO = data.QYINFO;
+                        var QYINFO = data.data.qyEntInfoFzBeans;
 
                         for( var i = 0 ; i < QYINFO.length ; i++ ){
                             (function(i) {
-                                var LABORANAME = QYINFO[i].LABORANAME;
+                                var LABORANAME = QYINFO[i].decDwmc;
                                 setTimeout(function() {
                                     companyRandom(LABORANAME);
                                 }, (i + 1) * 90);
                             })(i)
                         }
-                        var ZJINFO = data.ZJINFO;
+                        var ZJINFO = data.data.orgZjUserBeans;
                         for( var j = 0 ; j < ZJINFO.length ; j++ ){
                             (function(j) {
-                                var ZJ_NAME = ZJINFO[j].ZJ_NAME;
+                                var ZJ_NAME = ZJINFO[j].zjName;
                                 setTimeout(function() {
                                     expertRandom(ZJ_NAME);
                                 }, (j + 1) * 300);
@@ -97,7 +98,7 @@
 
         });
     </script>
-    <title>entry</title>
+    <title>行政监督检查工作台</title>
 </head>
 
 <body style="overflow: hidden">
@@ -121,9 +122,9 @@
         <div class="tab">
             <div class="left-holder"></div>
             <div class="tab-bar">
-                <div class="tab-item">源数据选择</div>
-                <div class="tab-item">随机条件设置</div>
-                <div class="tab-item current">随机结果</div>
+                <a class="tab-item" th:href="@{/entry}">源数据选择</a>
+                <a class="tab-item" th:href="@{/randomConditionSetting}">随机条件设置</a>
+                <a class="tab-item current" th:href="@{/dataRandom(taskId=${taskId})}">随机结果</a>
             </div>
             <div class="right-holder"></div>
         </div>

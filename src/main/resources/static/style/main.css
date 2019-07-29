@@ -354,6 +354,18 @@
 .data-source-viewer .product-category {
   position: relative;
 }
+.data-source-viewer .product-category .initial-list::-webkit-scrollbar {
+  width: 0;
+}
+.data-source-viewer .product-category .initial-list::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0);
+  border: 0 solid rgba(0, 0, 0, 0);
+}
+.data-source-viewer .product-category .initial-list::-webkit-scrollbar-track {
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0);
+}
 .data-source-viewer .product-category .initial-list {
   position: absolute;
   z-index: 2;
