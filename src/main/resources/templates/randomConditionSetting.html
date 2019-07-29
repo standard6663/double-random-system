@@ -65,7 +65,9 @@
                 <div class="panel-title">企&nbsp;业</div>
                 <div class="setting-bar">
                     <div class="label">随机数量</div>
-                    <input type="text" class="input" id="entNum">
+                    <input type="text" class="input" id="entNum"
+                           onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+                           onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
                     <div class="count" id="companyCount">0家</div>
                 </div>
                 <div class="company-list" id="companyList">
@@ -97,7 +99,7 @@
 
                 </div>
             </div>
-            <div class="start" onclick="window.location.href='dataRandom.html'">开始随机抽取</div>
+            <div class="start" onclick="start()">开始随机抽取</div>
         </div>
 
     </div>
@@ -126,7 +128,7 @@
             isClose = !isClose;
         }
     </script>
-    <script>//加载企业
+    <script>
     // <![CDATA[
     var ent;
     var entCount;
@@ -144,7 +146,7 @@
                 $("#companyCount").html(entCount+"家");
                 setTimeout(function (){
                     timedCount();
-                }, 1000);
+                }, 100);
             }
         });
         $.ajax({
@@ -157,22 +159,22 @@
                 $("#expertCount").html(expertCount+"人");
                 setTimeout(function (){
                     timedCount2();
-                }, 1000);
+                }, 100);
             }
         });
     });
 
     var index = 0;
-    function timedCount() {
+    function timedCount() {//加载企业
         index++;
         if (index <= entCount) {
             var html = "";
             html += "<div class=\"company-item\">";
             html += "<div class=\"index\">"+index+"</div>";
             html += "<div class=\"info-area\">";
-            html += "<div class=\"title\">"+ent[index-1].decDwmc+"</div>";
-            html += "<div class=\"code\">"+ent[index-1].decTyshxydm+"</div>";
-            html += "<div class=\"address\">"+ent[index-1].decJycs+"</div>";
+            html += "<div class=\"title\">"+(ent[index-1].decDwmc==null?"":ent[index-1].decDwmc)+"</div>";
+            html += "<div class=\"code\">"+(ent[index-1].decTyshxydm==null?"":ent[index-1].decTyshxydm)+"</div>";
+            html += "<div class=\"address\">"+(ent[index-1].decJycs==null?"":ent[index-1].decJycs)+"</div>";
             html += "</div>";
             html += "</div>";
             $("#companyList").append(html);
@@ -195,7 +197,7 @@
     }
 
     var index2 = 0;
-    function timedCount2() {
+    function timedCount2() {//加载专家
         index2++;
         if (index2 <= expertCount) {
             var html2 = "";
@@ -228,7 +230,7 @@
     function start() {
         var count1 = $("#entNum").val();
         var count2 = $("#expertNum").val();
-        var taskId = [[${taskId}]];
+        var taskId = "[[${taskId}]]";
         if(taskId==null || taskId==""){
             alert("任务不存在");
         }else{
@@ -238,7 +240,7 @@
                 data:{taskId:taskId,count1:count1,count2:count2},
                 success: function (data) {
                     if(data.code==200){
-                        window.location.href="randomConditionSetting?taskId="+taskId;
+                        window.location.href="dataRandom?taskId="+taskId;
                     }else{
                         alert("随机出错");
                     }
