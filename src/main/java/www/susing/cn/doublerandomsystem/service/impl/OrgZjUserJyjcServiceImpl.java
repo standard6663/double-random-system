@@ -24,4 +24,27 @@ public class OrgZjUserJyjcServiceImpl implements IOrgZjUserJyjcService {
     public List<OrgZjUserJyjcBean> selectOrgZjUserJyjcOrderByJgLaboraInfoIdList(List<String> HyflIdList) {
         return orgZjUserJyjcBeanMapper.selectOrgZjUserJyjcOrderByJgLaboraInfoIdList(HyflIdList);
     }
+
+    /**
+     *随机查询专家数量
+     * @param hyflIdList 机构Id集合
+     * @param  count2 随机数量
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
+    @Override
+    public List<OrgZjUserJyjcBean> selectZjSjByorgZjUserJyjcBeanListAndCount(List<String> hyflIdList, Integer count2) {
+        return orgZjUserJyjcBeanMapper.selectZjSjByorgZjUserJyjcBeanListAndCount(hyflIdList,count2);
+    }
+
+    /**
+     *通过检验检测机构Id集合查询检验检测机构
+     * @param zjIdList 行政企划Id集合
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
+    @Override
+    public List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdList(List<String> zjIdList) {
+        return orgZjUserJyjcBeanMapper.selectOrgZjUserJyjcBeanByzjIdList(zjIdList);
+    }
 }

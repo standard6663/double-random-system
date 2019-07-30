@@ -47,9 +47,13 @@ public class SelectJyjcjgAndZjController {
     @ResponseBody
     private Object insertSjjg(String taskId,Integer count1,Integer count2){
         if(count1==null||count1.equals("")){
-            count1=1; }
+            count1=1; }else {
+            count1=count1+1;
+        }
         if(count2==null||count1.equals("")){
-            count2=1; }
+            count2=1; }else {
+            count2=count2+1;
+        }
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
@@ -62,16 +66,15 @@ public class SelectJyjcjgAndZjController {
                 HyflBean hyflBean=iHyflService.selectById(filterConditionBean.getRelateId());
                 hyflIdList.add(hyflBean.getHyflMc()); } });
         List<JgLaboraInfoBean> jgLaboraInfoBeanList=iJgLaboraInfoService.selectJyjcjgSjOrderByxzqhIdListAndjgLaboraInfoIdListAndConut(xzqhIdList,hyflIdList,count1);
-       /* iRandomResultsService.insertjgLaboraInfoBeanList(jgLaboraInfoBeanList,taskId);
-        List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList=iOrgZjUserJyjcService.selectZjSjByorgZjUserJyjcBeanListAndCount(hyflIdList,count2);
-        iRandomResultsService.insertorgZjUserJyjcBeanList(orgZjUserJyjcBeanList,taskId);*/
-       data.put("jgLaboraInfoBeanList",jgLaboraInfoBeanList);
-        return result.success(data,"转换成功");
+        iRandomResultsService.insertjgLaboraInfoBeanList(jgLaboraInfoBeanList,taskId);
+      List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList=iOrgZjUserJyjcService.selectZjSjByorgZjUserJyjcBeanListAndCount(hyflIdList,count2);
+        iRandomResultsService.insertorgZjUserJyjcBeanList(orgZjUserJyjcBeanList,taskId);
+        return result.success(null,"转换成功");
     }
 
 
 /**
- * 通过任务ID查询并返回企业和专家信息
+ * 通过任务ID查询并返回检验检测机构和专家
  * @param
  * @mbg.generated 2019-06-27
  *
@@ -84,16 +87,16 @@ private Object selectQyAndZj(String taskId){
     List<RandomResultsBean> RandomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
     List <String> jgIdList=new ArrayList<>();
     List <String> zjIdList=new ArrayList<>();
-   /* RandomResultsBeanList.forEach(randomResultsBean -> {
-        if(randomResultsBean.getType()==(short)1){
+    RandomResultsBeanList.forEach(randomResultsBean -> {
+        if(randomResultsBean.getType()==(short)3){
             jgIdList.add(randomResultsBean.getRelateId());
-        }if (randomResultsBean.getType()==(short)2){
+        }if (randomResultsBean.getType()==(short)4){
             zjIdList.add(randomResultsBean.getRelateId()); }
     });
     List<JgLaboraInfoBean> jgLaboraInfoBeanList=iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
     data.put("jgLaboraInfoBeanList",jgLaboraInfoBeanList);
     List<OrgZjUserJyjcBean> orgZjUserBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(zjIdList);
-    data.put("orgZjUserBeanList",orgZjUserBeanList);*/
-    return result.success(null,"转换成功");
+    data.put("orgZjUserBeanList",orgZjUserBeanList);
+    return result.success(data,"转换成功");
 }
 }
