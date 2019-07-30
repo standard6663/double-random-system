@@ -38,17 +38,19 @@ public class DataFlowInController {
     private IFilterConditionService iFilterConditionService;
         /**
          * 通过任务ID插入随机结果数据
-         * @param
-         * @mbg.generated 2019-06-27
+         * @param taskId 任务Id
+         * @param count1 企业随机数量
+         * @param  count2 专家随机数量
+         * 2019-06-27
          */
         @RequestMapping("/insertToRandomResultsBean")
         @ResponseBody
         private Object insertToRandomResultsBean(String taskId,Integer count1,Integer count2){
-                if(count1==null||count1.equals("")){
+                if(count1==null|| count1.equals("")){
                 count1=1; }else {
                     count1=count1+1;
                 }
-                if(count2==null||count1.equals("")){
+                if(count2==null|| count1.equals("")){
                 count2=1; }else {
                     count2=count2+1;
                 }
@@ -57,11 +59,12 @@ public class DataFlowInController {
             List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
             List <String> xzqhIdList=new ArrayList<>();
             List <String> protypeIdList=new ArrayList<>();
-                filterConditionBeanList.forEach(filterConditionBean -> {
-                    if(filterConditionBean.getType()==(short)1){
-                        xzqhIdList.add(filterConditionBean.getRelateId());
-                    }if (filterConditionBean.getType()==(short)2){
-                        protypeIdList.add(filterConditionBean.getRelateId()); } });
+            filterConditionBeanList.forEach(filterConditionBean -> {
+                if(filterConditionBean.getType()==(short)1){
+                    xzqhIdList.add(filterConditionBean.getRelateId());
+                }if (filterConditionBean.getType()==(short)2){
+                    protypeIdList.add(filterConditionBean.getRelateId()); } });
+
             List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count1);
             data.put("qyEntInfoBeanSjList",qyEntInfoBeanSjList);
             iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList,taskId);
@@ -73,18 +76,18 @@ public class DataFlowInController {
 
     /**
      * 通过任务ID查询并返回企业和专家信息
-     * @param
-     * @mbg.generated 2019-06-27
+     * @param taskId 任务Id
+     * 2019-06-27
      */
     @RequestMapping("/selectQyAndZj")
     @ResponseBody
     private Object selectQyAndZj(String taskId){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        List<RandomResultsBean> RandomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
+        List<RandomResultsBean> randomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
         List <String> qyIdList=new ArrayList<>();
         List <String> zjIdList=new ArrayList<>();
-        RandomResultsBeanList.forEach(randomResultsBean -> {
+        randomResultsBeanList.forEach(randomResultsBean -> {
             if(randomResultsBean.getType()==(short)1){
                 qyIdList.add(randomResultsBean.getRelateId());
             }if (randomResultsBean.getType()==(short)2){

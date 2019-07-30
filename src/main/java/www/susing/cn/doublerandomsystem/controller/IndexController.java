@@ -38,7 +38,6 @@ public class IndexController {
 
     /**
      * 跳转首页查询行政区划名称和Id
-     * @param
      * @mbg.generated 2019-06-27
      */
     @ResponseBody
@@ -60,8 +59,7 @@ public class IndexController {
 
     /**
      * 跳转首页查询分类名称和Id
-     * @param
-     * @mbg.generated 2019-06-27
+     *  2019-06-27
      */
     @ResponseBody
     @RequestMapping(value = "/getProtypeInfoIdAndMc")
