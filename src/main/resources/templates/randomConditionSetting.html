@@ -42,10 +42,15 @@
                 <div class="action-area">
                     <div class="agency">湖北省市场监督管理局</div>
                     <div class="dropdown">
-                        <div onclick="dropdown()" class="trigger">证后监督检查双随机</div>
-                        <a href="" class="option" style="opacity: 0;">按钮</a>
-                        <a href="" class="option" style="opacity: 0;">按钮</a>
-                        <a href="" class="option" style="opacity: 0;">按钮</a>
+                        <div onclick="dropdown()" class="trigger">
+                            <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="title"></sapn>
+                            <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="title"></sapn>
+                            <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="title"></sapn>
+                            <sapn th:if="${taskType=='' || taskType==null}" th:text="证后监督检查双随机" id="title"></sapn>
+                        </div>
+                        <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
+                        <div class="option" style="opacity: 0;">产品质量监督抽查</div>
+                        <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
                     </div>
                 </div>
             </div>
@@ -244,6 +249,7 @@
         var count1 = $("#entNum").val();
         var count2 = $("#expertNum").val();
         var taskId = "[[${taskId}]]";
+        var taskType = "[[${taskType}]]";
         if(taskId==null || taskId=="" || taskId=="null"){
             alert("任务不存在");
         }else{
@@ -253,7 +259,7 @@
                 data:{taskId:taskId,count1:count1,count2:count2},
                 success: function (data) {
                     if(data.code==200){
-                        window.location.href="dataRandom?taskId="+taskId;
+                        window.location.href="dataRandom?taskId="+taskId+"&taskType="+taskType;
                     }else{
                         alert("随机出错");
                     }
@@ -262,6 +268,12 @@
         }
     }
     // ]]>
+    </script>
+    <script>
+        //改变任务类型
+        function change(taskType) {
+            window.location.href='entry?taskType='+taskType;
+        }
     </script>
 </body>
 

@@ -18,6 +18,8 @@ public class HbxzController {
     public String entry(HttpServletRequest request){
         String taskId = request.getParameter("taskId");
         request.setAttribute("taskId",taskId);
+        String taskType = request.getParameter("taskType");
+        request.setAttribute("taskType",taskType);
         return "/entry";
     }
 
@@ -25,6 +27,8 @@ public class HbxzController {
     public String randomConditionSetting(HttpServletRequest request){
         String taskId = request.getParameter("taskId");
         request.setAttribute("taskId",taskId);
+        String taskType = request.getParameter("taskType");
+        request.setAttribute("taskType",taskType);
         return "/randomConditionSetting";
     }
 
@@ -32,6 +36,8 @@ public class HbxzController {
     public String dataRandom(HttpServletRequest request){
         String taskId = request.getParameter("taskId");
         request.setAttribute("taskId",taskId);
+        String taskType = request.getParameter("taskType");
+        request.setAttribute("taskType",taskType);
         return "/dataRandom";
     }
 }

@@ -39,10 +39,15 @@
                 <div class="action-area">
                     <div class="agency">湖北省市场监督管理局</div>
                     <div class="dropdown">
-                        <div onclick="dropdown()" class="trigger">证后监督检查双随机</div>
-                        <div onclick="change()" class="option" style="opacity: 0;">证后监督检查双随机</div>
-                        <div class="option" style="opacity: 0;">产品质量监督抽查</div>
-                        <div class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
+                        <div onclick="dropdown()" class="trigger">
+                            <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="title"></sapn>
+                            <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="title"></sapn>
+                            <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="title"></sapn>
+                            <sapn th:if="${taskType=='' || taskType==null}" th:text="证后监督检查双随机" id="title"></sapn>
+                        </div>
+                        <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
+                        <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
+                        <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
                     </div>
                 </div>
             </div>
@@ -397,6 +402,11 @@
             }else{
                 qy.checked=true;
             }
+            var xzqhList = new Array();
+            $("input[name='qh']:checked").each(function () {
+                xzqhList.push($("#"+this.id+"-id").val());
+            });
+            play3(xzqhList);
         });
 
         $("#allQh").click(function(){
@@ -480,6 +490,7 @@
                 filter.push(FilterConditionBean);
             });
             var taskId = [[${taskId}]];
+            var taskType = [[${taskType}]];
             if(m==0){
                 alert("请选择地区");
             }else{
@@ -489,7 +500,7 @@
                     data:{taskId:taskId,filter:JSON.stringify(filter)},
                     success: function (data) {
                         if(data.code==200){
-                            window.location.href="randomConditionSetting?taskId="+data.data.taskInfoId;
+                            window.location.href="randomConditionSetting?taskId="+data.data.taskInfoId+"&taskType="+taskType;
                         }else{
                             alert("范围设置出错");
                         }
@@ -498,6 +509,19 @@
             }
         }
     // ]]>
+    </script>
+    <script>
+        //改变任务类型
+        function change(taskType) {
+            if(taskType==1){
+                document.getElementById("title").innerText="证后监督检查双随机";
+            }else if(taskType==2){
+                document.getElementById("title").innerText="产品质量监督抽查";
+            }else if(taskType==3){
+                document.getElementById("title").innerText="检验检测机构资质认定飞行检查";
+            }
+            dropdown();
+        }
     </script>
 </body>
 
