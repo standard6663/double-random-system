@@ -54,8 +54,8 @@
         <div class="tab">
             <div class="left-holder"></div>
             <div class="tab-bar">
-                <a class="tab-item" th:href="@{/entry}">源数据选择</a>
-                <a class="tab-item current" th:href="@{/randomConditionSetting}">随机条件设置</a>
+                <a class="tab-item" th:href="@{/entry(taskId=${taskId})}">源数据选择</a>
+                <a class="tab-item current" th:href="@{/randomConditionSetting(taskId=${taskId})}">随机条件设置</a>
                 <a class="tab-item" th:href="@{/dataRandom(taskId=${taskId})}">随机结果</a>
             </div>
             <div class="right-holder"></div>
@@ -102,7 +102,9 @@
                 <div class="clear-fix" style="clear: both"></div>
                 <div class="setting-bar">
                     <div class="label">随机数量</div>
-                    <input type="text" class="input" id="expertNum">
+                    <input type="text" class="input" id="expertNum"
+                           onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+                           onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
                     <div class="count" id="expertCount">0人</div>
                 </div>
                 <div class="expert-list" id="expertList">
@@ -214,10 +216,10 @@
             var html2 = "";
             html2 += "<div class=\"expert-item\">";
             html2 += "<div class=\"index\">"+index2+"</div>";
-            html2 += "<div class=\"title\">"+expert[index2-1].zjName+"</div>";
+            html2 += "<div class=\"title\">"+(expert[index2-1].zjName==null?"":expert[index2-1].zjName)+"</div>";
             html2 += "<div class=\"info-area\">";
-            html2 += "<div class=\"company\">"+expert[index2-1].zjUnitname+"</div>";
-            html2 += "<div class=\"name\">"+expert[index2-1].zjPszyxl+"</div>";
+            html2 += "<div class=\"company\">"+(expert[index2-1].zjUnitname==null?"":expert[index2-1].zjUnitname)+"</div>";
+            html2 += "<div class=\"name\">"+(expert[index2-1].zjPszyxl==null?"":expert[index2-1].zjPszyxl)+"</div>";
             html2 += "</div>";
             html2 += "</div>";
             $("#expertList").append(html2);
@@ -246,7 +248,7 @@
             alert("任务不存在");
         }else{
             $.ajax({
-                url: "dataFlowInController/selectByQyMcAndZjMc",
+                url: "dataFlowInController/insertToRandomResultsBean",
                 type:"post",
                 data:{taskId:taskId,count1:count1,count2:count2},
                 success: function (data) {

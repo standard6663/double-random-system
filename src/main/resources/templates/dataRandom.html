@@ -65,7 +65,7 @@
                 alert("任务不存在");
             }else{
                 $.ajax({
-                    url: "dataFlowInController/selectByQyAnd",
+                    url: "dataFlowInController/selectQyAndZj",
                     type:"post",
                     data:{taskId:taskId},
                     success: function (data) {
