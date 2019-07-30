@@ -1002,7 +1002,7 @@
     QY_ENT_INFO
     WHERE
     1=1
-    <if test="xzqhIdList!=null and  xzqhIdList.size>0 !xzquIdList.contains('420000') ">
+    <if test="xzqhIdList!=null and  xzqhIdList.size>0  ">
       AND
       DEC_GXQY IN (
       SELECT

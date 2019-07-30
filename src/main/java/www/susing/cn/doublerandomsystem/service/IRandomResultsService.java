@@ -1,6 +1,8 @@
 package www.susing.cn.doublerandomsystem.service;
 
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
+import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
+import www.susing.cn.doublerandomsystem.model.bean.jyjc.OrgZjUserJyjcBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 
@@ -8,7 +10,7 @@ import java.util.List;
 
 public interface IRandomResultsService {
     /**
-     *  插入数据到数据库
+     *  企业随机结果插入数据到数据库
      * @param taskId 任务ID
      * @param qyEntInfoBeanSjList 企业集合
      * @mbg.generated 2019-07-22
@@ -16,7 +18,7 @@ public interface IRandomResultsService {
     void insertQyEntInfoBean(List<QyEntInfoBean> qyEntInfoBeanSjList,String taskId);
 
     /**
-     *插入数据到数据库
+     *专家随机结果插入数据到数据库
      * @param taskId 任务ID
      * @param orgZjSjUserBeanList 专家集合
      * @mbg.generated 2019-07-22
@@ -32,5 +34,20 @@ public interface IRandomResultsService {
      */
     List<RandomResultsBean> selectByTaskId(String taskId);
 
+    /**
+     *检验检测机构随机结果插入数据到数据库
+     * @param taskId 任务ID
+     * @param jgLaboraInfoBeanList 检验检测机构随机结果
+     * @mbg.generated 2019-07-22
+     *
+     */
+    void insertjgLaboraInfoBeanList(List<JgLaboraInfoBean> jgLaboraInfoBeanList, String taskId);
 
+    /**
+     *专家随机结果插入数据到数据库
+     * @param taskId 任务ID
+     * @param orgZjUserJyjcBeanList 专家集合
+     * @mbg.generated 2019-07-22
+     */
+    void insertorgZjUserJyjcBeanList(List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList, String taskId);
 }

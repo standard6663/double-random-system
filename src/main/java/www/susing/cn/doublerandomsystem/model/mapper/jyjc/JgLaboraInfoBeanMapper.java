@@ -45,6 +45,21 @@ public interface JgLaboraInfoBeanMapper {
      *  @return List<JgLaboraInfoBean>
      */
     List<JgLaboraInfoBean> selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList(@Param("xzqhIdList") List<String> xzqhIdList, @Param("hyflIdList") List<String> hyflIdList);
-
+    /**
+     *随机查询检验检测机构
+     * @param xzqhIdList 行政企划Id集合
+     * @param hyflIdList 机构Id集合
+     * @param  count1 随机数量
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
     List<JgLaboraInfoBean> selectJyjcjgSjOrderByxzqhIdListAndjgLaboraInfoIdListAndConut(@Param("xzqhIdList") List<String> xzqhIdList, @Param("hyflIdList") List<String> hyflIdList,@Param("count1") Integer count1);
+
+    /**
+     *通过检验检测机构Id集合查询检验检测机构
+     * @param jgIdList 行政企划Id集合
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
+    List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdList(@Param("jgIdList") List<String> jgIdList);
 }
