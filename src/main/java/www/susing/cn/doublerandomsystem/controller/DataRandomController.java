@@ -1,4 +1,5 @@
 package www.susing.cn.doublerandomsystem.Controller;
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -58,17 +59,17 @@ public class DataRandomController {
                 protypeIdList.add(filterConditionBean.getRelateId());
             } });
         List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, protypeIdList);
-        List<QyEntInfoFzBean> qyEntInfoFzBeans=new ArrayList<>();
+        JSONArray jsonArray=new JSONArray();
         qyEntInfoBeans.forEach(qyEntInfoBean -> {
-            QyEntInfoFzBean qyEntInfoFzBean=new QyEntInfoFzBean();
-            qyEntInfoFzBean.setId(qyEntInfoBean.getId());
-            qyEntInfoFzBean.setDecDwmc(qyEntInfoBean.getDecDwmc());
-            qyEntInfoFzBean.setDecJycs(qyEntInfoBean.getDecJycs());
-            qyEntInfoFzBean.setDecTyshxydm(qyEntInfoBean.getDecTyshxydm());
-            qyEntInfoFzBeans.add(qyEntInfoFzBean);
+            JSONObject data2 = new JSONObject();
+            data2.put("id",qyEntInfoBean.getId());
+            data2.put("dwmc",qyEntInfoBean.getDecDwmc());
+            data2.put("dz",qyEntInfoBean.getDecJycs());
+            data2.put("xydm",qyEntInfoBean.getDecTyshxydm());
+            jsonArray.add(data2);
         });
-        data.put("list",qyEntInfoFzBeans);
-        data.put("listSize",qyEntInfoFzBeans.size());
+        data.put("jsonArray",jsonArray);
+        data.put("listSize",qyEntInfoBeans.size());
 
         return result.success(data,"转换成功");
     }
@@ -91,15 +92,16 @@ public class DataRandomController {
             List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
             List<OrgZjUserFzBean> orgZjUserFzBeans =new ArrayList<>();
 
+            JSONArray jsonArray=new JSONArray();
             orgZjUserBeans.forEach(orgZjUserBean -> {
-                OrgZjUserFzBean orgZjUserFzBean =new OrgZjUserFzBean();
-                orgZjUserFzBean.setId(orgZjUserBean.getId());
-                orgZjUserFzBean.setZjUnitname(orgZjUserBean.getZjUnitname());
-                orgZjUserFzBean.setZjName(orgZjUserBean.getZjName());
-                orgZjUserFzBean.setZjPszyxl(orgZjUserBean.getZjPszyxl());
-                orgZjUserFzBeans.add(orgZjUserFzBean);
+                JSONObject data2 = new JSONObject();
+                data2.put("id",orgZjUserBean.getId());
+                data2.put("zjName",orgZjUserBean.getZjName());
+                data2.put("zjUnitname",orgZjUserBean.getZjUnitname());
+                data2.put("zjPszyxl",orgZjUserBean.getZjPszyxl());
+                jsonArray.add(data2);
             });
-            data.put("list", orgZjUserFzBeans);
+            data.put("jsonArray", jsonArray);
             data.put("listSize",orgZjUserBeans.size());
             return result.success(data,"转换成功");
         }

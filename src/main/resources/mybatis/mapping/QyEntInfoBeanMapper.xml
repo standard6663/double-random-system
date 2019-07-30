@@ -947,7 +947,27 @@
     FROM
     QY_ENT_INFO
     WHERE
-    1=1
+
+      DEC_ZZJGDM IN (
+      SELECT
+      DEC_ZZJGDM
+      FROM
+      RES_DEC_QYSJGYCP
+      WHERE
+      DEC_GYCPFL IN (
+      SELECT
+      PRO_TYPECATEGORY
+      FROM
+      PRO_TYPE_INFO
+    <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList.size>0">
+      WHERE
+      ID IN
+      <foreach collection="proTypeInfoBeanIdList" index="index" item="item" open="("
+               separator="," close=")">
+        #{item}
+      </foreach>
+    </if>)
+      )
     <if test="xzquIdList!=null and  xzquIdList.size>0 and !xzquIdList.contains('420000') ">
       AND
       DEC_GXQY IN (
@@ -968,29 +988,7 @@
       )
 
     </if>
-    <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList.size>0">
-      AND
 
-      DEC_ZZJGDM IN (
-      SELECT
-      DEC_ZZJGDM
-      FROM
-      RES_DEC_QYSJGYCP
-      WHERE
-      DEC_GYCPFL IN (
-      SELECT
-      PRO_TYPECATEGORY
-      FROM
-      PRO_TYPE_INFO
-      WHERE
-      ID IN
-      <foreach collection="proTypeInfoBeanIdList" index="index" item="item" open="("
-               separator="," close=")">
-        #{item}
-      </foreach>
-      )
-      )
-    </if>
   </select>
   
   <select id="selectQySjByQyEntInfoBeanList" resultMap="BaseResultMap">

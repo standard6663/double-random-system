@@ -1,5 +1,6 @@
 package www.susing.cn.doublerandomsystem.Controller;
 
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -64,7 +65,16 @@ public class JyjcjgSjController {
             }
         });
         List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList(xzqhIdList, hyflIdList);
-        data.put("list", jgLaboraInfoBeanList);
+        JSONArray jsonArray=new JSONArray();
+        jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
+            JSONObject data2 = new JSONObject();
+            data2.put("id",jgLaboraInfoBean.getLiid());
+            data2.put("dwmc",jgLaboraInfoBean.getLaboraname());
+            data2.put("xydm",jgLaboraInfoBean.getDecTyshxydm());
+            data2.put("dz",jgLaboraInfoBean.getLaboraaddress());
+            jsonArray.add(data2);
+            });
+        data.put("jsonArray", jsonArray);
         data.put("listSize",jgLaboraInfoBeanList.size());
         return result.success(data, "转换成功");
 
@@ -88,7 +98,16 @@ public class JyjcjgSjController {
                 HyflIdList.add(hyflBean.getHyflMc());
             } });
         List<OrgZjUserJyjcBean> orgZjUserBeans=iOrgZjUserJyjcService.selectOrgZjUserJyjcOrderByJgLaboraInfoIdList(HyflIdList);
-        data.put("list", orgZjUserBeans);
+        JSONArray jsonArray=new JSONArray();
+        orgZjUserBeans.forEach(orgZjUserJyjcBean -> {
+            JSONObject data2 = new JSONObject();
+            data2.put("id",orgZjUserJyjcBean.getId());
+            data2.put("zjName",orgZjUserJyjcBean.getZjName());
+            data2.put("zjUnitname",orgZjUserJyjcBean.getZjUnitname());
+            data2.put("zjPszyxl",orgZjUserJyjcBean.getZjZy());
+            jsonArray.add(data2);
+        });
+        data.put("jsonArray", jsonArray);
         data.put("listSize",orgZjUserBeans.size());
         return result.success(data,"转换成功");
     }

@@ -2,7 +2,6 @@ package www.susing.cn.doublerandomsystem.Controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean;
@@ -11,7 +10,6 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.DxzqhBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean;
 import www.susing.cn.doublerandomsystem.service.*;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
-
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.*;
@@ -58,8 +56,7 @@ public class IndexController {
                 jsonArray.add(data2);
             });
             data1.put("jsonArray",jsonArray);
-            return result.success(data1,"转换成功");
-    }
+            return result.success(data1,"转换成功"); }
 
     /**
      * 跳转首页查询分类名称和Id
@@ -99,8 +96,7 @@ public class IndexController {
             Integer count = iQyEntInfoService.selectCountOrderByXzqhId(dxzqhBean.getId());
             data1.put(dxzqhBean.getId(),count);
             });
-        return result.success(data1,"转换成功");
-    }
+        return result.success(data1,"转换成功"); }
 
 
     /**
@@ -108,7 +104,6 @@ public class IndexController {
      * @param
      * @mbg.generated 2019-06-27
      */
-
     @RequestMapping(value = "/getProTypeInfoCount",method = RequestMethod.POST)
     @ResponseBody
     public Object getProTypeBeanAndCount(HttpServletRequest request){
@@ -127,8 +122,7 @@ public class IndexController {
                         Integer count = iQyEntInfoService.selectByXzqhIdListAndProTypeInfoBeanId(null, proTypeInfoBeanId);
                         data.put(proTypeInfoBean.getId(), count);
                     }); }
-                    return result.success(data,"转换成功");
-    }
+                    return result.success(data,"转换成功"); }
 
 
     /**
@@ -156,9 +150,6 @@ public class IndexController {
             data.put("taskInfoId",taskInfoBean.getTaskId());
         }
         return result.success(data,"转换成功");
-
-
-    }
-}
+        }}
 
 

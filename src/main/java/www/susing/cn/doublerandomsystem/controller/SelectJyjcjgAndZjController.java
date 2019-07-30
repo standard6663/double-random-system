@@ -1,5 +1,6 @@
 package www.susing.cn.doublerandomsystem.Controller;
 
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -94,9 +95,23 @@ private Object selectQyAndZj(String taskId){
             zjIdList.add(randomResultsBean.getRelateId()); }
     });
     List<JgLaboraInfoBean> jgLaboraInfoBeanList=iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
-    data.put("jgLaboraInfoBeanList",jgLaboraInfoBeanList);
-    List<OrgZjUserJyjcBean> orgZjUserBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(zjIdList);
-    data.put("orgZjUserBeanList",orgZjUserBeanList);
+    JSONArray jsonArray=new JSONArray();
+    jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
+        JSONObject data2 = new JSONObject();
+        data2.put("id",jgLaboraInfoBean.getLiid());
+        data2.put("dwmc",jgLaboraInfoBean.getLaboraname());
+        jsonArray.add(data2);
+    });
+    data.put("jsonArray",jsonArray);
+    JSONArray jsonArray1=new JSONArray();
+    List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(zjIdList);
+    orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
+        JSONObject data3 = new JSONObject();
+        data3.put("id",orgZjUserJyjcBean.getId());
+        data3.put("zjName",orgZjUserJyjcBean.getZjName());
+        jsonArray1.add(data3);
+    });
+    data.put("jsonArray1",jsonArray1);
     return result.success(data,"转换成功");
 }
 }
