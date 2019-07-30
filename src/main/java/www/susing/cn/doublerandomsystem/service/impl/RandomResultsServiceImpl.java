@@ -74,4 +74,6 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
     public List<RandomResultsBean> selectByTaskId(String taskId) {
         return randomResultsBeanMapper.selectByTaskId(taskId);
     }
+
+
 }

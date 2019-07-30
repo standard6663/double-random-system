@@ -1,4 +1,4 @@
-package www.susing.cn.doublerandomsystem.controller;
+package www.susing.cn.doublerandomsystem.Controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
@@ -110,7 +110,7 @@ public class IndexController {
      */
 
     @RequestMapping(value = "/getProTypeInfoCount",method = RequestMethod.POST)
-   @ResponseBody
+    @ResponseBody
     public Object getProTypeBeanAndCount(HttpServletRequest request){
         List<String> xzqhList = JSON.parseArray(request.getParameter("xzqhList"),String.class);
         ResultBean<JSONObject> result = new ResultBean<>();
@@ -140,21 +140,24 @@ public class IndexController {
     @RequestMapping(value = "/saveFilter",method = RequestMethod.POST)
     public Object saveFilter(HttpServletRequest request
     ){
+
         String  taskId=request.getParameter("taskId");
         String filter = request.getParameter("filter");
-            List<FilterConditionBean> filterConditionBeans = JSONObject.parseArray(filter, FilterConditionBean.class);
+        List<FilterConditionBean> filterConditionBeans = JSONObject.parseArray(filter, FilterConditionBean.class);
         ResultBean<Object> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         if(taskId==null||taskId.equals("")){
             String taskInfoId = iTaskInfoService.insert();
-           iFilterConditionService.insert(filterConditionBeans,taskInfoId);
-           data.put("taskInfoId",taskInfoId);
+            iFilterConditionService.insert(filterConditionBeans,taskInfoId);
+            data.put("taskInfoId",taskInfoId);
         }else{
             TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
-           iFilterConditionService.insert(filterConditionBeans,taskInfoBean.getTaskId());
+            iFilterConditionService.insert(filterConditionBeans,taskInfoBean.getTaskId());
             data.put("taskInfoId",taskInfoBean.getTaskId());
         }
         return result.success(data,"转换成功");
+
+
     }
 }
 

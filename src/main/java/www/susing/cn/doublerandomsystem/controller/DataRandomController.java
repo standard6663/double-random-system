@@ -1,4 +1,4 @@
-package www.susing.cn.doublerandomsystem.controller;
+package www.susing.cn.doublerandomsystem.Controller;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -67,8 +67,8 @@ public class DataRandomController {
             qyEntInfoFzBean.setDecTyshxydm(qyEntInfoBean.getDecTyshxydm());
             qyEntInfoFzBeans.add(qyEntInfoFzBean);
         });
-        data.put("qyEntInfoFzBeans",qyEntInfoFzBeans);
-        data.put("qyEntInfoFzBeanSize",qyEntInfoFzBeans.size());
+        data.put("list",qyEntInfoFzBeans);
+        data.put("listSize",qyEntInfoFzBeans.size());
 
         return result.success(data,"转换成功");
     }
@@ -99,8 +99,8 @@ public class DataRandomController {
                 orgZjUserFzBean.setZjPszyxl(orgZjUserBean.getZjPszyxl());
                 orgZjUserFzBeans.add(orgZjUserFzBean);
             });
-            data.put("orgZjUserFzBeans", orgZjUserFzBeans);
-            data.put("OrgZjUserBeanCount",orgZjUserBeans.size());
+            data.put("list", orgZjUserFzBeans);
+            data.put("listSize",orgZjUserBeans.size());
             return result.success(data,"转换成功");
         }
 

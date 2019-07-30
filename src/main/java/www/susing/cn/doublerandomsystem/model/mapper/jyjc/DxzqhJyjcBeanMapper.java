@@ -3,6 +3,8 @@ package www.susing.cn.doublerandomsystem.model.mapper.jyjc;
 import org.apache.ibatis.annotations.Mapper;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.DxzqhJyjcBean;
 
+import java.util.List;
+
 @Mapper
 public interface DxzqhJyjcBeanMapper {
     int deleteByPrimaryKey(String xzqhDm);
@@ -16,4 +18,14 @@ public interface DxzqhJyjcBeanMapper {
     int updateByPrimaryKeySelective(DxzqhJyjcBean record);
 
     int updateByPrimaryKey(DxzqhJyjcBean record);
+
+    /**
+     * 通过行政区划ID查询行政区划的名称和ID
+     * 行政区划的ID
+     * @mbg.generated 2019-07-29
+     * @return  List
+     */
+    List<DxzqhJyjcBean> selectByXzquhId(String xzqhId);
+
+
 }

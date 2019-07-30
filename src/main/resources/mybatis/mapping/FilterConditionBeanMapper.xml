@@ -104,6 +104,6 @@
     where TASK_AREA_ID = #{taskAreaId,jdbcType=VARCHAR}
   </update>
   <select id="selectByTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
-    SELECT * from FILTER_CONDITION where TASK_ID = #{taskId}
+    SELECT * from FILTER_CONDITION where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </select>
 </mapper>

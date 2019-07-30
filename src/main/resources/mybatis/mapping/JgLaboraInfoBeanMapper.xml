@@ -907,4 +907,126 @@
       LOGINPWD = #{loginpwd,jdbcType=VARCHAR}
     where LIID = #{liid,jdbcType=VARCHAR}
   </update>
+  <select id="selectCountOrderByXzqhId"  parameterType="java.lang.String" resultType="java.lang.Integer" >
+    select
+
+    count(*)
+    from
+    JG_LABORA_INFO
+    where
+    1=1
+    <if test=" xzqhDm != null and  xzqhDm != '420000' ">
+      AND
+      XZQH in (
+      select
+      XZQH_DM
+      from
+      D_XZQH
+      where
+      XZQH_FDM = #{xzqhDm,jdbcType=VARCHAR}  or  XZQH_DM = #{xzqhDm,jdbcType=VARCHAR}
+      )   </if>
+
+  </select>
+  <select id="selectByXzqhIdListAndHyflDm"  resultType="java.lang.Integer">
+SELECT
+	COUNT (*)
+FROM
+	JG_LABORA_INFO
+WHERE
+
+    <if test="xzqhList!=null and  xzqhList.size>0 ">
+
+	XZQH IN (
+		SELECT
+			XZQH_DM
+		FROM
+			D_XZQH
+		WHERE
+			XZQH_DM IN <foreach collection="xzqhList" index="index" item="item" open="("
+                                separator="," close=")">
+    #{item}
+  </foreach>
+		OR XZQH_FDM IN <foreach collection="xzqhList" index="index" item="item" open="("
+                                separator="," close=")">
+    #{item}
+  </foreach>
+	)
+      AND  </if>  INDUSTRY =  #{hyflDm,jdbcType=VARCHAR}
+  </select>
+  <select id="selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList" resultMap="BaseResultMap">
+
+SELECT
+	*
+FROM
+	JG_LABORA_INFO
+WHERE
+   1=1
+    <if test="xzqhIdList!=null and  xzqhIdList.size>0 ">
+      AND
+	XZQH IN (
+		SELECT
+			XZQH_DM
+		FROM
+			D_XZQH
+		WHERE
+			XZQH_DM <foreach collection="xzqhIdList" index="index" item="item" open="("
+                             separator="," close=")">
+    #{item,jdbcType=VARCHAR}
+  </foreach>
+		OR XZQH_FDM <foreach collection="xzqhIdList" index="index" item="item" open="("
+                             separator="," close=")">
+    #{item,jdbcType=VARCHAR}
+  </foreach>
+      )  </if>
+    <if test="hyflIdList!=null and  hyflIdList.size>0 ">
+AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open="("
+                         separator="," close=")">
+    #{item,jdbcType=VARCHAR}
+  </foreach>
+
+    </if>
+
+  </select>
+  <select id="selectJyjcjgSjOrderByxzqhIdListAndjgLaboraInfoIdListAndConut" resultMap="BaseResultMap">
+    SELECT  * FROM  (
+    SELECT
+    *
+    FROM
+    JG_LABORA_INFO
+    WHERE
+    1=1
+    <if test="xzqhIdList!=null and  xzqhIdList.size>0 ">
+      AND
+      XZQH IN (
+      SELECT
+      XZQH_DM
+      FROM
+      D_XZQH
+      WHERE
+      XZQH_DM <foreach collection="xzqhIdList" index="index" item="item" open="("
+                       separator="," close=")">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+      OR XZQH_FDM <foreach collection="xzqhIdList" index="index" item="item" open="("
+                           separator="," close=")">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+      )  </if>
+    <if test="hyflIdList!=null and  hyflIdList.size>0 ">
+      AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open="("
+                               separator="," close=")">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+
+    </if>
+    <if test="count1!=1">
+      ORDER BY
+      SYS_GUID ()
+    </if>
+    ) <if test="count1!=1">
+    WHERE
+    ROWNUM &lt; #{count1,jdbcType=DECIMAL}
+  </if>
+
+  </select>
 </mapper>

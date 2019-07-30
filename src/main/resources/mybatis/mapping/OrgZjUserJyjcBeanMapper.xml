@@ -372,4 +372,16 @@
       LAST_TIME = #{lastTime,jdbcType=DATE}
     where ID = #{id,jdbcType=VARCHAR}
   </update>
+  <select id="selectOrgZjUserJyjcOrderByJgLaboraInfoIdList" resultMap="BaseResultMap">
+    SELECT
+    *
+    FROM
+    ORG_ZJ_USER
+    <if test="HyflIdList !=null and HyflIdList.size>0">
+      WHERE  ZJ_ZY IN
+      <foreach collection="HyflIdList" item="item" index="index" open="(" close=")" separator=",">
+          #{item}
+      </foreach>
+    </if>
+  </select>
 </mapper>
