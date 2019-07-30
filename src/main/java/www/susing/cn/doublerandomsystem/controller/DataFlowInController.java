@@ -1,4 +1,4 @@
-package www.susing.cn.doublerandomsystem.controller;
+package www.susing.cn.doublerandomsystem.Controller;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -45,9 +45,13 @@ public class DataFlowInController {
         @ResponseBody
         private Object insertToRandomResultsBean(String taskId,Integer count1,Integer count2){
                 if(count1==null||count1.equals("")){
-                count1=1; }
+                count1=1; }else {
+                    count1=count1+1;
+                }
                 if(count2==null||count1.equals("")){
-                count2=1; }
+                count2=1; }else {
+                    count2=count2+1;
+                }
             ResultBean<JSONObject> result = new ResultBean<>();
             JSONObject data = new JSONObject();
             List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
@@ -59,10 +63,13 @@ public class DataFlowInController {
                     }if (filterConditionBean.getType()==(short)2){
                         protypeIdList.add(filterConditionBean.getRelateId()); } });
             List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count1);
+            data.put("qyEntInfoBeanSjList",qyEntInfoBeanSjList);
             iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList,taskId);
             List<OrgZjUserBean> orgZjSjUserBeanList=iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList,count2);
+            data.put("orgZjSjUserBeanList",orgZjSjUserBeanList);
             iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList,taskId);
-            return result.success(null,"转换成功"); }
+
+            return result.success(data,"转换成功"); }
 
     /**
      * 通过任务ID查询并返回企业和专家信息

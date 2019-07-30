@@ -55,4 +55,8 @@
     set HYFL_MC = #{hyflMc,jdbcType=VARCHAR}
     where HYFL_DM = #{hyflDm,jdbcType=VARCHAR}
   </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+    SELECT  * from HYFL ORDER BY HYFL_DM
+  </select>
+
 </mapper>

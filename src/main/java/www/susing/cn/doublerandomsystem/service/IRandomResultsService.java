@@ -31,4 +31,6 @@ public interface IRandomResultsService {
      * @return List
      */
     List<RandomResultsBean> selectByTaskId(String taskId);
+
+
 }

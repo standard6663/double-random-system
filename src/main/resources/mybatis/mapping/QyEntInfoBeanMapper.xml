@@ -906,7 +906,7 @@
     FROM
     QY_ENT_INFO
     WHERE
-    <if test="xzquIdList !=null and xzquIdList.size > 0 ">
+    <if test="xzquIdList !=null and xzquIdList.size > 0 and !xzquIdList.contains('420000') ">
       DEC_GXQY IN (
       SELECT
       ID
@@ -948,7 +948,7 @@
     QY_ENT_INFO
     WHERE
     1=1
-    <if test="xzquIdList!=null and  xzquIdList.size>0 ">
+    <if test="xzquIdList!=null and  xzquIdList.size>0 and !xzquIdList.contains('420000') ">
       AND
       DEC_GXQY IN (
       SELECT
@@ -1002,7 +1002,7 @@
     QY_ENT_INFO
     WHERE
     1=1
-    <if test="xzqhIdList!=null and  xzqhIdList.size>0 ">
+    <if test="xzqhIdList!=null and  xzqhIdList.size>0 !xzquIdList.contains('420000') ">
       AND
       DEC_GXQY IN (
       SELECT

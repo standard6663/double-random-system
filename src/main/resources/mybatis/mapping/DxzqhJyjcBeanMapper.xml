@@ -90,4 +90,9 @@
       XZQH_WD = #{xzqhWd,jdbcType=VARCHAR}
     where XZQH_DM = #{xzqhDm,jdbcType=VARCHAR}
   </update>
+  <select id="selectByXzquhId" resultMap="BaseResultMap">
+    select  XZQH_DM , XZQH_MC  from D_XZQH
+    where XZQH_FDM = #{xzqhId,jdbcType=VARCHAR} or XZQH_DM = #{xzqhId,jdbcType=VARCHAR} order by XZQH_DM
+  </select>
+
 </mapper>

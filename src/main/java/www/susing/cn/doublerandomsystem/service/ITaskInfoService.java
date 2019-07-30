@@ -19,6 +19,11 @@ public interface ITaskInfoService {
      * @return TaskInfoBean 实体
      */
     TaskInfoBean selectByPrimaryKey(String id);
+    /**
+     * 插入过滤条件到任务表
+     * @mbg.generated 2019-07-23
+     * @return String 任务Id
+     */
 
-
+    String insertJyjc();
 }

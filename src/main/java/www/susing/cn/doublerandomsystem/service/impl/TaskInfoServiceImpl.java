@@ -44,5 +44,18 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         return taskInfoBeanMapper.selectByPrimaryKey(id);
     }
 
+    @Override
+    public String insertJyjc() {
+        TaskInfoBean taskInfoBean=new TaskInfoBean();
+        taskInfoBean.setTaskId(UUID.randomUUID().toString());
+        taskInfoBean.setTaskName("检验检测机构资质认定飞行检查"+ DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
+        taskInfoBean.setTaskType((short)1);
+        taskInfoBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+        taskInfoBean.setUsageState((short)1);
+        taskInfoBeanMapper.insert(taskInfoBean);
+        return taskInfoBean.getTaskId();
+
+    }
+
 
 }

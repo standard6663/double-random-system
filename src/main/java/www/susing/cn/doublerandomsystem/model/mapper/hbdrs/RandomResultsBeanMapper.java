@@ -27,4 +27,6 @@ public interface RandomResultsBeanMapper {
      * @return List
      */
     List<RandomResultsBean> selectByTaskId(String taskId);
+
+
 }

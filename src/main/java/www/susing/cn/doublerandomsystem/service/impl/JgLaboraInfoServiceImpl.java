@@ -1,0 +1,56 @@
+package www.susing.cn.doublerandomsystem.service.impl;
+
+import org.springframework.stereotype.Service;
+
+import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
+import www.susing.cn.doublerandomsystem.model.mapper.jyjc.JgLaboraInfoBeanMapper;
+import www.susing.cn.doublerandomsystem.service.IJgLaboraInfoService;
+
+import javax.annotation.Resource;
+import java.util.List;
+
+@Service
+public class JgLaboraInfoServiceImpl implements IJgLaboraInfoService {
+    @Resource
+    private JgLaboraInfoBeanMapper jgLaboraInfoBeanMapper;
+
+    /**
+     *通过行政Id查询行政Id下的所有检验检测机构
+     * @param xzqhDm  行政ID
+     * 2019-07-20
+     * @return int
+     */
+    @Override
+    public Integer selectCountOrderByXzqhId(String xzqhDm) {
+        return jgLaboraInfoBeanMapper.selectCountOrderByXzqhId(xzqhDm);
+    }
+
+    /**
+     *查询所有的行业分类
+     * @param xzqhList 行政企划Id集合
+     * @param hyflDm 行业分类
+     *  2019-07-29
+     *  @return Integer
+     */
+    @Override
+    public int selectByXzqhIdListAndHyflDm(List<String> xzqhList, String hyflDm) {
+        return jgLaboraInfoBeanMapper.selectByXzqhIdListAndHyflDm(xzqhList,hyflDm);
+    }
+
+    /**
+     *查询所有的行业分类
+     * @param xzqhIdList 行政企划Id集合
+     * @param hyflIdList 机构Id集合
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
+    @Override
+    public List<JgLaboraInfoBean> selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList(List<String> xzqhIdList, List<String> hyflIdList) {
+        return jgLaboraInfoBeanMapper.selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList(xzqhIdList,hyflIdList);
+    }
+
+    @Override
+    public List<JgLaboraInfoBean> selectJyjcjgSjOrderByxzqhIdListAndjgLaboraInfoIdListAndConut(List<String> xzqhIdList, List<String> hyflIdList, Integer count1) {
+        return jgLaboraInfoBeanMapper.selectJyjcjgSjOrderByxzqhIdListAndjgLaboraInfoIdListAndConut(xzqhIdList,hyflIdList,count1);
+    }
+}

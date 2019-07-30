@@ -1,8 +1,5 @@
 package www.susing.cn.doublerandomsystem.service.impl;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Isolation;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.DxzqhBean;
 import www.susing.cn.doublerandomsystem.model.mapper.pqc.DxzqhBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IDxzqhService;

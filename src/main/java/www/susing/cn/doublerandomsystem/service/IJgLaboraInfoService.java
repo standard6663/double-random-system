@@ -1,0 +1,37 @@
+package www.susing.cn.doublerandomsystem.service;
+
+
+import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
+
+import java.util.List;
+
+public interface IJgLaboraInfoService {
+
+    /**
+     *通过行政Id查询行政Id下的所有检验检测机构
+     * @param xzqhDm  行政ID
+     * 2019-07-20
+     * @return int
+     */
+    Integer selectCountOrderByXzqhId(String xzqhDm);
+
+    /**
+     *查询所有的行业分类
+     * @param xzqhList 行政企划Id集合
+     * @param hyflDm 行业分类
+     *  2019-07-29
+     *  @return Integer
+     */
+    int selectByXzqhIdListAndHyflDm(List<String> xzqhList, String hyflDm);
+
+    /**
+     *查询所有的行业分类
+     * @param xzqhIdList 行政企划Id集合
+     * @param hyflIdList 机构Id集合
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
+    List<JgLaboraInfoBean> selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList(List<String> xzqhIdList, List<String> hyflIdList);
+
+    List<JgLaboraInfoBean> selectJyjcjgSjOrderByxzqhIdListAndjgLaboraInfoIdListAndConut(List<String> xzqhIdList, List<String> hyflIdList, Integer count1);
+}
