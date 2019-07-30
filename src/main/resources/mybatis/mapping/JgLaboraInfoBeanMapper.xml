@@ -934,7 +934,7 @@ FROM
 	JG_LABORA_INFO
 WHERE
 
-    <if test="xzqhList!=null and  xzqhList.size>0 and !xzquIdList.contains('420000')">
+    <if test="xzqhList!=null and  xzqhList.size>0 and !xzqhList.contains('420000')">
 
 	XZQH IN (
 		SELECT

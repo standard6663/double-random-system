@@ -91,12 +91,7 @@ public class DataFlowInController {
                 zjIdList.add(randomResultsBean.getRelateId()); }
         });
         List<QyEntInfoBean> qyEntInfoBeanList=iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
-       /* List<QyEntInfoFzBean> qyEntInfoFzBeans=new ArrayList<>();
-        qyEntInfoBeanList.forEach(qyEntInfoBean -> {
-            QyEntInfoFzBean qyEntInfoFzBean=new QyEntInfoFzBean();
-            qyEntInfoFzBean.setId(qyEntInfoBean.getId());
-            qyEntInfoFzBean.setDecDwmc(qyEntInfoBean.getDecDwmc());
-            qyEntInfoFzBeans.add(qyEntInfoFzBean); });*/
+
         JSONArray jsonArray=new JSONArray();
         qyEntInfoBeanList.forEach(qyEntInfoBean -> {
             JSONObject data2 = new JSONObject();
@@ -107,12 +102,6 @@ public class DataFlowInController {
         data.put("jsonArray",jsonArray);
         JSONArray jsonArray1=new JSONArray();
         List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(zjIdList);
-        /*List <OrgZjUserFzBean> orgZjUserBeans =new ArrayList<>();
-        orgZjUserBeanList.forEach(orgZjUserBean -> {
-            OrgZjUserFzBean orgZjUserFzBean=new OrgZjUserFzBean();
-            orgZjUserFzBean.setId(orgZjUserBean.getId());
-            orgZjUserFzBean.setZjName(orgZjUserBean.getZjName());
-            orgZjUserBeans.add(orgZjUserFzBean); });*/
         List <OrgZjUserFzBean> orgZjUserBeans =new ArrayList<>();
         orgZjUserBeanList.forEach(orgZjUserBean -> {
             JSONObject data3 = new JSONObject();
