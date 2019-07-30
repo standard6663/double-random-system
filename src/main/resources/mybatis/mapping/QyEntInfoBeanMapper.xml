@@ -966,10 +966,8 @@
                separator="," close=")">
         #{item}
       </foreach>
-    </if>)   
+    </if>)
       )
-
-
     <if test="xzquIdList!=null and  xzquIdList.size>0 and !xzquIdList.contains('420000') ">
       AND
       DEC_GXQY IN (

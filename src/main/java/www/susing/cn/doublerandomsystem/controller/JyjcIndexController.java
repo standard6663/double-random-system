@@ -157,7 +157,5 @@ public class JyjcIndexController {
             iFilterConditionService.insert(filterConditionBeans,taskInfoBean.getTaskId());
             data.put("taskInfoId",taskInfoBean.getTaskId());
         }
-
-        return result.success(data,"转换成功");
-    }
+        return result.success(data,"转换成功"); }
 }
