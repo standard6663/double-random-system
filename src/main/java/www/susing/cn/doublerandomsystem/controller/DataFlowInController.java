@@ -9,11 +9,9 @@ import www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserFzBean;
+import www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
-import www.susing.cn.doublerandomsystem.service.IFilterConditionService;
-import www.susing.cn.doublerandomsystem.service.IOrgZjUserService;
-import www.susing.cn.doublerandomsystem.service.IQyEntInfoService;
-import www.susing.cn.doublerandomsystem.service.IRandomResultsService;
+import www.susing.cn.doublerandomsystem.service.*;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 import javax.annotation.Resource;
 import java.util.ArrayList;
@@ -36,6 +34,8 @@ public class DataFlowInController {
     private IRandomResultsService iRandomResultsService;
     @Resource
     private IFilterConditionService iFilterConditionService;
+    @Resource
+    private IProTypeInfoService iProTypeInfoService;
         /**
          * 通过任务ID插入随机结果数据
          * @param taskId 任务Id
@@ -63,7 +63,8 @@ public class DataFlowInController {
                 if(filterConditionBean.getType()==(short)1){
                     xzqhIdList.add(filterConditionBean.getRelateId());
                 }if (filterConditionBean.getType()==(short)2){
-                    protypeIdList.add(filterConditionBean.getRelateId()); } });
+                    ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
+                    protypeIdList.add(proTypeInfoBean.getProTypecategory()); } });
 
             List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count1);
             data.put("qyEntInfoBeanSjList",qyEntInfoBeanSjList);
@@ -71,6 +72,7 @@ public class DataFlowInController {
             List<OrgZjUserBean> orgZjSjUserBeanList=iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList,count2);
             data.put("orgZjSjUserBeanList",orgZjSjUserBeanList);
             iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList,taskId);
+            data.put("orgZjSjUserBeanList",orgZjSjUserBeanList);
 
             return result.success(data,"转换成功"); }
 
@@ -91,6 +93,7 @@ public class DataFlowInController {
             if(randomResultsBean.getType()==(short)1){
                 qyIdList.add(randomResultsBean.getRelateId());
             }if (randomResultsBean.getType()==(short)2){
+
                 zjIdList.add(randomResultsBean.getRelateId()); }
         });
         List<QyEntInfoBean> qyEntInfoBeanList=iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
