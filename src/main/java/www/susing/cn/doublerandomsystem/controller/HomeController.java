@@ -402,7 +402,8 @@ public class HomeController {
                     if(filterConditionBean.getType()==(short)1){
                         xzqhIdList.add(filterConditionBean.getRelateId());
                     }if (filterConditionBean.getType()==(short)2){
-                        protypeIdList.add(filterConditionBean.getRelateId()); } });
+                        ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
+                        protypeIdList.add(proTypeInfoBean.getProTypecategory());} });
 
                 List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count1);
                 iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList,taskId);
