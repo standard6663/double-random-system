@@ -398,14 +398,17 @@ public class HomeController {
         switch (type) {
             case "1":
                 List <String> protypeIdList=new ArrayList<>();
+                List<String> protypeIdList1= new ArrayList<>();
                 filterConditionBeanList.forEach(filterConditionBean -> {
                     if(filterConditionBean.getType()==(short)1){
                         xzqhIdList.add(filterConditionBean.getRelateId());
                     }if (filterConditionBean.getType()==(short)2){
                         ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
-                        protypeIdList.add(proTypeInfoBean.getProTypecategory());    } });
+                        protypeIdList.add(proTypeInfoBean.getProTypecategory());
+                        protypeIdList1.add(filterConditionBean.getRelateId());
+                        } });
 
-                List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count1);
+                List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList1,count1);
                 iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList,taskId);
                 List<OrgZjUserBean> orgZjSjUserBeanList=iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList,count2);
                 iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList,taskId);
