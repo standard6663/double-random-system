@@ -47,7 +47,7 @@ public class FilterConditionServiceImpl implements IFilterConditionService {
             filterConditionBean.setCreateDate(DateUtil.getNowPreciseToSecond());
             filterConditionBean.setTaskId(taskId);
             filterConditionBean.setUsageState((short) 1);
-            filterConditionBeanMapper.insert(filterConditionBean);
+            filterConditionBeanMapper.insertSelective(filterConditionBean);
         });
 
     }

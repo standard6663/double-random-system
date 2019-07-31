@@ -29,7 +29,7 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         taskInfoBean.setTaskType((short)1);
         taskInfoBean.setCreateDate(DateUtil.getNowPreciseToSecond());
         taskInfoBean.setUsageState((short)1);
-        taskInfoBeanMapper.insert(taskInfoBean);
+        taskInfoBeanMapper.insertSelective(taskInfoBean);
         return taskInfoBean.getTaskId();
     }
 

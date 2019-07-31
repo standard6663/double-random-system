@@ -38,7 +38,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
             randomResultsBean.setType((short)1);
             randomResultsBean.setRelateId(qyEntInfoBean.getId());
             randomResultsBean.setUsageState((short)1);
-            randomResultsBeanMapper.insert(randomResultsBean);
+            randomResultsBeanMapper.insertSelective(randomResultsBean);
 
         });
 
@@ -60,7 +60,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
             randomResultsBean.setType((short)2);
             randomResultsBean.setRelateId(qyEntInfoBean.getId());
             randomResultsBean.setUsageState((short)1);
-            randomResultsBeanMapper.insert(randomResultsBean);
+            randomResultsBeanMapper.insertSelective(randomResultsBean);
         });
 
     }
@@ -93,7 +93,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
                 randomResultsBean.setType((short)3);
                 randomResultsBean.setRelateId(jgLaboraInfoBean.getLiid());
                 randomResultsBean.setUsageState((short)1);
-                randomResultsBeanMapper.insert(randomResultsBean);
+                randomResultsBeanMapper.insertSelective(randomResultsBean);
 
             });
     }
@@ -114,7 +114,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
             randomResultsBean.setType((short)4);
             randomResultsBean.setRelateId(orgZjUserJyjcBean.getId());
             randomResultsBean.setUsageState((short)1);
-            randomResultsBeanMapper.insert(randomResultsBean);
+            randomResultsBeanMapper.insertSelective(randomResultsBean);
         });
     }
 
