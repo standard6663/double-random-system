@@ -1,4 +1,4 @@
-package www.susing.cn.doublerandomsystem.Controller;
+package www.susing.cn.doublerandomsystem.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
@@ -26,7 +26,7 @@ import java.util.List;
 /**
  * 输出结果
  *
- * @author zbw
+ * @author zbwc
  */
 @CrossOrigin
 @Controller
@@ -47,6 +47,7 @@ public class JyjcIndexController {
      * @param
      * @mbg.generated 2019-06-27
      */
+    @SuppressWarnings("all")
     @ResponseBody
     @RequestMapping(value = "/getXzqhIdAndMc")
     public Object getXzqhIdAndMc(){

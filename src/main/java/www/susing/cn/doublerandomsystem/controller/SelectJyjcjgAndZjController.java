@@ -1,5 +1,4 @@
-package www.susing.cn.doublerandomsystem.Controller;
-
+package www.susing.cn.doublerandomsystem.controller;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
@@ -41,8 +40,7 @@ public class SelectJyjcjgAndZjController {
     private IHyflService iHyflService;
     /**
      * 通过任务ID插入随机结果数据
-     * @param
-     * @mbg.generated 2019-06-27
+     *  2019-07-30
      */
     @RequestMapping("/insertSjjg")
     @ResponseBody

@@ -1,4 +1,4 @@
-package www.susing.cn.doublerandomsystem.Controller;
+package www.susing.cn.doublerandomsystem.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
@@ -38,9 +38,9 @@ public class IndexController {
 
     /**
      * 跳转首页查询行政区划名称和Id
-     * @param
      * @mbg.generated 2019-06-27
      */
+    @SuppressWarnings("all")
     @ResponseBody
     @RequestMapping(value = "/getXzqhIdAndMc")
     public Object getXzqhIdAndMc(){
@@ -60,8 +60,7 @@ public class IndexController {
 
     /**
      * 跳转首页查询分类名称和Id
-     * @param
-     * @mbg.generated 2019-06-27
+     *  2019-06-27
      */
     @ResponseBody
     @RequestMapping(value = "/getProtypeInfoIdAndMc")
@@ -131,7 +130,7 @@ public class IndexController {
      * @mbg.generated 2019-06-27
      */
     @ResponseBody
-    @RequestMapping(value = "/saveFilter",method = RequestMethod.POST)
+    @RequestMapping(value = "/saveFilter",method = RequestMethod.GET)
     public Object saveFilter(HttpServletRequest request
     ){
 
