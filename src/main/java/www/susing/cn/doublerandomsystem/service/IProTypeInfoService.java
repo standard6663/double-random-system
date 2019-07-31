@@ -12,4 +12,5 @@ public interface IProTypeInfoService {
      * @return List 查询工业产品分类
      */
     List<ProTypeInfoBean> selectAll();
+    ProTypeInfoBean selectByPrimaryKey(String id);
 }

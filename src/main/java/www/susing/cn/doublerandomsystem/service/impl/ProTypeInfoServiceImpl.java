@@ -13,8 +13,13 @@ import javax.annotation.Resource;
 import java.util.List;
 @Service
 public class ProTypeInfoServiceImpl implements IProTypeInfoService {
+
     @Resource
     private ProTypeInfoBeanMapper proTypeInfoBeanMapper;
+    @Override
+    public ProTypeInfoBean selectByPrimaryKey(String id) {
+        return proTypeInfoBeanMapper.selectByPrimaryKey(id);
+    }
     /**
      *查询所有工业产品证书分类
      * @mbg.generated 2019-07-20
@@ -24,4 +29,6 @@ public class ProTypeInfoServiceImpl implements IProTypeInfoService {
     public List<ProTypeInfoBean> selectAll() {
         return proTypeInfoBeanMapper.selectAll();
     }
+
+
 }

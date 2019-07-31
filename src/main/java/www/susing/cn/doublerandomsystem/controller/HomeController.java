@@ -330,7 +330,8 @@ public class HomeController {
 
                         filterConditionBeanList.forEach(filterConditionBean -> {
                             if(filterConditionBean.getType().equals((short)2)){
-                                protypeIdList.add(filterConditionBean.getRelateId());
+                                ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
+                                protypeIdList.add(proTypeInfoBean.getProTypecategory());
                             } });
                         List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
 

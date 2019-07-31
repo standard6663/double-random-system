@@ -8,9 +8,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
+import www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import www.susing.cn.doublerandomsystem.service.IFilterConditionService;
 import www.susing.cn.doublerandomsystem.service.IOrgZjUserService;
+import www.susing.cn.doublerandomsystem.service.IProTypeInfoService;
 import www.susing.cn.doublerandomsystem.service.IQyEntInfoService;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 import javax.annotation.Resource;
@@ -32,6 +34,8 @@ public class DataRandomController {
     private IQyEntInfoService iQyEntInfoService;
     @Resource
     private IOrgZjUserService iOrgZjUserService;
+    @Resource
+    private  IProTypeInfoService iProTypeInfoService;
 
 
 
@@ -84,7 +88,9 @@ public class DataRandomController {
             List<FilterConditionBean> filterConditionBeanList  =iFilterConditionService.selectByTaskId(taskId);
             filterConditionBeanList.forEach(filterConditionBean -> {
                 if(filterConditionBean.getType().equals((short)2)){
-                    protypeIdList.add(filterConditionBean.getRelateId());
+                    ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
+                    protypeIdList.add(proTypeInfoBean.getProTypecategory());
+
                 } });
             List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
             JSONArray jsonArray=new JSONArray();
