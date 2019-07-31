@@ -47,6 +47,7 @@ public class JyjcIndexController {
      * @param
      * @mbg.generated 2019-06-27
      */
+    @SuppressWarnings("all")
     @ResponseBody
     @RequestMapping(value = "/getXzqhIdAndMc")
     public Object getXzqhIdAndMc(){

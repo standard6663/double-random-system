@@ -18,11 +18,13 @@ import java.util.UUID;
 public class FilterConditionServiceImpl implements IFilterConditionService {
     @Resource
     private FilterConditionBeanMapper filterConditionBeanMapper;
+
     /**
      * 通过任务ID查询企业名称
-     *@param taskId 任务Id
-     * @mbg.generated 2019-07-23
+     *
+     * @param taskId 任务Id
      * @return List 过滤条件集合
+     * @mbg.generated 2019-07-23
      */
     @Override
     public List<FilterConditionBean> selectByTaskId(String taskId) {
@@ -31,17 +33,21 @@ public class FilterConditionServiceImpl implements IFilterConditionService {
 
     /**
      * 插入过滤条件到数据库
-     *@param taskId 任务Id
-     *@param filter 过滤条件集合
+     *
+     * @param taskId 任务Id
+     * @param filter 过滤条件集合
      * @mbg.generated 2019-07-23
      */
     @Override
-    public void insert(List<FilterConditionBean> filter,String taskId) {
+    public void insert(List<FilterConditionBean> filter, String taskId) {
+        if (filter == null || filter.size() <= 0) {
+            return;
+        }
         filter.forEach(filterConditionBean -> {
             filterConditionBean.setTaskAreaId(UUID.randomUUID().toString());
             filterConditionBean.setCreateDate(DateUtil.getNowPreciseToSecond());
             filterConditionBean.setTaskId(taskId);
-            filterConditionBean.setUsageState((short)1);
+            filterConditionBean.setUsageState((short) 1);
             filterConditionBeanMapper.insert(filterConditionBean);
         });
 

@@ -40,6 +40,7 @@ public class IndexController {
      * 跳转首页查询行政区划名称和Id
      * @mbg.generated 2019-06-27
      */
+    @SuppressWarnings("all")
     @ResponseBody
     @RequestMapping(value = "/getXzqhIdAndMc")
     public Object getXzqhIdAndMc(){
@@ -129,7 +130,7 @@ public class IndexController {
      * @mbg.generated 2019-06-27
      */
     @ResponseBody
-    @RequestMapping(value = "/saveFilter",method = RequestMethod.POST)
+    @RequestMapping(value = "/saveFilter",method = RequestMethod.GET)
     public Object saveFilter(HttpServletRequest request
     ){
 
