@@ -1,15 +1,10 @@
 package www.susing.cn.doublerandomsystem.service.impl;
-
-
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Isolation;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean;
 import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.FilterConditionBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IFilterConditionService;
 import www.susing.cn.doublerandomsystem.util.DateUtil;
-
+import www.susing.cn.doublerandomsystem.util.StringUtil;
 import javax.annotation.Resource;
 import java.util.List;
 import java.util.UUID;
@@ -43,6 +38,10 @@ public class FilterConditionServiceImpl implements IFilterConditionService {
         if (filter == null || filter.size() <= 0) {
             return;
         }
+        if ( StringUtil.isEmpty(taskId)) {
+            return;
+        }
+
         filter.forEach(filterConditionBean -> {
             filterConditionBean.setTaskAreaId(UUID.randomUUID().toString());
             filterConditionBean.setCreateDate(DateUtil.getNowPreciseToSecond());

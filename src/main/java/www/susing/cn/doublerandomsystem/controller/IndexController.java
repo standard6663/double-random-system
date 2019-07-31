@@ -10,6 +10,7 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.DxzqhBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean;
 import www.susing.cn.doublerandomsystem.service.*;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
+import www.susing.cn.doublerandomsystem.util.StringUtil;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.*;
@@ -66,9 +67,10 @@ public class IndexController {
     @RequestMapping(value = "/getProtypeInfoIdAndMc")
     public Object getProtypeInfoIdAndMc(){
         ResultBean<JSONObject> result = new ResultBean<>();
-        JSONObject data1 = new JSONObject();
-        List<ProTypeInfoBean> proTypeInfoBeans = iProTypeInfoService.selectAll();
+        JSONObject data = new JSONObject();
         JSONArray jsonArray=new JSONArray();
+        List<ProTypeInfoBean> proTypeInfoBeans = iProTypeInfoService.selectAll();
+
         proTypeInfoBeans.forEach(proTypeInfoBean -> {
             JSONObject data2 = new JSONObject();
             data2.put("relateId",proTypeInfoBean.getId());
@@ -76,21 +78,21 @@ public class IndexController {
             data2.put("type","2");
             jsonArray.add(data2);
             });
-        data1.put("jsonArray",jsonArray);
-        return result.success(data1,"转换成功");
+        data.put("jsonArray",jsonArray);
+        return result.success(data,"转换成功");
     }
 
     /**
      * 通过行政区划的集合查询每个行政区划的获证企业数量
-     * @param
-     * @mbg.generated 2019-06-27
+     *  2019-7-27
      */
     @ResponseBody
     @RequestMapping(value = "/getXzqhBeanAndCount")
     public Object getXzqhBeanAndCount(){
-        List<DxzqhBean> dxzqhBeanList = iDxzqhService.selectByXzquhId("420000");
+
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data1 = new JSONObject();
+        List<DxzqhBean> dxzqhBeanList = iDxzqhService.selectByXzquhId("420000");
         dxzqhBeanList.forEach(dxzqhBean -> {
             Integer count = iQyEntInfoService.selectCountOrderByXzqhId(dxzqhBean.getId());
             data1.put(dxzqhBean.getId(),count);
@@ -100,8 +102,8 @@ public class IndexController {
 
     /**
      * 通过行政区划的集合查询每个行政区划的获证企业数量
-     * @param
-     * @mbg.generated 2019-06-27
+     *  xzqhList 行政企划集合
+     *  2019-06-27
      */
     @RequestMapping(value = "/getProTypeInfoCount",method = RequestMethod.POST)
     @ResponseBody
@@ -126,11 +128,12 @@ public class IndexController {
 
     /**
      * 通过任务ID和查询过滤条件集合保存
-     * @param
-     * @mbg.generated 2019-06-27
+     * taskId 任务ID
+     * filter 过滤条件集合
+     *2019-06-27
      */
     @ResponseBody
-    @RequestMapping(value = "/saveFilter",method = RequestMethod.GET)
+    @RequestMapping(value = "/saveFilter",method = RequestMethod.POST)
     public Object saveFilter(HttpServletRequest request
     ){
 
@@ -139,14 +142,16 @@ public class IndexController {
         List<FilterConditionBean> filterConditionBeans = JSONObject.parseArray(filter, FilterConditionBean.class);
         ResultBean<Object> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        if(taskId==null||taskId.equals("")){
+        if(StringUtil.isEmpty(taskId)){
             String taskInfoId = iTaskInfoService.insert();
             iFilterConditionService.insert(filterConditionBeans,taskInfoId);
             data.put("taskInfoId",taskInfoId);
         }else{
             TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
-            iFilterConditionService.insert(filterConditionBeans,taskInfoBean.getTaskId());
-            data.put("taskInfoId",taskInfoBean.getTaskId());
+            if(taskInfoBean!=null){
+                iFilterConditionService.insert(filterConditionBeans,taskInfoBean.getTaskId());
+                data.put("taskInfoId",taskInfoBean.getTaskId());
+            }
         }
         return result.success(data,"转换成功");
         }}

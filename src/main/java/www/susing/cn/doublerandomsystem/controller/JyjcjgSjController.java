@@ -44,8 +44,8 @@ public class JyjcjgSjController {
 
     /**
      * 通过任务ID查询检验检测机构
-     * @param
-     * @mbg.generated 2019-06-27
+     * @param taskId 任务ID
+     * 2019-06-27
      */
     @RequestMapping(value ="/selectJyjcjg" ,method = RequestMethod.POST)
     @ResponseBody
@@ -82,22 +82,22 @@ public class JyjcjgSjController {
 
     /**
      * 通过任务ID查询专家名称
-     * @param
-     * @mbg.generated 2019-06-27
+     * @param taskId 任务ID
+     * 2019-06-27
      */
     @RequestMapping("/selectZj")
     @ResponseBody
     public Object selectZj(String taskId){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        List <String> HyflIdList=new ArrayList<>();
+        List <String> hyflIdList=new ArrayList<>();
         List<FilterConditionBean> filterConditionBeanList  =iFilterConditionService.selectByTaskId(taskId);
         filterConditionBeanList.forEach(filterConditionBean -> {
             if(filterConditionBean.getType().equals((short)4)){
                 HyflBean hyflBean=iHyflService.selectById(filterConditionBean.getRelateId());
-                HyflIdList.add(hyflBean.getHyflMc());
+                hyflIdList.add(hyflBean.getHyflMc());
             } });
-        List<OrgZjUserJyjcBean> orgZjUserBeans=iOrgZjUserJyjcService.selectOrgZjUserJyjcOrderByJgLaboraInfoIdList(HyflIdList);
+        List<OrgZjUserJyjcBean> orgZjUserBeans=iOrgZjUserJyjcService.selectOrgZjUserJyjcOrderByJgLaboraInfoIdList(hyflIdList);
         JSONArray jsonArray=new JSONArray();
         orgZjUserBeans.forEach(orgZjUserJyjcBean -> {
             JSONObject data2 = new JSONObject();

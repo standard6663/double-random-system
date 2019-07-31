@@ -40,7 +40,10 @@ public class SelectJyjcjgAndZjController {
     private IHyflService iHyflService;
     /**
      * 通过任务ID插入随机结果数据
-     *  2019-07-30
+     * @param taskId 任务Id
+     * @param count1 企业随机数量
+     * @param  count2 专家随机数量
+     * 2019-06-27
      */
     @RequestMapping("/insertSjjg")
     @ResponseBody
@@ -54,7 +57,6 @@ public class SelectJyjcjgAndZjController {
             count2=count2+1;
         }
         ResultBean<JSONObject> result = new ResultBean<>();
-        JSONObject data = new JSONObject();
         List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
         List <String> xzqhIdList=new ArrayList<>();
         List <String> hyflIdList=new ArrayList<>();
@@ -74,8 +76,8 @@ public class SelectJyjcjgAndZjController {
 
 /**
  * 通过任务ID查询并返回检验检测机构和专家
- * @param
- * @mbg.generated 2019-06-27
+ * @param taskId 任务ID
+ * 2019-06-27
  *
  */
 @RequestMapping("/selectQyAndZj")
@@ -83,10 +85,10 @@ public class SelectJyjcjgAndZjController {
 private Object selectQyAndZj(String taskId){
     ResultBean<JSONObject> result = new ResultBean<>();
     JSONObject data = new JSONObject();
-    List<RandomResultsBean> RandomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
+    List<RandomResultsBean> randomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
     List <String> jgIdList=new ArrayList<>();
     List <String> zjIdList=new ArrayList<>();
-    RandomResultsBeanList.forEach(randomResultsBean -> {
+    randomResultsBeanList.forEach(randomResultsBean -> {
         if(randomResultsBean.getType()==(short)3){
             jgIdList.add(randomResultsBean.getRelateId());
         }if (randomResultsBean.getType()==(short)4){

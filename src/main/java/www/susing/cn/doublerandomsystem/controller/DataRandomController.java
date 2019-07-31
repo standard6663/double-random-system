@@ -8,9 +8,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
-import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserFzBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
-import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoFzBean;
 import www.susing.cn.doublerandomsystem.service.IFilterConditionService;
 import www.susing.cn.doublerandomsystem.service.IOrgZjUserService;
 import www.susing.cn.doublerandomsystem.service.IQyEntInfoService;
@@ -40,8 +38,8 @@ public class DataRandomController {
 
     /**
      * 通过任务ID查询企业名称
-     * @param
-     * @mbg.generated 2019-06-27
+     * @param taskId 任务ID
+     * 2019-06-27
      */
     @RequestMapping(value ="/selectByQy" ,method = RequestMethod.POST)
     @ResponseBody
@@ -70,13 +68,12 @@ public class DataRandomController {
         });
         data.put("jsonArray",jsonArray);
         data.put("listSize",qyEntInfoBeans.size());
-
         return result.success(data,"转换成功");
     }
         /**
          * 通过任务ID查询专家名称
-         * @param
-         * @mbg.generated 2019-06-27
+         * @param taskId 任务ID
+         * 2019-06-27
          */
         @RequestMapping("/selectByZjMc")
         @ResponseBody
@@ -90,8 +87,6 @@ public class DataRandomController {
                     protypeIdList.add(filterConditionBean.getRelateId());
                 } });
             List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
-            List<OrgZjUserFzBean> orgZjUserFzBeans =new ArrayList<>();
-
             JSONArray jsonArray=new JSONArray();
             orgZjUserBeans.forEach(orgZjUserBean -> {
                 JSONObject data2 = new JSONObject();
