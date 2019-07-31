@@ -1,5 +1,9 @@
 package www.susing.cn.doublerandomsystem.service;
+import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
+
+import java.util.List;
+
 public interface ITaskInfoService {
 
 
@@ -26,4 +30,14 @@ public interface ITaskInfoService {
      */
 
     String insertJyjc();
+
+    /**
+     * 通过任务时间或者任务名称或者任务类型查询任务
+     * @date 2019-07-23
+     * @param  taskType 任务类型
+     * @param  createDate 创建时间
+     * @param   taskName 任务名称
+     * @return List<TaskInfoBean>
+     */
+    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(@Param("taskType") String taskType, @Param("taskName") String taskName, @Param("createDate") String createDate);
 }

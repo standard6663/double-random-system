@@ -3,6 +3,8 @@ package www.susing.cn.doublerandomsystem.model.mapper.hbdrs;
 import org.apache.ibatis.annotations.Mapper;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 
+import java.util.List;
+
 @Mapper
 public interface TaskInfoBeanMapper {
     int deleteByPrimaryKey(String id);
@@ -17,4 +19,13 @@ public interface TaskInfoBeanMapper {
 
     int updateByPrimaryKey(TaskInfoBean record);
 
+    /**
+     * 通过任务时间或者任务名称或者任务类型查询任务
+     * @date 2019-07-23
+     * @param  taskType 任务类型
+     * @param  createDate 创建时间
+     * @param   taskName 任务名称
+     * @return List<TaskInfoBean>
+     */
+    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(String taskType, String taskName, String createDate);
 }

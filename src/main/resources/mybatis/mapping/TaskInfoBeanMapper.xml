@@ -90,4 +90,9 @@
     from TASK_INFO
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </select>
+
+  <select id="selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate" resultMap="BaseResultMap">
+
+
+  </select>
 </mapper>

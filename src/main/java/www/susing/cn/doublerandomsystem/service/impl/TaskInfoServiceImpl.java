@@ -9,6 +9,7 @@ import www.susing.cn.doublerandomsystem.service.ITaskInfoService;
 import www.susing.cn.doublerandomsystem.util.DateUtil;
 import javax.annotation.Resource;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 @Service
 public class TaskInfoServiceImpl implements ITaskInfoService {
@@ -55,6 +56,19 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         taskInfoBeanMapper.insert(taskInfoBean);
         return taskInfoBean.getTaskId();
 
+    }
+
+    /**
+     * 通过任务时间或者任务名称或者任务类型查询任务
+     * @date 2019-07-23
+     * @param  taskType 任务类型
+     * @param  createDate 创建时间
+     * @param   taskName 任务名称
+     * @return List<TaskInfoBean>
+     */
+    @Override
+    public List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(String taskType, String taskName, String createDate) {
+        return taskInfoBeanMapper.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(taskType,taskName,createDate);
     }
 
 
