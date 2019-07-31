@@ -337,13 +337,13 @@
         FROM
         ORG_ZJ_USER
         WHERE 1=1
-        <if test="protypeIdList !=null and protypeIdList.size>0">
-
-            <foreach collection="protypeIdList" item="item" index="index" open="(" close=")" separator=",">
-                or ZJ_PSZYXL LIKE   CONCAT('%',#{item},'%')
+        <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList.size>0">
+            AND (
+            <foreach collection="proTypeInfoBeanIdList" item="item" index="index"  separator="or">
+                ZJ_PSZYXL LIKE  '%' ||  #{item} || '%'
             </foreach>
-        </if>
-        <if test="count!=1">
+            )
+        </if>        <if test="count!=1">
             ORDER BY
             SYS_GUID ()
         </if> )
