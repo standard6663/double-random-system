@@ -1,4 +1,4 @@
-package www.susing.cn.doublerandomsystem.Controller;
+package www.susing.cn.doublerandomsystem.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
