@@ -344,7 +344,6 @@
             </foreach>
             )
         </if>
-
         <if test="count!=1">
             ORDER BY
             SYS_GUID ()
