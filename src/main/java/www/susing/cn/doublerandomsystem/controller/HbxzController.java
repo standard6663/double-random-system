@@ -2,6 +2,7 @@ package www.susing.cn.doublerandomsystem.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import www.susing.cn.doublerandomsystem.util.StringUtil;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -10,7 +11,12 @@ import javax.servlet.http.HttpServletRequest;
 public class HbxzController {
 
     @RequestMapping("/")
-    public String index(){
+    public String index(HttpServletRequest request){
+        String taskType = request.getParameter("taskType");
+        if(StringUtil.isEmpty(taskType)){
+            taskType = "1";
+        }
+        request.setAttribute("taskType",taskType);
         return "/entry";
     }
 

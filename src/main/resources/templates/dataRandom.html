@@ -61,26 +61,27 @@
                 autohidemode: 'hidden',
             });
             var taskId = "[[${taskId}]]";
+            var taskType = "[[${taskType}]]";
             if(taskId==null || taskId==""){
                 alert("任务不存在");
             }else{
                 $.ajax({
-                    url: "dataFlowInController/selectQyAndZj",
+                    url: "HomeController/selectQyORJgAndZj",
                     type:"post",
-                    data:{taskId:taskId},
+                    data:{taskId:taskId,type:taskType},
                     success: function (data) {
 
-                        var QYINFO = data.data.qyEntInfoFzBeans;
+                        var QYINFO = data.data.jsonArray;
 
                         for( var i = 0 ; i < QYINFO.length ; i++ ){
                             (function(i) {
-                                var LABORANAME = QYINFO[i].decDwmc;
+                                var LABORANAME = QYINFO[i].dwmc;
                                 setTimeout(function() {
                                     companyRandom(LABORANAME);
                                 }, (i + 1) * 90);
                             })(i)
                         }
-                        var ZJINFO = data.data.orgZjUserBeans;
+                        var ZJINFO = data.data.jsonArray1;
                         for( var j = 0 ; j < ZJINFO.length ; j++ ){
                             (function(j) {
                                 var ZJ_NAME = ZJINFO[j].zjName;
@@ -114,10 +115,10 @@
                             <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="title"></sapn>
                             <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="title"></sapn>
                             <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="title"></sapn>
-                            <sapn th:if="${taskType=='' || taskType==null}" th:text="证后监督检查双随机" id="title"></sapn>
+                            <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" id="title"></sapn>
                         </div>
                         <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
-                        <div class="option" style="opacity: 0;">产品质量监督抽查</div>
+                        <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
                         <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
                     </div>
                 </div>
@@ -127,7 +128,7 @@
         <div class="tab">
             <div class="left-holder"></div>
             <div class="tab-bar">
-                <a class="tab-item" th:href="@{/entry}">源数据选择</a>
+                <a class="tab-item" th:href="@{/entry(taskType=${taskType})}">源数据选择</a>
                 <a class="tab-item" href="javascript:void(0);">随机条件设置</a>
                 <a class="tab-item current" href="javascript:void(0);">随机结果</a>
             </div>

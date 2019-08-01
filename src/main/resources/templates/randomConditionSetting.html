@@ -46,10 +46,10 @@
                             <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="title"></sapn>
                             <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="title"></sapn>
                             <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="title"></sapn>
-                            <sapn th:if="${taskType=='' || taskType==null}" th:text="证后监督检查双随机" id="title"></sapn>
+                            <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" id="title"></sapn>
                         </div>
                         <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
-                        <div class="option" style="opacity: 0;">产品质量监督抽查</div>
+                        <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
                         <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
                     </div>
                 </div>
@@ -59,7 +59,7 @@
         <div class="tab">
             <div class="left-holder"></div>
             <div class="tab-bar">
-                <a class="tab-item" th:href="@{/entry(taskId=${taskId})}">源数据选择</a>
+                <a class="tab-item" th:href="@{/entry(taskId=${taskId},taskType=${taskType})}">源数据选择</a>
                 <a class="tab-item current" href="javascript:void(0);">随机条件设置</a>
                 <a class="tab-item" href="javascript:void(0);">随机结果</a>
             </div>
@@ -84,7 +84,7 @@
                     <input type="text" class="input" id="entNum"
                            onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
                            onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
-                    <div class="count" id="companyCount">0家</div>
+                    <div class="count" id="companyCount"><span id="spanNumber-1">0</span>家</div>
                 </div>
                 <div class="company-list" id="companyList">
 
@@ -110,7 +110,7 @@
                     <input type="text" class="input" id="expertNum"
                            onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
                            onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
-                    <div class="count" id="expertCount">0人</div>
+                    <div class="count" id="expertCount"><span id="spanNumber-2">0</span>人</div>
                 </div>
                 <div class="expert-list" id="expertList">
 
@@ -154,30 +154,33 @@
     var expertCount;
     $(function() {
         var taskId = "[[${taskId}]]";
+        var taskType = "[[${taskType}]]";
         $.ajax({
-            url: "dataRandomController/selectByQy",
+            url: "HomeController/selectQyOrJgOrderByTaskId",
             type:"post",
-            data:{taskId:taskId},
+            data:{taskId:taskId,type:taskType},
             success: function (data) {
-                ent=data.data.list;
+                ent=data.data.jsonArray;
                 entCount=data.data.listSize;
-                $("#companyCount").html(entCount+"家");
+                // $("#companyCount").html(entCount+"家");
                 setTimeout(function (){
+                    play();
                     timedCount();
-                }, 100);
+                }, 3000);
             }
         });
         $.ajax({
-            url: "dataRandomController/selectByZjMc",
+            url: "HomeController/selectZjByTaskId",
             type:"post",
-            data:{taskId:taskId},
+            data:{taskId:taskId,type:taskType},
             success: function (data) {
-                expert=data.data.list;
+                expert=data.data.jsonArray;
                 expertCount = data.data.listSize;
-                $("#expertCount").html(expertCount+"人");
+                // $("#expertCount").html(expertCount+"人");
                 setTimeout(function (){
+                    play2();
                     timedCount2();
-                }, 100);
+                }, 3000);
             }
         });
     });
@@ -190,9 +193,9 @@
             html += "<div class=\"company-item\">";
             html += "<div class=\"index\">"+index+"</div>";
             html += "<div class=\"info-area\">";
-            html += "<div class=\"title\">"+(ent[index-1].decDwmc==null?"":ent[index-1].decDwmc)+"</div>";
-            html += "<div class=\"code\">"+(ent[index-1].decTyshxydm==null?"":ent[index-1].decTyshxydm)+"</div>";
-            html += "<div class=\"address\">"+(ent[index-1].decJycs==null?"":ent[index-1].decJycs)+"</div>";
+            html += "<div class=\"title\">"+(ent[index-1].dwmc==null?"":ent[index-1].dwmc)+"</div>";
+            html += "<div class=\"code\">"+(ent[index-1].xydm==null?"":ent[index-1].xydm)+"</div>";
+            html += "<div class=\"address\">"+(ent[index-1].dz==null?"":ent[index-1].dz)+"</div>";
             html += "</div>";
             html += "</div>";
             $("#companyList").append(html);
@@ -245,6 +248,41 @@
         }
 
     }
+
+    function play() {
+        var numberAnime = [];
+        var spanId = "spanNumber-1";
+        var spanTag = document.getElementById(spanId);
+        var count = entCount;
+        // 创建内部信息  标题+数量
+        var animation = anime({
+            targets: spanTag,
+            innerHTML: [0, count],
+            easing: 'linear',
+            round: 1, // Will round the animated value to 1 decimal
+            duration: count*10,
+        });
+
+        numberAnime.push(animation);
+        numberAnime[0].restart();
+    }
+    function play2() {
+        var numberAnime = [];
+        var spanId = "spanNumber-2";
+        var spanTag = document.getElementById(spanId);
+        var count = expertCount;
+        // 创建内部信息  标题+数量
+        var animation = anime({
+            targets: spanTag,
+            innerHTML: [0, count],
+            easing: 'linear',
+            round: 1, // Will round the animated value to 1 decimal
+            duration: count*20,
+        });
+
+        numberAnime.push(animation);
+        numberAnime[0].restart();
+    }
     function start() {
         var count1 = $("#entNum").val();
         var count2 = $("#expertNum").val();
@@ -254,9 +292,9 @@
             alert("任务不存在");
         }else{
             $.ajax({
-                url: "dataFlowInController/insertToRandomResultsBean",
+                url: "HomeController/insertToRandomResultsBean",
                 type:"post",
-                data:{taskId:taskId,count1:count1,count2:count2},
+                data:{taskId:taskId,count1:count1,count2:count2,type:taskType},
                 success: function (data) {
                     if(data.code==200){
                         window.location.href="dataRandom?taskId="+taskId+"&taskType="+taskType;
