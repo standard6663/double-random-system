@@ -106,4 +106,20 @@
   <select id="selectByTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
     SELECT * from RANDOM_RESULTS where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </select>
+  
+  <select id="selectRRandomResultsBytaskInfoIdList" resultMap="BaseResultMap" >
+    SELECT * FROM RANDOM_RESULTS
+
+    <where>
+
+      <if test="taskInfoIdList!=null and  taskInfoIdList.size>0  ">
+        TASK_ID IN
+      <foreach collection="taskInfoIdList" index="index" item="item" open="(" separator="," close=")">
+        #{item}
+      </foreach>
+      </if>
+  </where>
+
+  </select>
+
 </mapper>

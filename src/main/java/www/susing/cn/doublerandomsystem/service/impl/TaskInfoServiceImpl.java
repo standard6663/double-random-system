@@ -1,8 +1,6 @@
 package www.susing.cn.doublerandomsystem.service.impl;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Isolation;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
+
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.TaskInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.ITaskInfoService;
@@ -28,7 +26,7 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setTaskName("证后监督检查"+ DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
         taskInfoBean.setTaskType((short)1);
-        taskInfoBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+        taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setUsageState((short)1);
         taskInfoBeanMapper.insertSelective(taskInfoBean);
         return taskInfoBean.getTaskId();
@@ -51,7 +49,7 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setTaskName("检验检测机构资质认定飞行检查"+ DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
         taskInfoBean.setTaskType((short)1);
-        taskInfoBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+        taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setUsageState((short)1);
         taskInfoBeanMapper.insert(taskInfoBean);
         return taskInfoBean.getTaskId();

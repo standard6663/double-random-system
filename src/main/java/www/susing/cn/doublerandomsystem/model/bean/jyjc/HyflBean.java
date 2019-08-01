@@ -5,7 +5,9 @@ import lombok.Data;
 @Data
 public class HyflBean {
     private String hyflDm;
-
     private String hyflMc;
+
+
+
 
 }
