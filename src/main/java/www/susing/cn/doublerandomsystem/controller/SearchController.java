@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 import www.susing.cn.doublerandomsystem.service.IFilterConditionService;
 import www.susing.cn.doublerandomsystem.service.ITaskInfoService;
+import www.susing.cn.doublerandomsystem.util.DateUtil;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 
 import javax.annotation.Resource;
@@ -39,10 +40,13 @@ public class SearchController {
      */
     @RequestMapping("selectTaskInfo")
     @ResponseBody
-    private Object selectTaskInfo(@RequestParam(value = "taskType") String taskType,@RequestParam(value = "taskName") String taskName,@RequestParam(value = "createDate")  Date createDate){
+    private Object selectTaskInfo(@RequestParam(value = "taskType") String taskType,@RequestParam(value = "taskName") String taskName,@RequestParam(value = "createDate")  String  createDate){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate("taskType","taskName","createDate");
+
+        Date date =(java.sql.Date)DateUtil.toDateFromYearMonthDayPattern(createDate);
+
+        List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(taskType,taskName,date);
         data.put("taskInfoBeanList",taskInfoBeanList);
 
         return result.success(data, "查询成功");

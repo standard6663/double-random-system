@@ -3,10 +3,7 @@ package www.susing.cn.doublerandomsystem.controller;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.HyflBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
@@ -47,9 +44,9 @@ public class JyjcjgSjController {
      * @param taskId 任务ID
      * 2019-06-27
      */
-    @RequestMapping(value ="/selectJyjcjg" ,method = RequestMethod.POST)
+    @RequestMapping(value ="/selectJyjcjg" )
     @ResponseBody
-    public Object selectJyjcjg(String taskId) {
+    public Object selectJyjcjg(@RequestParam(value = "taskId") String taskId) {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
@@ -60,7 +57,8 @@ public class JyjcjgSjController {
                 xzqhIdList.add(filterConditionBean.getRelateId());
             }
             if (filterConditionBean.getType() == ((short) 4)) {
-                HyflBean hyflBean=iHyflService.selectById(filterConditionBean.getRelateId());
+                String i=filterConditionBean.getRelateId();
+                HyflBean hyflBean=iHyflService.selectById(i);
                 hyflIdList.add(hyflBean.getHyflMc());
             }
         });
