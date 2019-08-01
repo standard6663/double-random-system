@@ -44,7 +44,7 @@ public class SearchController {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
 
-        Date date =(java.sql.Date)DateUtil.toDateFromYearMonthDayPattern(createDate);
+        Date date =DateUtil.toDateFromYearMonthDayPattern(createDate);
 
         List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(taskType,taskName,date);
         data.put("taskInfoBeanList",taskInfoBeanList);

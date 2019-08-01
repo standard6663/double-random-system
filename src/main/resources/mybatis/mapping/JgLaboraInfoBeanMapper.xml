@@ -995,7 +995,7 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
     JG_LABORA_INFO
     WHERE
     1=1
-    <if test="xzqhIdList!=null and  xzqhIdList.size>0  and !xzquIdList.contains('420000') ">
+    <if test="xzqhIdList!=null and  xzqhIdList.size>0  and !xzqhIdList.contains('420000') ">
       AND
       XZQH IN (
       SELECT
