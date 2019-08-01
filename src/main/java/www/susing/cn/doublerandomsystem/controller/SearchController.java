@@ -46,7 +46,7 @@ public class SearchController {
 
         Date date =DateUtil.toDateFromYearMonthDayPattern(createDate);
 
-        List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(taskType,taskName,date);
+        List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(Short.parseShort(taskType),taskName,date);
         data.put("taskInfoBeanList",taskInfoBeanList);
 
         return result.success(data, "查询成功");

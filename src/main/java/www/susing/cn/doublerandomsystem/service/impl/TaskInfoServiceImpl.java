@@ -67,7 +67,7 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
      * @return List<TaskInfoBean>
      */
     @Override
-    public List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(String taskType, String taskName, Date createDate) {
+    public List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(short taskType, String taskName, Date createDate) {
         return taskInfoBeanMapper.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(taskType,taskName,createDate);
     }
 

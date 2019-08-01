@@ -40,5 +40,5 @@ public interface ITaskInfoService {
      * @param   taskName 任务名称
      * @return List<TaskInfoBean>
      */
-    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate( String taskType, String taskName, Date createDate);
+    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate( short taskType, String taskName, Date createDate);
 }

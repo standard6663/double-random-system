@@ -92,16 +92,18 @@
   </select>
 
   <select id="selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate" resultMap="BaseResultMap">
-    SELECT  * from  TASK_INFO WHERE 1=1
+    SELECT  * from  TASK_INFO
+    <where>
     <if test="taskName!=null">
       AND  TASK_NAME like '%' ||  #{taskName,jdbcType=VARCHAR} || '%'
     </if>
     <if test="taskType!=null">
-      AND  TASK_NAME like '%' ||  #{taskType,jdbcType=VARCHAR} || '%'
+      AND  TASK_NAME = #{taskType,jdbcType=DECIMAL}
     </if>
     <if test="createDate!=null">
-      AND  TASK_NAME like '%' ||  #{createDate,jdbcType=DATE} || '%'
+      AND  TASK_NAME =  #{createDate,jdbcType=DATE}
     </if>
+    </where>
 
   </select>
 </mapper>
