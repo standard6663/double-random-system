@@ -29,7 +29,6 @@ import java.util.List;
  */
 @RequestMapping("/HomeController")
 @Controller
-@CrossOrigin
 public class HomeController {
     @Resource
     private IDxzqhService iDxzqhService;
@@ -100,7 +99,7 @@ public class HomeController {
      */
 
     @ResponseBody
-    @RequestMapping("/selectFlByType")
+        @RequestMapping("/selectFlByType")
     public Object selectFlByType(HttpServletRequest request, @RequestParam(value = "type") String type) {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
@@ -259,8 +258,8 @@ public class HomeController {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         JSONArray jsonArray=new JSONArray();
-        List <String> xzqhIdList=new ArrayList<>();
         List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
+        List <String> xzqhIdList=new ArrayList<>();
 
         switch (type) {
             case "1":
@@ -273,6 +272,7 @@ public class HomeController {
                         protypeIdList.add(filterConditionBean.getRelateId());
                     } });
                 List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, protypeIdList);
+
                 qyEntInfoBeans.forEach(qyEntInfoBean -> {
                     JSONObject data2 = new JSONObject();
                     data2.put("id",qyEntInfoBean.getId());
@@ -284,18 +284,20 @@ public class HomeController {
                 data.put("jsonArray",jsonArray);
                 data.put("listSize",qyEntInfoBeans.size());
                 break;
-            case "2":
+            case "2" :
                 List<String> hyflIdList = new ArrayList<>();
                 filterConditionBeanList.forEach(filterConditionBean -> {
                     if (filterConditionBean.getType() == ((short) 1)) {
                         xzqhIdList.add(filterConditionBean.getRelateId());
                     }
                     if (filterConditionBean.getType() == ((short) 4)) {
-                        HyflBean hyflBean=iHyflService.selectById(filterConditionBean.getRelateId());
+                        String i=filterConditionBean.getRelateId();
+                        HyflBean hyflBean=iHyflService.selectById(i);
                         hyflIdList.add(hyflBean.getHyflMc());
                     }
                 });
                 List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList(xzqhIdList, hyflIdList);
+
                 jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
                     JSONObject data2 = new JSONObject();
                     data2.put("id",jgLaboraInfoBean.getLiid());
