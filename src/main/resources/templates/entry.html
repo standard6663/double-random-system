@@ -40,10 +40,10 @@
                     <div class="agency">湖北省市场监督管理局</div>
                     <div class="dropdown">
                         <div onclick="dropdown()" class="trigger">
-                            <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="title"></sapn>
-                            <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="title"></sapn>
-                            <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="title"></sapn>
-                            <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" id="title"></sapn>
+                            <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="trigger"></sapn>
+                            <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="trigger"></sapn>
+                            <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="trigger"></sapn>
+                            <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" id="trigger"></sapn>
                         </div>
                         <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
                         <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
@@ -89,7 +89,12 @@
                 <div class="top"></div>
                 <div class="center"></div>
                 <div class="bottom"></div>
-                <div class="panel-title">检验检测机构分类</div>
+                <div class="panel-title">
+                    <sapn th:if="${taskType=='1'}" th:text="工业产品分类" id="title"></sapn>
+                    <sapn th:if="${taskType=='2'}" th:text="国抽分类" id="title"></sapn>
+                    <sapn th:if="${taskType=='3'}" th:text="检验检测机构分类" id="title"></sapn>
+                    <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="工业产品分类" id="title"></sapn>
+                </div>
                 <div class="initial-list" id="letterArea">
 
 
@@ -518,18 +523,21 @@
     <script>
         //改变任务类型
         function change(type) {
+            dropdown();
             taskType = type;
             document.getElementById("qhArea").innerHTML = "";
             document.getElementById("letterArea").innerHTML = "";
             document.getElementById("gycpfl").innerHTML = "";
             if(type==1){
-                document.getElementById("title").innerText="证后监督检查双随机";
+                document.getElementById("trigger").innerText="证后监督检查双随机";
+                document.getElementById("title").innerText="工业产品分类";
             }else if(type==2){
-                document.getElementById("title").innerText="产品质量监督抽查";
+                document.getElementById("trigger").innerText="产品质量监督抽查";
+                document.getElementById("title").innerText="国抽分类";
             }else if(type==3){
-                document.getElementById("title").innerText="检验检测机构资质认定飞行检查";
+                document.getElementById("trigger").innerText="检验检测机构资质认定飞行检查";
+                document.getElementById("title").innerText="检验检测机构分类";
             }
-            dropdown();
             index = 0;
             numberAnime = [];
             $.ajax({
