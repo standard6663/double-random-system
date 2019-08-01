@@ -75,7 +75,7 @@ public class HomeController {
                     jsonArray.add(data2);
                 });
                 break;
-            case "2":
+            case "3":
                 List<DxzqhJyjcBean> dxzqhJyjcBeanList = iDxzqhJyjcService.selectByXzquhId("420000");
                 dxzqhJyjcBeanList.forEach(dxzqhJyjcBean -> {
                     JSONObject data2 = new JSONObject();
@@ -116,7 +116,7 @@ public class HomeController {
                 });
 
                 break;
-            case "2":
+            case "3":
                 List<HyflBean> hyflBeanList=iHyflService.selectAll();
                 hyflBeanList.forEach(hyflBean -> {
                     JSONObject data2 = new JSONObject();
@@ -154,7 +154,7 @@ public class HomeController {
                 });
 
                 break;
-            case "2":
+            case "3":
                 List<DxzqhJyjcBean> dxzqhJyjcBeanList = iDxzqhJyjcService.selectByXzquhId("420000");
                 dxzqhJyjcBeanList.forEach(dxzqhJyjcBean -> {
                     Integer count = iJgLaboraInfoService.selectCountOrderByXzqhId(dxzqhJyjcBean.getXzqhDm());
@@ -194,7 +194,7 @@ public class HomeController {
 
 
                 break;
-            case "2":
+            case "3":
                 List<HyflBean> hyflBeans = iHyflService.selectAll();
                 if(xzqhList!=null){
                     hyflBeans.forEach(hyflBean -> {
@@ -284,7 +284,7 @@ public class HomeController {
                 data.put("jsonArray",jsonArray);
                 data.put("listSize",qyEntInfoBeans.size());
                 break;
-            case "2" :
+            case "3" :
                 List<String> hyflIdList = new ArrayList<>();
                 filterConditionBeanList.forEach(filterConditionBean -> {
                     if (filterConditionBean.getType() == ((short) 1)) {
@@ -349,7 +349,7 @@ public class HomeController {
                         data.put("listSize",orgZjUserBeans.size());
 
                         break;
-                    case "2":
+                    case "3":
                         List <String> hyflIdList=new ArrayList<>();
 
                         filterConditionBeanList.forEach(filterConditionBean -> {
@@ -415,7 +415,7 @@ public class HomeController {
                 List<OrgZjUserBean> orgZjSjUserBeanList=iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList,count2);
                 iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList,taskId);
                 break;
-            case "2":
+            case "3":
                 List <String> hyflIdList=new ArrayList<>();
                 filterConditionBeanList.forEach(filterConditionBean -> {
                     if(filterConditionBean.getType()==(short)1){
@@ -480,7 +480,7 @@ public class HomeController {
                 });
                 data.put("jsonArray1",jsonArray1);
                 break;
-            case "2":
+            case "3":
                 List <String> jgIdList=new ArrayList<>();
                 randomResultsBeanList.forEach(randomResultsBean -> {
                     if(randomResultsBean.getType()==(short)3){

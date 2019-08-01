@@ -2,6 +2,7 @@ package www.susing.cn.doublerandomsystem.service;
 import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 
+import java.util.Date;
 import java.util.List;
 
 public interface ITaskInfoService {
@@ -39,5 +40,5 @@ public interface ITaskInfoService {
      * @param   taskName 任务名称
      * @return List<TaskInfoBean>
      */
-    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(@Param("taskType") String taskType, @Param("taskName") String taskName, @Param("createDate") String createDate);
+    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate( String taskType, String taskName, Date createDate);
 }
