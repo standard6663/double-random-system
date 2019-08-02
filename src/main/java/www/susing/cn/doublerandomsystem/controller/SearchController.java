@@ -15,6 +15,7 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import www.susing.cn.doublerandomsystem.service.*;
 import www.susing.cn.doublerandomsystem.util.DateUtil;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
+import www.susing.cn.doublerandomsystem.util.StringUtil;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
@@ -62,8 +63,14 @@ public class SearchController {
         data.put("taskType",taskType);
         data.put("taskName",taskName);
         data.put("createDate",createDate);
-        Date date =DateUtil.toDateFromYearMonthDayPattern(createDate);
-        List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(Short.parseShort(taskType),taskName,date);
+        short type=0;
+        if(!StringUtil.isEmpty(taskType)){
+            type=Short.parseShort(taskType);
+        }
+        Date date=null;
+        if(!StringUtil.isEmpty(createDate)){
+        date =DateUtil.toDateFromYearMonthDayPattern(createDate);}
+        List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(type,taskName,date);
         data.put("taskInfoBeanList",taskInfoBeanList);
         return result.success(data, "查询成功"); }
     /**
@@ -107,7 +114,6 @@ public class SearchController {
             if(taskInfoBean.getTaskType()==(short)3) {
                 List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
                 data.put("zjList",orgZjUserJyjcBeanList); } }
-
         return result.success(data, "查询成功");
     }
 
