@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="style/main.css" />
+    <link rel="stylesheet" type="text/css" href="style/main2.css" />
+    <link rel="stylesheet" type="text/css" href="style/public.css" />
+    <script src="./js/jquery-3.4.0.min.js"></script>
+    <script src="./js/echarts.min.js"></script>
+    <script src="./js/anime.min.js"></script>
+    <script src="./js/jquery.nicescroll.min.js"></script>
+    <script src="./js/My97DatePicker/WdatePicker.js"></script>
+    <title>行政监督检查工作台</title>
+    <style type="text/css">
+        table {
+            table-layout:fixed;
+        }
+        .info{
+            text-overflow:ellipsis;
+            white-space: nowrap;
+            overflow:hidden;
+        }
+        .tbody tr:hover{
+            color: #0585df;
+            cursor: default;
+        }
+        .address{
+            position: absolute;
+            background: white;
+            display: none;
+        }
+        .address li:hover{
+            color: #0e73f9;
+            background-color: #e6eef8;
+        }
+    </style>
+</head>
+<body>
+<!--头部-->
+    <!--正文-->
+    <div class="margin10 border_bg">
+        <p class="title">
+            <i></i>随机结果查询
+        </p>
+        <div class="margin10a pb10">
+            <form action="ExamReportController.do?toDailyCheckTask" method="post" id="form1">
+                <table border="0" cellspacing="0" cellpadding="0" align="center" style="width: 100%;font-size: 15px;" colspan="4">
+                    <tr>
+                        <td height="50" align="right" class="border_b" width="15%">
+                            任务名称：
+                        </td>
+                        <td height="50" class="border_b" width="35%">
+                            <input id="taskName" type="text" name="taskName" class="txt190 text-input" />
+                        </td>
+                        <td height="50" align="right" class="border_b" width="15%">
+                            任务类型：
+                        </td>
+                        <td height="50" class="border_b" width="35%">
+                            <select name="taskType" class="txt190">
+                                <option id="taskType" selected="selected" disabled="disabled">请选择</option>
+                                <option value="1" >证后监督检查</option>
+                                <option value="2" >产品质量监督抽查</option>
+                                <option value="3" >检验检测机构资质认定飞行检查</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="50" align="right" class="border_b" width="15%">
+                            创建时间：
+                        </td>
+                        <td height="50" class="border_b" width="35%">
+                            <input class="Wdate" onClick="WdatePicker({dateFmt:'yyyy-MM-dd',onpicking:function(dp){this.focus()}}) "
+                                   name="createDate" id="createDate" style="width: 190px;height: 24px;border: 1px solid #dedede;" />
+                        </td>
+                        <td height="50" align="right" class="border_b" width="15%">
+
+                        </td>
+                        <td height="50" class="border_b" width="35%">
+
+                        </td>
+                    </tr>
+                </table>
+                <div style="text-align: center;" class="pb10 pt10" >
+                    <div style="margin: 0 auto;">
+                        <div class="coin coin5 " id="seek" style="cursor: pointer">
+                            <span style="font-size: 14px;margin: 3px 3px 3px 3px" class="0">查  询</span>
+                        </div>
+                        <div class="coin coin5 " id="close" style="cursor: pointer">
+                            <span style="font-size: 14px;margin: 3px 3px 3px 3px" class="0">清空条件</span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div style="text-align: center;">
+                <div  style="height: 50px; width: 100%;margin: 0 auto;border-bottom:1px solid #0e73f9;border-top:1px solid #0e73f9;">
+    			<span style="font-size: 15px;line-height: 50px;color: #0e73f9;">
+    				搜索结果：<span id="totalNum" style="color: red;">0</span>&nbsp;条
+    			</span>
+                </div>
+            </div>
+            <div class="clear"></div>
+            <p  class="mt20" align="center"></p>
+                        <div class="bg_list">
+                            <table class="border_b" width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <th class="c666 pb10 pl10" align="right" width="10%">
+                                        计划名称：
+                                    </th>
+                                    <th class="pl10 pb10 c666 info" align="left" width="20%">
+
+                                    </th>
+                                    <th class="c666 pb10 pl10" align="right" width="10%">
+                                        计划来源：
+                                    </th>
+                                    <th class="pl10 pb10 c666 info" align="left" width="20%">
+
+                                    </th>
+                                    <th class="c666 pb10 pl10" align="right" width="10%">
+                                        计划制定时间：
+                                    </th>
+                                    <th class="pl10 pb10 c666" align="left" width="20%">
+
+                                    </th>
+                                </tr>
+                            </table>
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                    <thead>
+                                    <tr style="background-color: #0585df;color: white;">
+                                        <th class="pt10 pb10 border_b" align="center"  width="15%">
+                                            企业名称
+                                        </th>
+                                        <th class="pt10 pb10 border_b" align="center" width="12%">
+                                            抽样机构
+                                        </th>
+                                        <th class="pt10 pb10 border_b" align="center" width="12%">
+                                            检验机构
+                                        </th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="" class="tbody">
+                                                <tr style="background: white;">
+                                                    <td align="left" class="pl10 info" height="35">
+                                                        11
+                                                    </td>
+                                                    <td align="left" class="pl10 info">
+                                                       22
+                                                    </td>
+                                                    <td align="left" class="pl10 info">
+                                                        22
+                                                    </td>
+
+                                                </tr>
+                                    </tbody>
+                                </table>
+                        </div>
+            <br/>
+        </div>
+    </div>
+<script>
+    $(function() {
+        $.ajax({
+            url: "SearchController/selectTaskInfo",
+            type:"post",
+            success: function (data) {
+                taskList=data.data.taskInfoBeanList;
+                $("#totalNum").val(taskList.size());
+            }
+        });
+    });
+
+</script>
+</body>
+</html>

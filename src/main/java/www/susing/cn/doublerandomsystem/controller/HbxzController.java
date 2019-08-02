@@ -46,4 +46,9 @@ public class HbxzController {
         request.setAttribute("taskType",taskType);
         return "/dataRandom";
     }
+
+    @RequestMapping("/allResult")
+    public String allResult(){
+        return "/allResult";
+    }
 }
