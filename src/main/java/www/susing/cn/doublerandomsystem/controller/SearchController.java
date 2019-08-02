@@ -3,8 +3,8 @@ package www.susing.cn.doublerandomsystem.controller;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
@@ -64,38 +64,51 @@ public class SearchController {
         data.put("createDate",createDate);
         Date date =DateUtil.toDateFromYearMonthDayPattern(createDate);
         List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(Short.parseShort(taskType),taskName,date);
-        List<String> taskInfoIdList=new ArrayList<>();
-        taskInfoBeanList.forEach(taskInfoBean -> {
-            taskInfoIdList.add(taskInfoBean.getTaskId());
-        });
-        List<RandomResultsBean> randomResultsBeanList=iRandomResultsService.selectRRandomResultsBytaskInfoIdList(taskInfoIdList);
+        data.put("taskInfoBeanList",taskInfoBeanList);
+        return result.success(data, "查询成功");
+
+    }
+    /**
+     * 通过任务时间或者任务名称或者任务类型查询任务
+     * @date 2019-8-2
+     */
+    @RequestMapping("/selectQyOrZjByTaskIdAndType")
+    @ResponseBody
+    private Object selectQyOrZjByTaskIdAndType(String taskId,String type){
+        ResultBean<JSONObject> result = new ResultBean<>();
+        JSONObject data = new JSONObject();
+        List<RandomResultsBean> randomResultsBeanList= iRandomResultsService.selectByTaskId(taskId);
         List<String> qyIdList=new ArrayList<>();
         List<String> qyZjIdList=new ArrayList<>();
         List<String> jgIdList=new ArrayList<>();
         List<String> jgZjIdList=new ArrayList<>();
         randomResultsBeanList.forEach(randomResultsBean -> {
-            if (randomResultsBean.getType()==(short)1){
-                qyIdList.add(randomResultsBean.getRelateId());
-
-            }if (randomResultsBean.getType()==(short)2){
-                qyZjIdList.add(randomResultsBean.getRelateId());
-            }if (randomResultsBean.getType()==(short)3){
-                jgIdList.add(randomResultsBean.getRelateId());
-            }if (randomResultsBean.getType()==(short)4){
-                jgZjIdList.add(randomResultsBean.getRelateId());
+            if (type.equals("1")){
+                if (randomResultsBean.getType()==(short)1){
+                    qyIdList.add(randomResultsBean.getRelateId());
+                }
+                if (randomResultsBean.getType()==(short)3){
+                    jgIdList.add(randomResultsBean.getRelateId());
+                }
+                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
+                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
+                data.put("qyList",qyEntInfoBeanList);
+                data.put("qyList",jgLaboraInfoBeanList);
             }
-
+            if (type.equals("2")){
+                if (randomResultsBean.getType()==(short)2){
+                    qyZjIdList.add(randomResultsBean.getRelateId());
+                }
+                if (randomResultsBean.getType()==(short)4){
+                    jgZjIdList.add(randomResultsBean.getRelateId());
+                }
+                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
+                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
+                data.put("zjList",orgZjUserBeanList);
+                data.put("zjList",orgZjUserJyjcBeanList);
+            }
         });
-        List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
-        List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
-        List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
-        List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
-        data.put("qyList",qyEntInfoBeanList);
-        data.put("qyList",jgLaboraInfoBeanList);
-        data.put("zjList",orgZjUserBeanList);
-        data.put("zjList",orgZjUserJyjcBeanList);
         return result.success(data, "查询成功");
-
     }
 
 }
