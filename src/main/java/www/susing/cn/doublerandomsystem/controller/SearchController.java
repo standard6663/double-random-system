@@ -77,6 +77,7 @@ public class SearchController {
     private Object selectQyOrZjByTaskIdAndType(String taskId,String type){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
+        TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
         List<RandomResultsBean> randomResultsBeanList= iRandomResultsService.selectByTaskId(taskId);
         List<String> qyIdList=new ArrayList<>();
         List<String> qyZjIdList=new ArrayList<>();
@@ -84,28 +85,37 @@ public class SearchController {
         List<String> jgZjIdList=new ArrayList<>();
         randomResultsBeanList.forEach(randomResultsBean -> {
             if (type.equals("1")){
+                if(taskInfoBean.getTaskType()==(short)1){
                 if (randomResultsBean.getType()==(short)1){
                     qyIdList.add(randomResultsBean.getRelateId());
                 }
+                    List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
+                    data.put("qyList",qyEntInfoBeanList);
+                }
+                if(taskInfoBean.getTaskType()==(short)3){
                 if (randomResultsBean.getType()==(short)3){
                     jgIdList.add(randomResultsBean.getRelateId());
                 }
-                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
-                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
-                data.put("qyList",qyEntInfoBeanList);
-                data.put("qyList",jgLaboraInfoBeanList);
-            }
+                    List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
+
+                    data.put("qyList",jgLaboraInfoBeanList);
+                } }
+
             if (type.equals("2")){
+
+                if(taskInfoBean.getTaskType()==1){
                 if (randomResultsBean.getType()==(short)2){
                     qyZjIdList.add(randomResultsBean.getRelateId());
                 }
+                    List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
+                    data.put("zjList",orgZjUserBeanList);
+                }
+                if(taskInfoBean.getTaskType()==1){
                 if (randomResultsBean.getType()==(short)4){
                     jgZjIdList.add(randomResultsBean.getRelateId());
                 }
-                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
-                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
-                data.put("zjList",orgZjUserBeanList);
-                data.put("zjList",orgZjUserJyjcBeanList);
+                    List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
+                    data.put("zjList",orgZjUserJyjcBeanList);}
             }
         });
         return result.success(data, "查询成功");
