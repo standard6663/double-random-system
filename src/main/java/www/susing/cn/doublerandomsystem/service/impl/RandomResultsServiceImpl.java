@@ -1,6 +1,7 @@
 package www.susing.cn.doublerandomsystem.service.impl;
 import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.OrgZjUserJyjcBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
@@ -117,6 +118,19 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
             randomResultsBeanMapper.insertSelective(randomResultsBean);
         });
     }
+    /**
+     *专家随机结果插入数据到数据库
+     * @param taskInfoIdList 任务ID集合
+     *  @date 2019-07-22
+     * @return  List<RandomResultsBean>
+     */
+    @Override
+    public List<RandomResultsBean> selectRRandomResultsBytaskInfoIdList(List<String> taskInfoIdList) {
+        return randomResultsBeanMapper.selectRRandomResultsBytaskInfoIdList(taskInfoIdList);
+    }
+
+
+
 
 
 }
