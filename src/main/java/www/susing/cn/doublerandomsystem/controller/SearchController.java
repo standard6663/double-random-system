@@ -65,9 +65,7 @@ public class SearchController {
         Date date =DateUtil.toDateFromYearMonthDayPattern(createDate);
         List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(Short.parseShort(taskType),taskName,date);
         data.put("taskInfoBeanList",taskInfoBeanList);
-        return result.success(data, "查询成功");
-
-    }
+        return result.success(data, "查询成功"); }
     /**
      * 通过任务Id和任务类型查询企业或专家
      * @date 2019-8-2
@@ -94,7 +92,7 @@ public class SearchController {
                     qyZjIdList.add(randomResultsBean.getRelateId());
                 }
                 if(randomResultsBean.getType()==(short)4){
-                    jgIdList.add(randomResultsBean.getRelateId()); } });
+                    jgZjIdList.add(randomResultsBean.getRelateId()); } });
         if(type.equals("1")){
             if(taskInfoBean.getTaskType()==(short)1){
                 List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
@@ -104,7 +102,7 @@ public class SearchController {
                 data.put("qyList", jgLaboraInfoBeanList); } }
         if(type.equals("2")){
             if(taskInfoBean.getTaskType()==(short)1){
-                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
+                List<OrgZjUserBean> orgZjUserBeanList =      iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
                 data.put("zjList",orgZjUserBeanList); }
             if(taskInfoBean.getTaskType()==(short)3) {
                 List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
