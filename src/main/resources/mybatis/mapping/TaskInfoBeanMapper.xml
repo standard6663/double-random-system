@@ -97,7 +97,7 @@
     <if test="taskName!=null">
       AND  TASK_NAME like '%' ||  #{taskName,jdbcType=VARCHAR} || '%'
     </if>
-    <if test="taskType!=null">
+    <if test="taskType!=0">
       AND  TASK_TYPE = #{taskType,jdbcType=DECIMAL}
     </if>
     <if test="createDate!=null">
