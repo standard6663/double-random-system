@@ -59,4 +59,11 @@ public interface QyEntInfoBeanMapper {
      * @return List
      */
     List<QyEntInfoBean> selectQyEntInfoByqyIdList(@Param("qyIdList") List<String> qyIdList);
+    /**
+     *通过企业Id集合查询企业
+     * @param qyIdList 任务ID
+     * @mbg.generated 2019-07-22
+     * @return List
+     */
+    List<QyEntInfoBean> selectQyEntInfoByqyIdListOne(@Param("qyIdList") List<String> qyIdList);
 }

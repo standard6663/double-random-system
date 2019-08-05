@@ -73,4 +73,15 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
         return qyEntInfoBeanMapper.selectQyEntInfoByqyIdList(qyIdList);
     }
 
+    /**
+     *通过企业Id集合查询企业
+     * @param qyIdList 任务ID
+     * @mbg.generated 2019-07-22
+     * @return List
+     */
+    @Override
+    public List<QyEntInfoBean> selectQyEntInfoByqyIdListOne(List<String> qyIdList) {
+        return qyEntInfoBeanMapper.selectQyEntInfoByqyIdListOne(qyIdList);
+    }
+
 }
