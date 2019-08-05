@@ -18,8 +18,8 @@ public class FilterConditionServiceImpl implements IFilterConditionService {
      * 通过任务ID查询企业名称
      *
      * @param taskId 任务Id
-     * @return List 过滤条件集合
-     * @mbg.generated 2019-07-23
+     * @return List<FilterConditionBean>
+     * @date  2019-07-23
      */
     @Override
     public List<FilterConditionBean> selectByTaskId(String taskId) {
@@ -31,7 +31,7 @@ public class FilterConditionServiceImpl implements IFilterConditionService {
      *
      * @param taskId 任务Id
      * @param filter 过滤条件集合
-     * @mbg.generated 2019-07-23
+     * @date  2019-07-23
      */
     @Override
     public void insert(List<FilterConditionBean> filter, String taskId) {

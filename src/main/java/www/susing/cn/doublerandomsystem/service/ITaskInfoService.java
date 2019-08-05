@@ -1,5 +1,4 @@
 package www.susing.cn.doublerandomsystem.service;
-import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 
 import java.util.Date;
@@ -20,13 +19,13 @@ public interface ITaskInfoService {
     /**
      *  通过任务Id查询实体
      *@param id 任务Id
-     * @mbg.generated 2019-07-23
+     * @date  2019-07-23
      * @return TaskInfoBean 实体
      */
     TaskInfoBean selectByPrimaryKey(String id);
     /**
      * 插入过滤条件到任务表
-     * @mbg.generated 2019-07-23
+     * @date 2019-07-23
      * @return String 任务Id
      */
 

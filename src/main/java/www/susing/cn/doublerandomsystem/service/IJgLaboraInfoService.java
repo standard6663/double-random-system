@@ -11,7 +11,7 @@ public interface IJgLaboraInfoService {
      *通过行政Id查询行政Id下的所有检验检测机构
      * @param xzqhDm  行政ID
      * 2019-07-20
-     * @return int
+     * @return Integer
      */
     Integer selectCountOrderByXzqhId(String xzqhDm);
 
@@ -20,7 +20,7 @@ public interface IJgLaboraInfoService {
      * @param xzqhList 行政企划Id集合
      * @param hyflDm 行业分类
      *  2019-07-29
-     *  @return Integer
+     *  @return int
      */
     int selectByXzqhIdListAndHyflDm(List<String> xzqhList, String hyflDm);
 

@@ -22,8 +22,8 @@ public interface DxzqhJyjcBeanMapper {
     /**
      * 通过行政区划ID查询行政区划的名称和ID
      * 行政区划的ID
-     * @mbg.generated 2019-07-29
-     * @return  List
+     * @@date 2019-07-29
+     * @return  List<DxzqhJyjcBean>
      */
     List<DxzqhJyjcBean> selectByXzquhId(String xzqhId);
 

@@ -16,7 +16,8 @@ public class HyflServiceImpl implements IHyflService {
 
     /**
      *查询所有的行业分类
-     * @mbg.generated 2019-07-29
+     * @date  2019-07-29
+     * @return   List<HyflBean>
      */
     @Override
     public List<HyflBean> selectAll() {
@@ -25,8 +26,8 @@ public class HyflServiceImpl implements IHyflService {
 
     /**
      *通过Id查行业分类
-     *  2019-07-29
-     *  @return List<HyflBean>
+     *  @date 2019-07-29
+     *  @return HyflBean
      */
     @Override
     public HyflBean selectById(String hyflId) {

@@ -22,7 +22,7 @@ public interface QyEntInfoBeanMapper {
     /**
      *通过行政Id查询行政Id下的所有企业
      * @param xzqhId  行政ID
-     * @mbg.generated 2019-07-20
+     * @date  2019-07-20
      * @return Integer
      */
     Integer selectCountOrderByXzqhId(@Param("xzqhId") String xzqhId);
@@ -55,7 +55,7 @@ public interface QyEntInfoBeanMapper {
     /**
      *通过企业Id集合查询企业
      * @param qyIdList 任务ID
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      * @return  List<QyEntInfoBean>
      */
     List<QyEntInfoBean> selectQyEntInfoByqyIdList(@Param("qyIdList") List<String> qyIdList);
@@ -64,7 +64,7 @@ public interface QyEntInfoBeanMapper {
      * @param qyIdList 任务ID
      * @param  page 当前页
      * @param  size 每页大小
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      * @return List<QyEntInfoBean>
      */
     List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(@Param("qyIdList") List<String> qyIdList,@Param("page") Integer page,@Param("size") Integer size);

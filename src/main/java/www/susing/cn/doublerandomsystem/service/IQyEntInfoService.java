@@ -2,7 +2,7 @@ package www.susing.cn.doublerandomsystem.service;
 
 
 
-import org.apache.ibatis.annotations.Param;
+
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 
 import java.util.List;
@@ -43,15 +43,15 @@ public interface IQyEntInfoService {
      *  @param xzqhIdList 行政区划集合Id
      *  @param  protypeIdList 分类Id集合
      *  @param  count 数量
-     * @return List 企业集合
+     * @return List<QyEntInfoBean>
      */
     List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList, int count);
 
     /**
      *通过企业Id集合查询企业
      * @param qyIdList 任务ID
-     * @mbg.generated 2019-07-22
-     * @return List
+     * @date 2019-07-22
+     * @return List<QyEntInfoBean>
      */
     List<QyEntInfoBean> selectQyEntInfoByqyIdList(List<String> qyIdList);
     /**
@@ -59,8 +59,8 @@ public interface IQyEntInfoService {
      * @param qyIdList 任务ID
      * @param  page 当前页
      * @param  size 每页大小
-     * @mbg.generated 2019-07-22
-     * @return List
+     * @date  2019-07-22
+     * @return List<QyEntInfoBean>
      */
     List<QyEntInfoBean> selectQyEntInfoByqyIdListFy( List<String> qyIdList,Integer page,Integer size);
 }

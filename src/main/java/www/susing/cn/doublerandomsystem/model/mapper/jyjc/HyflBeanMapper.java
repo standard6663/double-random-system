@@ -20,16 +20,11 @@ public interface HyflBeanMapper {
     int updateByPrimaryKey(HyflBean record);
     /**
      *查询所有的行业分类
-     * @mbg.generated 2019-07-29
+     * @date  2019-07-29
+     * @return List<HyflBean>
      */
     List<HyflBean> selectAll();
 
-    /**
-     *查询所有的行业分类
-     * @param xzqhList 行政企划Id集合
-     * @param hyflDm 行业分类
-     *  2019-07-29
-     *  @return Integer
-     */
+
 
 }

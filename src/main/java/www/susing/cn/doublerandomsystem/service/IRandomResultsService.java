@@ -31,7 +31,7 @@ public interface IRandomResultsService {
      * @param taskId 任务ID
      * @param
      * @date 2019-07-22
-     * @return List
+     * @return List<RandomResultsBean>
      */
     List<RandomResultsBean> selectByTaskId(String taskId);
 
@@ -39,7 +39,7 @@ public interface IRandomResultsService {
      *检验检测机构随机结果插入数据到数据库
      * @param taskId 任务ID
      * @param jgLaboraInfoBeanList 检验检测机构随机结果
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      *
      */
     void insertjgLaboraInfoBeanList(List<JgLaboraInfoBean> jgLaboraInfoBeanList, String taskId);
