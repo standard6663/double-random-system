@@ -913,10 +913,8 @@
     count(*)
     from
     JG_LABORA_INFO
-    where
-    1=1
+    <where>
     <if test=" xzqhDm != null and  xzqhDm != '420000' ">
-      AND
       XZQH in (
       select
       XZQH_DM
@@ -925,6 +923,7 @@
       where
       XZQH_FDM = #{xzqhDm,jdbcType=VARCHAR}  or  XZQH_DM = #{xzqhDm,jdbcType=VARCHAR}
       )   </if>
+    </where>
 
   </select>
   <select id="selectByXzqhIdListAndHyflDm"  resultType="java.lang.Integer">

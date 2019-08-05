@@ -1,9 +1,9 @@
 package www.susing.cn.doublerandomsystem.controller;
 
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
@@ -32,8 +32,7 @@ import java.util.List;
 @Controller
 @RequestMapping("/SearchController")
 public class SearchController {
-    @Resource
-    private IFilterConditionService iFilterConditionService;
+
     @Resource
     private ITaskInfoService iTaskInfoService;
     @Resource
@@ -71,7 +70,15 @@ public class SearchController {
         if(!StringUtil.isEmpty(createDate)){
         date =DateUtil.toDateFromYearMonthDayPattern(createDate);}
         List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(type,taskName,date);
-        data.put("taskInfoBeanList",taskInfoBeanList);
+        JSONArray jsonArray=new JSONArray();
+        taskInfoBeanList.forEach(taskInfoBean -> {
+            JSONObject data2 = new JSONObject();
+            data2.put("taskId",taskInfoBean.getTaskId());
+            data2.put("taskName",taskInfoBean.getTaskName());
+            data2.put("createDate",taskInfoBean.getCreateDate().toString());
+            jsonArray.add(data2);
+        });
+        data.put("jsonArray",jsonArray);
         return result.success(data, "查询成功"); }
     /**
      * 通过任务Id和任务类型查询企业或专家
@@ -100,20 +107,61 @@ public class SearchController {
                 }
                 if(randomResultsBean.getType()==(short)4){
                     jgZjIdList.add(randomResultsBean.getRelateId()); } });
-        if(type.equals("1")){
+
+
+        if("1".equals(type)){
+            JSONArray jsonArray=new JSONArray();
             if(taskInfoBean.getTaskType()==(short)1){
                 List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
-                data.put("qyList",qyEntInfoBeanList); }
+                if(qyEntInfoBeanList!=null){
+                    qyEntInfoBeanList.forEach(qyEntInfoBean -> {
+                        JSONObject data2 = new JSONObject();
+                        data2.put("id",qyEntInfoBean.getId());
+                        data2.put("dwmc",qyEntInfoBean.getDecDwmc());
+                        data2.put("dz",qyEntInfoBean.getDecJycs());
+                        data2.put("xydm",qyEntInfoBean.getDecTyshxydm());
+                        jsonArray.add(data2);
+                    });
+                    data.put("jsonArray",jsonArray);
+                }
+                     }
             if(taskInfoBean.getTaskType()==(short)3) {
                 List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
-                data.put("qyList", jgLaboraInfoBeanList); } }
-        if(type.equals("2")){
+                if(jgLaboraInfoBeanList!=null){
+                    jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
+                        JSONObject data2 = new JSONObject();
+                        data2.put("id",jgLaboraInfoBean.getLiid());
+                        data2.put("dwmc",jgLaboraInfoBean.getLaboraname());
+                        data2.put("xydm",jgLaboraInfoBean.getDecTyshxydm());
+                        data2.put("dz",jgLaboraInfoBean.getLaboraaddress());
+                        jsonArray.add(data2);
+                    }); data.put("jsonArray",jsonArray);} } }
+        if("2".equals(type)){
+            JSONArray jsonArray=new JSONArray();
             if(taskInfoBean.getTaskType()==(short)1){
-                List<OrgZjUserBean> orgZjUserBeanList =      iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
-                data.put("zjList",orgZjUserBeanList); }
+                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
+                if(orgZjUserBeanList!=null){
+                    orgZjUserBeanList.forEach(orgZjUserBean -> {
+                        JSONObject data2 = new JSONObject();
+                        data2.put("id",orgZjUserBean.getId());
+                        data2.put("zjName",orgZjUserBean.getZjName());
+                        data2.put("zjUnitname",orgZjUserBean.getZjUnitname());
+                        data2.put("zjPszyxl",orgZjUserBean.getZjPszyxl());
+                        jsonArray.add(data2);
+                    }); data.put("jsonArray",jsonArray); } }
             if(taskInfoBean.getTaskType()==(short)3) {
                 List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
-                data.put("zjList",orgZjUserJyjcBeanList); } }
+                if(orgZjUserJyjcBeanList!=null){
+                    orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
+                        JSONObject data2 = new JSONObject();
+                        data2.put("id",orgZjUserJyjcBean.getId());
+                        data2.put("zjName",orgZjUserJyjcBean.getZjName());
+                        data2.put("zjUnitname",orgZjUserJyjcBean.getZjUnitname());
+                        data2.put("zjPszyxl",orgZjUserJyjcBean.getZjZy());
+                        jsonArray.add(data2);
+                    });data.put("jsonArray",jsonArray);
+                }
+                 } }
         return result.success(data, "查询成功");
     }
 

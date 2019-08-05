@@ -243,7 +243,7 @@ public class HomeController {
                 data.put("taskInfoId",taskInfoBean.getTaskId());
             }
         }
-        return result.success(data,"转换成功");
+        return result.success(data,"添加成功");
     }
 
     /**
@@ -274,7 +274,7 @@ public class HomeController {
                 List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, protypeIdList);
 
                 qyEntInfoBeans.forEach(qyEntInfoBean -> {
-                    JSONObject data2 = new JSONObject();
+                        JSONObject data2 = new JSONObject();
                     data2.put("id",qyEntInfoBean.getId());
                     data2.put("dwmc",qyEntInfoBean.getDecDwmc());
                     data2.put("dz",qyEntInfoBean.getDecJycs());
@@ -435,7 +435,7 @@ public class HomeController {
     }
 
     /**
-     * 通过任务ID查询并返回企业和专家信息
+         * 通过任务ID查询并返回企业和专家信息
      * @param taskId 任务Id
      * @param type 类型
      * @date 2019-06-27
