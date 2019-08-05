@@ -9,6 +9,7 @@
     <link rel="stylesheet" type="text/css" href="style/main.css" />
     <link rel="stylesheet" type="text/css" href="style/main2.css" />
     <link rel="stylesheet" type="text/css" href="style/public.css" />
+    <link rel="stylesheet" type="text/css" href="./js/layui/css/layui.css">
     <script src="./js/jquery-3.4.0.min.js"></script>
     <script src="./js/echarts.min.js"></script>
     <script src="./js/anime.min.js"></script>
@@ -47,7 +48,7 @@
             <i></i>随机结果查询
         </p>
         <div class="margin10a pb10">
-            <form action="ExamReportController.do?toDailyCheckTask" method="post" id="form1">
+            <form id="form1">
                 <table border="0" cellspacing="0" cellpadding="0" align="center" style="width: 100%;font-size: 15px;" colspan="4">
                     <tr>
                         <td height="50" align="right" class="border_b" width="15%">
@@ -60,8 +61,8 @@
                             任务类型：
                         </td>
                         <td height="50" class="border_b" width="35%">
-                            <select name="taskType" class="txt190">
-                                <option id="taskType" selected="selected" disabled="disabled">请选择</option>
+                            <select name="taskType" id="taskType" class="txt190">
+                                <option selected="selected" disabled="disabled" value="0">请选择</option>
                                 <option value="1" >证后监督检查</option>
                                 <option value="2" >产品质量监督抽查</option>
                                 <option value="3" >检验检测机构资质认定飞行检查</option>
@@ -104,73 +105,268 @@
             </div>
             <div class="clear"></div>
             <p  class="mt20" align="center"></p>
-                        <div class="bg_list">
+                <div id="content">
+                        <!--<div class="bg_list">
                             <table class="border_b" width="100%" border="0" cellspacing="0" cellpadding="0">
                                 <tr>
                                     <th class="c666 pb10 pl10" align="right" width="10%">
-                                        计划名称：
+                                        任务名称：
                                     </th>
                                     <th class="pl10 pb10 c666 info" align="left" width="20%">
 
                                     </th>
                                     <th class="c666 pb10 pl10" align="right" width="10%">
-                                        计划来源：
+                                        任务类型：
                                     </th>
                                     <th class="pl10 pb10 c666 info" align="left" width="20%">
 
                                     </th>
                                     <th class="c666 pb10 pl10" align="right" width="10%">
-                                        计划制定时间：
+                                        创建时间：
                                     </th>
                                     <th class="pl10 pb10 c666" align="left" width="20%">
 
                                     </th>
                                 </tr>
                             </table>
-                                <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                                    <thead>
-                                    <tr style="background-color: #0585df;color: white;">
-                                        <th class="pt10 pb10 border_b" align="center"  width="15%">
-                                            企业名称
-                                        </th>
-                                        <th class="pt10 pb10 border_b" align="center" width="12%">
-                                            抽样机构
-                                        </th>
-                                        <th class="pt10 pb10 border_b" align="center" width="12%">
-                                            检验机构
-                                        </th>
-                                    </tr>
-                                    </thead>
-                                    <tbody id="" class="tbody">
-                                                <tr style="background: white;">
-                                                    <td align="left" class="pl10 info" height="35">
-                                                        11
-                                                    </td>
-                                                    <td align="left" class="pl10 info">
-                                                       22
-                                                    </td>
-                                                    <td align="left" class="pl10 info">
-                                                        22
-                                                    </td>
+                            <div>
+                                <div style="display: inline-block;width: 60%;">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <thead>
+                                        <tr style="background-color: #0585df;color: white;">
+                                            <th class="pt10 pb10 border_b" align="center"  width="33%">
+                                                企业名称
+                                            </th>
+                                            <th class="pt10 pb10 border_b" align="center" width="33%">
+                                                抽样机构
+                                            </th>
+                                            <th class="pt10 pb10 border_b" align="center" width="33%">
+                                                检验机构
+                                            </th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="qy" class="tbody">
+                                                    <tr style="background: white;">
+                                                        <td align="left" class="pl10 info" height="35">
+                                                            11
+                                                        </td>
+                                                        <td align="left" class="pl10 info">
+                                                           22
+                                                        </td>
+                                                        <td align="left" class="pl10 info">
+                                                            22
+                                                        </td>
 
-                                                </tr>
-                                    </tbody>
-                                </table>
-                        </div>
+                                                    </tr>
+                                        </tbody>
+                                    </table>
+                                    <div id="qyPage" ></div>
+                                </div>
+                                <div style="display: inline-block;width: 39%;margin-left: 5px;">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr style="background-color: #0585df;color: white;">
+                                            <th class="pt10 pb10 border_b" align="center" width="50%">
+                                                企业名称
+                                            </th>
+                                            <th class="pt10 pb10 border_b" align="center" width="50%">
+                                                抽样机构
+                                            </th>
+                                        </tr>
+                                        <tbody id="zj" class="tbody">
+                                        <tr style="background: white;">
+                                            <td align="left" class="pl10 info" height="35">
+                                                11
+                                            </td>
+                                            <td align="left" class="pl10 info">
+                                                22
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                    <div id="zjPage" ></div>
+                                </div>
+                            </div>
+                        </div>-->
+                    <div align="right"></div>
+                </div>
             <br/>
         </div>
     </div>
+<script type="text/javascript" src="./js/layui/layui.all.js"></script>
 <script>
     $(function() {
+        getAll();
+
+        $("#seek").click(function(e) {
+            document.getElementById("content").innerHTML="";
+            getAll();
+        });
+
+        $("#close").click(function(e) {
+                $("#taskName").val("");
+                $("#taskType").val("0");
+                $("#createDate").val("");
+        });
+    });
+
+    function getAll() {
         $.ajax({
             url: "SearchController/selectTaskInfo",
             type:"post",
+            dataType:"json",
+            data:$("#form1").serialize(),
             success: function (data) {
-                taskList=data.data.taskInfoBeanList;
-                $("#totalNum").val(taskList.size());
+                var taskList=data.data.jsonArray;
+                document.getElementById("totalNum").innerText=taskList.length;
+                for(var i=0;i<taskList.length;i++){
+                    var cont = "";
+                    cont += "<div class=\"bg_list\">";
+                    cont += "<table class=\"border_b\" width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">";
+                    cont += "<tr>";
+                    cont += "<th class=\"c666 pb10 pl10\" align=\"right\" width=\"10%\">任务名称：</th>";
+                    cont += "<th class=\"pl10 pb10 c666 info\" align=\"left\" width=\"20%\">"+taskList[i].taskName+"</th>";
+                    cont += "<th class=\"c666 pb10 pl10\" align=\"right\" width=\"10%\">任务类型：</th>";
+                    var rwlx = "";
+                    if(taskList[i].taskType==1){
+                        rwlx = "证后监督检查";
+                    }else if(taskList[i].taskType==2){
+                        rwlx = "产品质量监督抽查";
+                    }else if(taskList[i].taskType==3){
+                        rwlx = "检验检测机构资质认定飞行检查";
+                    }
+                    cont += "<th class=\"pl10 pb10 c666 info\" align=\"left\" width=\"20%\">"+rwlx+"</th>";
+                    cont += "<th class=\"c666 pb10 pl10\" align=\"right\" width=\"10%\">创建时间：</th>";
+                    cont += "<th class=\"pl10 pb10 c666\" align=\"left\" width=\"20%\">"+taskList[i].createDate+"</th>";
+                    cont += "</tr>";
+                    cont += "</table>";
+                    cont += "<div>";
+                    cont += "<div style=\"display: inline-block;width: 60%;vertical-align:top;\">";
+                    cont += "<table width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">";
+                    cont += "<tr style=\"background-color: #0585df;color: white;\">";
+                    cont += "<th class=\"pt10 pb10 border_b\" align=\"center\"  width=\"33%\">企业名称</th>";
+                    cont += "<th class=\"pt10 pb10 border_b\" align=\"center\" width=\"33%\">统一社会性用代码</th>";
+                    cont += "<th class=\"pt10 pb10 border_b\" align=\"center\" width=\"33%\">地址</th>";
+                    cont += "</tr>";
+                    cont += "<tbody id=\"qy-"+taskList[i].taskId+"\" class=\"tbody\"></tbody>";
+
+                    cont += "</table>";
+                    cont += "<div id=\"qyPage-"+taskList[i].taskId+"\" align=\"right\"></div>";
+                    cont += "</div>";
+                    cont += "<div style=\"display: inline-block;width: 39%;margin-left: 5px;vertical-align:top;\">";
+                    cont += "<table width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">";
+                    cont += "<tr style=\"background-color: #0585df;color: white;\">";
+                    cont += "<th class=\"pt10 pb10 border_b\" align=\"center\" width=\"50%\">专家名称</th>";
+                    cont += "<th class=\"pt10 pb10 border_b\" align=\"center\" width=\"50%\">所属单位</th>";
+                    cont += "</tr>";
+                    cont += "<tbody id=\"zj-"+taskList[i].taskId+"\" class=\"tbody\"></tbody>";
+
+                    cont += "</table>";
+                    cont += "<div id=\"zjPage-"+taskList[i].taskId+"\" align=\"right\"></div>";
+                    cont += "</div>";
+                    cont += "</div>";
+                    cont += "</div>";
+                    $("#content").append(cont);
+                    addQy(taskList[i].taskId);
+                    addZj(taskList[i].taskId);
+                }
             }
         });
-    });
+    }
+
+    function addQy(taskId) {
+        $.ajax({
+            url: "SearchController/selectQyOrZjByTaskIdAndType",
+            type: "post",
+            data:{taskId:taskId,type:"1"},
+            success: function (data) {
+                addCont(1,data,taskId);
+                layui.use('laypage',function(){
+                    var laypage = layui.laypage;
+                    laypage.render({
+                        elem: 'qyPage-'+taskId,
+                        theme: '#508ee5',
+                        count:data.data.total,
+                        curr:1,
+                        limit:10,
+                        layout: ['count', 'prev', 'page', 'next'],
+                        jump: function(obj,first){
+                            if(!first){
+                                $.ajax({
+                                    url: "SearchController/selectQyOrZjByTaskIdAndType",
+                                    type: "post",
+                                    data: {taskId: taskId, type: "1",page:obj.curr},
+                                    success: function (data) {
+                                        document.getElementById("qy-"+taskId).innerHTML="";
+                                        addCont(1,data,taskId);
+                                    }
+                                });
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    }
+    function addZj(taskId) {
+        $.ajax({
+            url: "SearchController/selectQyOrZjByTaskIdAndType",
+            type: "post",
+            data:{taskId:taskId,type:"2"},
+            success: function (data) {
+                addCont(2,data,taskId);
+                layui.use('laypage',function(){
+                    var laypage = layui.laypage;
+                    laypage.render({
+                        elem: 'zjPage-'+taskId,
+                        theme: '#508ee5',
+                        count:data.data.total,
+                        curr:1,
+                        limit:10,
+                        layout: ['count', 'prev', 'page', 'next'],
+                        jump: function(obj,first){
+                            if(!first){
+                                $.ajax({
+                                    url: "SearchController/selectQyOrZjByTaskIdAndType",
+                                    type: "post",
+                                    data: {taskId: taskId, type: "2",page:obj.curr},
+                                    success: function (data) {
+                                        document.getElementById("zj-"+taskId).innerHTML="";
+                                        addCont(2,data,taskId);
+                                    }
+                                });
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+    function addCont(type,data,taskId) {
+        if(type==1){
+            var qyList = data.data.jsonArray;
+            for(var i=0;i<qyList.length;i++){
+                var qyCont = "";
+                qyCont += "<tr style=\"background: white;\">";
+                qyCont += "<td align=\"left\" class=\"pl10 info\" height=\"35\">"+(qyList[i].dwmc==null?"":qyList[i].dwmc)+"</td>";
+                qyCont += "<td align=\"left\" class=\"pl10 info\">"+(qyList[i].xydm==null?"":qyList[i].xydm)+"</td>";
+                qyCont += "<td align=\"left\" class=\"pl10 info\">"+(qyList[i].dz==null?"":qyList[i].dz)+"</td>";
+                qyCont += "</tr>";
+                $("#qy-"+taskId).append(qyCont);
+            }
+        }else if(type==2){
+            var zjList = data.data.jsonArray;
+            for(var i=0;i<zjList.length;i++){
+                var zjCont = "";
+                zjCont += "<tr style=\"background: white;\">";
+                zjCont += "<td align=\"left\" class=\"pl10 info\" height=\"35\">"+(zjList[i].zjName==null?"":zjList[i].zjName)+"</td>";
+                zjCont += "<td align=\"left\" class=\"pl10 info\">"+(zjList[i].zjUnitname==null?"":zjList[i].zjUnitname)+"</td>";
+                zjCont += "</tr>";
+                $("#zj-"+taskId).append(zjCont);
+            }
+        }
+    }
+
 
 </script>
 </body>
