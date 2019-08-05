@@ -30,7 +30,7 @@ import java.util.List;
  */
 @CrossOrigin
 @Controller
-@RequestMapping("/SearchController")
+    @RequestMapping("/SearchController")
 public class SearchController {
 
     @Resource
@@ -75,7 +75,8 @@ public class SearchController {
             JSONObject data2 = new JSONObject();
             data2.put("taskId",taskInfoBean.getTaskId());
             data2.put("taskName",taskInfoBean.getTaskName());
-            data2.put("createDate",taskInfoBean.getCreateDate().toString());
+            data2.put("taskType",taskInfoBean.getTaskType());
+            data2.put("createDate",DateUtil.toStringInYearMonthDayHourMinSszPattern(taskInfoBean.getCreateDate()));
             jsonArray.add(data2);
         });
         data.put("jsonArray",jsonArray);
@@ -84,7 +85,7 @@ public class SearchController {
      * 通过任务Id和任务类型查询企业或专家
      * @date 2019-8-2
      */
-    @RequestMapping("/selectQyOrZjByTaskIdAndType")
+        @RequestMapping("/selectQyOrZjByTaskIdAndType")
     @ResponseBody
     private Object selectQyOrZjByTaskIdAndType(String taskId,String type){
         ResultBean<JSONObject> result = new ResultBean<>();
@@ -106,7 +107,8 @@ public class SearchController {
                     qyZjIdList.add(randomResultsBean.getRelateId());
                 }
                 if(randomResultsBean.getType()==(short)4){
-                    jgZjIdList.add(randomResultsBean.getRelateId()); } });
+                    jgZjIdList.add(randomResultsBean.getRelateId()); } }
+                    );
 
 
         if("1".equals(type)){
@@ -135,7 +137,8 @@ public class SearchController {
                         data2.put("xydm",jgLaboraInfoBean.getDecTyshxydm());
                         data2.put("dz",jgLaboraInfoBean.getLaboraaddress());
                         jsonArray.add(data2);
-                    }); data.put("jsonArray",jsonArray);} } }
+                    }); data.put("jsonArray",jsonArray);
+                } } }
         if("2".equals(type)){
             JSONArray jsonArray=new JSONArray();
             if(taskInfoBean.getTaskType()==(short)1){
