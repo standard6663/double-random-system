@@ -2,6 +2,7 @@ package www.susing.cn.doublerandomsystem.service;
 
 
 
+import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 
 import java.util.List;
@@ -53,4 +54,11 @@ public interface IQyEntInfoService {
      * @return List
      */
     List<QyEntInfoBean> selectQyEntInfoByqyIdList(List<String> qyIdList);
+    /**
+     *通过企业Id集合查询企业
+     * @param qyIdList 任务ID
+     * @mbg.generated 2019-07-22
+     * @return List
+     */
+    List<QyEntInfoBean> selectQyEntInfoByqyIdListOne( List<String> qyIdList);
 }

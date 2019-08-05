@@ -114,7 +114,7 @@ public class SearchController {
         if("1".equals(type)){
             JSONArray jsonArray=new JSONArray();
             if(taskInfoBean.getTaskType()==(short)1){
-                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
+                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListOne(qyIdList);
                 if(qyEntInfoBeanList!=null){
                     qyEntInfoBeanList.forEach(qyEntInfoBean -> {
                         JSONObject data2 = new JSONObject();
