@@ -69,8 +69,16 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         return taskInfoBeanMapper.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(taskType,taskName,createDate);
     }
 
-
-
+    /**
+     * 通过Ip查询任务
+     * @param ipAddress
+     * @date 2019-8-2
+     * @return  TaskInfoBean
+     */
+    @Override
+    public TaskInfoBean selectByIpAddress(String ipAddress) {
+        return taskInfoBeanMapper.selectByIpAddress(ipAddress);
+    }
 
 
 }

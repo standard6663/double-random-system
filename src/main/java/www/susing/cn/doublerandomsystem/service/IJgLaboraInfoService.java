@@ -50,4 +50,14 @@ public interface IJgLaboraInfoService {
      *  @return List<JgLaboraInfoBean>
      */
     List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdList(List<String> jgIdList);
+
+    /**
+     *通过检验检测机构Id集合查询检验检测机构
+     * @param jgIdList 行政企划Id集合
+     * @param  page 当前页
+     * @param  size 每页大小
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
+    List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(List<String> jgIdList,Integer page,Integer size);
 }

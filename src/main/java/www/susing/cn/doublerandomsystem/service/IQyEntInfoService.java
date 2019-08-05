@@ -57,8 +57,10 @@ public interface IQyEntInfoService {
     /**
      *通过企业Id集合查询企业
      * @param qyIdList 任务ID
+     * @param  page 当前页
+     * @param  size 每页大小
      * @mbg.generated 2019-07-22
      * @return List
      */
-    List<QyEntInfoBean> selectQyEntInfoByqyIdListOne( List<String> qyIdList);
+    List<QyEntInfoBean> selectQyEntInfoByqyIdListFy( List<String> qyIdList,Integer page,Integer size);
 }

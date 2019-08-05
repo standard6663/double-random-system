@@ -958,8 +958,7 @@ SELECT
 	*
 FROM
 	JG_LABORA_INFO
-WHERE
-   1=1
+  <where>
     <if test="xzqhIdList!=null and  xzqhIdList.size>0 and !xzqhIdList.contains('420000') ">
       AND
 	XZQH IN (
@@ -984,6 +983,7 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
   </foreach>
 
     </if>
+  </where>
 
   </select>
   <select id="selectJyjcjgSjOrderByxzqhIdListAndjgLaboraInfoIdListAndConut" resultMap="BaseResultMap">
@@ -992,8 +992,7 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
     *
     FROM
     JG_LABORA_INFO
-    WHERE
-    1=1
+    <where>
     <if test="xzqhIdList!=null and  xzqhIdList.size>0  and !xzqhIdList.contains('420000') ">
       AND
       XZQH IN (
@@ -1018,10 +1017,12 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
     </foreach>
 
     </if>
+    </where>
     <if test="count1!=1">
       ORDER BY
       SYS_GUID ()
     </if>
+
     ) <if test="count1!=1">
     WHERE
     ROWNUM &lt; #{count1,jdbcType=DECIMAL}
@@ -1037,6 +1038,15 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
     <if test="(index % 999) == 998"> NULL ) OR LIID IN (</if>#{item}
   </foreach>
   </if>
+  </select>
+  <select id="selectJgLaboraInfoBeanByjgIdListFy" resultMap="BaseResultMap">
+    SELECT  * from JG_LABORA_INFO where  1=1 <if test="jgIdList!=null and  jgIdList.size>0 ">
+    AND
+    LIID IN <foreach collection="jgIdList" index="index" item="item" open="("
+                     separator="," close=")">
 
+    <if test="(index % 999) == 998"> NULL ) OR LIID IN (</if>#{item}
+  </foreach>
+  </if>
   </select>
 </mapper>

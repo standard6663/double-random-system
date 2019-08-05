@@ -43,4 +43,14 @@ public interface OrgZjUserBeanMapper {
      * @return List
      */
     List<OrgZjUserBean> selectOrgZjUserBeanByzjIdList(@Param("zjIdList") List<String> zjIdList);
+
+    /**
+     *通过专家Id集合查询企业
+     * @param qyZjIdList 专家Id集合
+     * @param page 当前页
+     *  @param size 每页大小
+     * @mbg.generated 2019-07-22
+     * @return List<OrgZjUserBean>
+     */
+    List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(@Param("qyZjIdList") List<String> qyZjIdList,@Param("page") Integer page, @Param("size") Integer size);
 }

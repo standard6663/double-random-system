@@ -41,4 +41,12 @@ public interface ITaskInfoService {
      * @return List<TaskInfoBean>
      */
     List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate( short taskType, String taskName, Date createDate);
+
+    /**
+     * 通过Ip查询任务
+     * @param ipAddress
+     * @date 2019-8-2
+     * @return  TaskInfoBean
+     */
+    TaskInfoBean selectByIpAddress(String ipAddress);
 }

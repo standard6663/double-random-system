@@ -881,7 +881,7 @@
     where ID = #{id,jdbcType=VARCHAR}
   </update>
 
-  <select id="selectCountOrderByXzqhId"  resultType="integer" >
+  <select id="selectCountOrderByXzqhId"  resultType="java.lang.Integer" >
 
     select
 
@@ -998,8 +998,7 @@
     DEC_DWMC  , ID
     FROM
     QY_ENT_INFO
-    WHERE
-    1=1
+    <where>
     <if test="xzqhIdList!=null and  xzqhIdList.size>0  ">
       AND
       DEC_GXQY IN (
@@ -1022,7 +1021,6 @@
     </if>
     <if test="protypeIdList !=null and protypeIdList.size>0">
       AND
-
       DEC_ZZJGDM IN (
       SELECT
       DEC_ZZJGDM
@@ -1043,10 +1041,13 @@
       )
       )
     </if>
+    </where>
     <if test="count!=1">
       ORDER BY
       SYS_GUID ()
-    </if>)
+    </if>
+
+    )
     <if test="count!=1">
       WHERE
       ROWNUM &lt; #{count,jdbcType=DECIMAL}
@@ -1055,18 +1056,7 @@
   </select>
 
   <select id="selectQyEntInfoByqyIdList" resultMap="BaseResultMap">
-    SELECT DEC_DWMC  , ID FROM QY_ENT_INFO WHERE 1=1
-    <if test="qyIdList!=null and  qyIdList.size>0 ">
-      AND
-     ID IN <foreach collection="qyIdList" index="index" item="item" open="("
-                    separator="," close=")">
-      <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
-  </foreach>
-    </if>
-  </select>
-
-  <select id="selectQyEntInfoByqyIdListOne" resultMap="BaseResultMap">
-    SELECT DEC_DWMC  , ID ,  DEC_TYSHXYDM ,  DEC_JYCS FROM QY_ENT_INFO WHERE 1=1
+    SELECT DEC_DWMC  , ID FROM QY_ENT_INFO <where>
     <if test="qyIdList!=null and  qyIdList.size>0 ">
       AND
       ID IN <foreach collection="qyIdList" index="index" item="item" open="("
@@ -1074,6 +1064,21 @@
       <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
     </foreach>
     </if>
+  </where>
+  </select>
+
+  <select id="selectQyEntInfoByqyIdListFy" resultMap="BaseResultMap">
+    SELECT DEC_DWMC  , ID ,  DEC_TYSHXYDM ,  DEC_JYCS FROM QY_ENT_INFO
+    <where>
+    <if test="qyIdList!=null and  qyIdList.size>0 ">
+      AND
+      ID IN <foreach collection="qyIdList" index="index" item="item" open="("
+                     separator="," close=")">
+      <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
+    </foreach>
+    </if>
+    </where>
+
   </select>
 
 </mapper>
