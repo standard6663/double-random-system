@@ -282,19 +282,20 @@
                 addCont(1,data,taskId);
                 layui.use('laypage',function(){
                     var laypage = layui.laypage;
+                    var size = 10;
                     laypage.render({
                         elem: 'qyPage-'+taskId,
                         theme: '#508ee5',
                         count:data.data.total,
                         curr:1,
-                        limit:10,
+                        limit:size,
                         layout: ['count', 'prev', 'page', 'next'],
                         jump: function(obj,first){
                             if(!first){
                                 $.ajax({
                                     url: "SearchController/selectQyOrZjByTaskIdAndType",
                                     type: "post",
-                                    data: {taskId: taskId, type: "1",page:obj.curr},
+                                    data: {taskId: taskId, type: "1",page:obj.curr,size:size},
                                     success: function (data) {
                                         document.getElementById("qy-"+taskId).innerHTML="";
                                         addCont(1,data,taskId);
@@ -316,19 +317,20 @@
                 addCont(2,data,taskId);
                 layui.use('laypage',function(){
                     var laypage = layui.laypage;
+                    var size = 10;
                     laypage.render({
                         elem: 'zjPage-'+taskId,
                         theme: '#508ee5',
                         count:data.data.total,
                         curr:1,
-                        limit:10,
+                        limit:size,
                         layout: ['count', 'prev', 'page', 'next'],
                         jump: function(obj,first){
                             if(!first){
                                 $.ajax({
                                     url: "SearchController/selectQyOrZjByTaskIdAndType",
                                     type: "post",
-                                    data: {taskId: taskId, type: "2",page:obj.curr},
+                                    data: {taskId: taskId, type: "2",page:obj.curr,size:size},
                                     success: function (data) {
                                         document.getElementById("zj-"+taskId).innerHTML="";
                                         addCont(2,data,taskId);
