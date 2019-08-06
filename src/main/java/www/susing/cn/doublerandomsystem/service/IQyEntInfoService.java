@@ -17,7 +17,7 @@ public interface IQyEntInfoService {
     /**
      *通过行政Id查询行政Id下的所有企业
      * @param xzqhId  行政ID
-     * @mbg.generated 2019-07-20
+     * @date  2019-07-20
      * @return int
      */
     Integer selectCountOrderByXzqhId(String xzqhId);

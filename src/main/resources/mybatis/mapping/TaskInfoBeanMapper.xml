@@ -114,7 +114,7 @@
     <if test="createDate!=null">
       AND  CREATE_DATE like  #{createDate,jdbcType=DATE}
     </if>
-      <if test="createDate!=null">
+      <if test="usageState!=null">
       AND USAGE_STATE = #{usageState,jdbcType=DECIMAL}
       </if>
     </where>
