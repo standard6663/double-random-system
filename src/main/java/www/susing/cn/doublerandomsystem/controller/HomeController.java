@@ -225,24 +225,46 @@ public class HomeController {
     @ResponseBody
     @RequestMapping(value = "/saveFilter",method = RequestMethod.POST)
     public Object saveFilter(HttpServletRequest request
-    ){
-
+     ,@RequestParam(value = "type") String type){
         String  taskId=request.getParameter("taskId");
         String filter = request.getParameter("filter");
         List<FilterConditionBean> filterConditionBeans = JSONObject.parseArray(filter, FilterConditionBean.class);
         ResultBean<Object> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        if(StringUtil.isEmpty(taskId)){
-            String taskInfoId = iTaskInfoService.insert();
-            iFilterConditionService.insert(filterConditionBeans,taskInfoId);
-            data.put("taskInfoId",taskInfoId);
-        }else{
-            TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
-            if(taskInfoBean!=null){
-                iFilterConditionService.insert(filterConditionBeans,taskInfoBean.getTaskId());
-                data.put("taskInfoId",taskInfoBean.getTaskId());
-            }
-        }
+        switch (type) {
+            case "1":
+                if(StringUtil.isEmpty(taskId)){
+                    String taskInfoId = iTaskInfoService.insert();
+                    iFilterConditionService.insert(filterConditionBeans,taskInfoId);
+                    data.put("taskInfoId",taskInfoId);
+                }else{
+                    TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+                    if(taskInfoBean!=null){
+                        iFilterConditionService.insert(filterConditionBeans,taskInfoBean.getTaskId());
+                        data.put("taskInfoId",taskInfoBean.getTaskId());
+                    }
+                }
+
+
+                break;
+            case "3":
+                if(StringUtil.isEmpty(taskId)){
+                    String taskInfoId = iTaskInfoService.insertJyjc();
+                    iFilterConditionService.insert(filterConditionBeans,taskInfoId);
+                    data.put("taskInfoId",taskInfoId);
+                }else{
+                    TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+                    if(taskInfoBean!=null){
+                        iFilterConditionService.insert(filterConditionBeans,taskInfoBean.getTaskId());
+                        data.put("taskInfoId",taskInfoBean.getTaskId());
+                    }
+                }
+
+
+                break;
+            default:
+                break; }
+
         return result.success(data,"添加成功");
     }
 
