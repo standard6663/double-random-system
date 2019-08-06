@@ -4,10 +4,14 @@ import www.susing.cn.doublerandomsystem.model.mapper.pqc.ResDecQysjgycpBeanMappe
 import www.susing.cn.doublerandomsystem.service.IResDecQysjgycpService;
 
 import javax.annotation.Resource;
-
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Service
 public class ResDecQysjgycpServiceImpl  implements IResDecQysjgycpService{
-    @Resource
-    private ResDecQysjgycpBeanMapper resDecQysjgycpBeanMapper;
+
 
 }

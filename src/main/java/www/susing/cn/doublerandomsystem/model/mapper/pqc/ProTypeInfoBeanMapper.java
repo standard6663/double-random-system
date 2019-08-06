@@ -4,6 +4,13 @@ import org.apache.ibatis.annotations.Mapper;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean;
 
 import java.util.List;
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
+
 
 @Mapper
 public interface ProTypeInfoBeanMapper {

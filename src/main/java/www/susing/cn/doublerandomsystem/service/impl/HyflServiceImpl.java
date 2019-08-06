@@ -9,6 +9,12 @@ import www.susing.cn.doublerandomsystem.service.IHyflService;
 
 import javax.annotation.Resource;
 import java.util.List;
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Service
 public class HyflServiceImpl implements IHyflService {
     @Resource

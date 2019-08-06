@@ -67,9 +67,10 @@ public class SearchController {
             type=Short.parseShort(taskType);
         }
         Date date=null;
+       Short usageState=(short)2;
         if(!StringUtil.isEmpty(createDate)){
         date =DateUtil.toDateFromYearMonthDayPattern(createDate);}
-        List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(type,taskName,date);
+        List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(type,taskName,date,usageState);
         JSONArray jsonArray=new JSONArray();
         taskInfoBeanList.forEach(taskInfoBean -> {
             JSONObject data2 = new JSONObject();

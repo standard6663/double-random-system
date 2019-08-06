@@ -4,6 +4,12 @@ import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
 
 import java.util.List;
 
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 public interface IEntInfoService {
 
 

@@ -6,6 +6,13 @@ import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
 
 import java.util.List;
 
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
+
 @Mapper
 public interface JgLaboraInfoBeanMapper {
     int deleteByPrimaryKey(String liid);

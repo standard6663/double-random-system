@@ -407,6 +407,10 @@ public class HomeController {
     @ResponseBody
     @RequestMapping("/insertToRandomResultsBean")
     public Object insertToRandomResultsBean(HttpServletRequest request, @RequestParam(value = "type") String type, @RequestParam(value = "count1") Integer count1, @RequestParam(value = "count2") Integer count2 , @RequestParam(value = "taskId") String taskId) {
+        TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+        taskInfoBean.setUsageState((short)2);
+        iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
+
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         if(count1==null|| "".equals(count1)){
@@ -493,7 +497,6 @@ public class HomeController {
                 });
                 data.put("jsonArray",jsonArray);
                 List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(zjIdList);
-                List <OrgZjUserFzBean> orgZjUserBeans =new ArrayList<>();
                 orgZjUserBeanList.forEach(orgZjUserBean -> {
                     JSONObject data3 = new JSONObject();
                     data3.put("id",orgZjUserBean.getId());

@@ -2,15 +2,19 @@ package www.susing.cn.doublerandomsystem.service.impl;
 
 
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Isolation;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
+
 import www.susing.cn.doublerandomsystem.model.bean.pqc.ProTypeInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.pqc.ProTypeInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IProTypeInfoService;
 
 import javax.annotation.Resource;
 import java.util.List;
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Service
 public class ProTypeInfoServiceImpl implements IProTypeInfoService {
 

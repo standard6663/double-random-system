@@ -7,6 +7,13 @@ import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 import java.util.Date;
 import java.util.List;
 
+
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Mapper
 public interface TaskInfoBeanMapper {
     int deleteByPrimaryKey(String id);
@@ -29,11 +36,11 @@ public interface TaskInfoBeanMapper {
      * @param   taskName 任务名称
      * @return List<TaskInfoBean>
      */
-    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(@Param("taskType") short taskType, @Param("taskName") String taskName, @Param("createDate") Date createDate);
+    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(@Param("taskType") short taskType, @Param("taskName") String taskName, @Param("createDate") Date createDate,@Param("usageState") Short usageState);
 
     /**
      * 通过Ip查询任务
-     * @param ipAddress
+     * @param ipAddress ip地址
      * @date 2019-8-2
      * @return  TaskInfoBean
      */

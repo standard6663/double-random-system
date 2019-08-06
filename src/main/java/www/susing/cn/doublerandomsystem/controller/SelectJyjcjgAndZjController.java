@@ -48,11 +48,11 @@ public class SelectJyjcjgAndZjController {
     @RequestMapping("/insertSjjg")
     @ResponseBody
     private Object insertSjjg(String taskId,Integer count1,Integer count2){
-        if(count1==null||count1.equals("")){
+        if(count1==null||"".equals(count1)){
             count1=1; }else {
             count1=count1+1;
         }
-        if(count2==null||count1.equals("")){
+        if(count2==null||"".equals(count2)){
             count2=1; }else {
             count2=count2+1;
         }
@@ -78,7 +78,6 @@ public class SelectJyjcjgAndZjController {
  * 通过任务ID查询并返回检验检测机构和专家
  * @param taskId 任务ID
  * 2019-06-27
- *
  */
 @RequestMapping("/selectQyAndZj")
 @ResponseBody
