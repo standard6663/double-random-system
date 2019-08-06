@@ -61,11 +61,12 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
      * @param  taskType 任务类型
      * @param  createDate 创建时间
      * @param   taskName 任务名称
+     * @param   usageState 任务状态
      * @return List<TaskInfoBean>
      */
     @Override
-    public List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(short taskType, String taskName, Date createDate) {
-        return taskInfoBeanMapper.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(taskType,taskName,createDate);
+    public List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(short taskType, String taskName, Date createDate, Short usageState) {
+        return taskInfoBeanMapper.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(taskType,taskName,createDate,usageState);
     }
 
     /**
@@ -77,6 +78,16 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
     @Override
     public TaskInfoBean selectByIpAddress(String ipAddress) {
         return taskInfoBeanMapper.selectByIpAddress(ipAddress);
+    }
+    /**
+     * 通过Ip查询任务
+     * @param taskInfoBean 任务实体
+     * @date 2019-8-6
+     * @return  int
+     */
+    @Override
+    public int updateByPrimaryKeySelective(TaskInfoBean taskInfoBean) {
+        return taskInfoBeanMapper.updateByPrimaryKeySelective(taskInfoBean);
     }
 
 

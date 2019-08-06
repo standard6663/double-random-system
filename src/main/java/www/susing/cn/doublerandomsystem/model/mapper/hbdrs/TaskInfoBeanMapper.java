@@ -29,7 +29,7 @@ public interface TaskInfoBeanMapper {
      * @param   taskName 任务名称
      * @return List<TaskInfoBean>
      */
-    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(@Param("taskType") short taskType, @Param("taskName") String taskName, @Param("createDate") Date createDate);
+    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(@Param("taskType") short taskType, @Param("taskName") String taskName, @Param("createDate") Date createDate,@Param("usageState") Short usageState);
 
     /**
      * 通过Ip查询任务

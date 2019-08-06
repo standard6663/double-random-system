@@ -407,6 +407,10 @@ public class HomeController {
     @ResponseBody
     @RequestMapping("/insertToRandomResultsBean")
     public Object insertToRandomResultsBean(HttpServletRequest request, @RequestParam(value = "type") String type, @RequestParam(value = "count1") Integer count1, @RequestParam(value = "count2") Integer count2 , @RequestParam(value = "taskId") String taskId) {
+        TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+        taskInfoBean.setUsageState((short)2);
+        iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
+
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         if(count1==null|| "".equals(count1)){

@@ -114,6 +114,9 @@
     <if test="createDate!=null">
       AND  CREATE_DATE like  #{createDate,jdbcType=DATE}
     </if>
+      <if test="createDate!=null">
+      AND USAGE_STATE = #{usageState,jdbcType=DECIMAL}
+      </if>
     </where>
   </select>
   <select id="selectByIpAddress" parameterType="java.lang.String" resultMap="BaseResultMap">

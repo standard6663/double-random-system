@@ -37,9 +37,10 @@ public interface ITaskInfoService {
      * @param  taskType 任务类型
      * @param  createDate 创建时间
      * @param   taskName 任务名称
+     * @param usageState 任务状态
      * @return List<TaskInfoBean>
      */
-    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate( short taskType, String taskName, Date createDate);
+    List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate( short taskType, String taskName, Date createDate, Short usageState);
 
     /**
      * 通过Ip查询任务
@@ -48,4 +49,12 @@ public interface ITaskInfoService {
      * @return  TaskInfoBean
      */
     TaskInfoBean selectByIpAddress(String ipAddress);
+
+    /**
+     * 通过Ip查询任务
+     * @param taskInfoBean 任务实体
+     * @date  2019-8-6
+     * @return  int
+     */
+    int updateByPrimaryKeySelective(TaskInfoBean taskInfoBean);
 }
