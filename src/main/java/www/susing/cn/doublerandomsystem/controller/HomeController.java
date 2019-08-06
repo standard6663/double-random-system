@@ -98,7 +98,7 @@ public class HomeController {
      */
 
     @ResponseBody
-        @RequestMapping("/selectFlByType")
+    @RequestMapping("/selectFlByType")
     public Object selectFlByType(HttpServletRequest request, @RequestParam(value = "type") String type) {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
@@ -224,7 +224,7 @@ public class HomeController {
     @ResponseBody
     @RequestMapping(value = "/saveFilter",method = RequestMethod.POST)
     public Object saveFilter(HttpServletRequest request
-     ,@RequestParam(value = "type") String type){
+            ,@RequestParam(value = "type") String type){
         String  taskId=request.getParameter("taskId");
         String filter = request.getParameter("filter");
         List<FilterConditionBean> filterConditionBeans = JSONObject.parseArray(filter, FilterConditionBean.class);
@@ -295,7 +295,7 @@ public class HomeController {
                 List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, protypeIdList);
 
                 qyEntInfoBeans.forEach(qyEntInfoBean -> {
-                        JSONObject data2 = new JSONObject();
+                    JSONObject data2 = new JSONObject();
                     data2.put("id",qyEntInfoBean.getId());
                     data2.put("dwmc",qyEntInfoBean.getDecDwmc());
                     data2.put("dz",qyEntInfoBean.getDecJycs());
@@ -334,67 +334,67 @@ public class HomeController {
                 break; }
         return result.success(data, "查询成功"); }
 
-            /**
-             * 通过任务ID查询专家名称
-             * @param taskId 任务ID
-             * @param  type 类型
-             * 2019-06-27
-             */
-            @ResponseBody
-            @RequestMapping("/selectZjByTaskId")
-            public Object selectZjByTaskId(HttpServletRequest request, @RequestParam(value = "type") String type, @RequestParam(value = "taskId") String taskId) {
-                ResultBean<JSONObject> result = new ResultBean<>();
-                JSONObject data = new JSONObject();
-                JSONArray jsonArray=new JSONArray();
-                List<FilterConditionBean> filterConditionBeanList  =iFilterConditionService.selectByTaskId(taskId);
-                switch (type) {
-                    case "1":
-                        List <String> protypeIdList=new ArrayList<>();
+    /**
+     * 通过任务ID查询专家名称
+     * @param taskId 任务ID
+     * @param  type 类型
+     * 2019-06-27
+     */
+    @ResponseBody
+    @RequestMapping("/selectZjByTaskId")
+    public Object selectZjByTaskId(HttpServletRequest request, @RequestParam(value = "type") String type, @RequestParam(value = "taskId") String taskId) {
+        ResultBean<JSONObject> result = new ResultBean<>();
+        JSONObject data = new JSONObject();
+        JSONArray jsonArray=new JSONArray();
+        List<FilterConditionBean> filterConditionBeanList  =iFilterConditionService.selectByTaskId(taskId);
+        switch (type) {
+            case "1":
+                List <String> protypeIdList=new ArrayList<>();
 
-                        filterConditionBeanList.forEach(filterConditionBean -> {
-                            if(filterConditionBean.getType().equals((short)2)){
-                                ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
-                                protypeIdList.add(proTypeInfoBean.getProTypecategory());
-                            } });
-                        List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
+                filterConditionBeanList.forEach(filterConditionBean -> {
+                    if(filterConditionBean.getType().equals((short)2)){
+                        ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
+                        protypeIdList.add(proTypeInfoBean.getProTypecategory());
+                    } });
+                List<OrgZjUserBean> orgZjUserBeans =iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
 
-                        orgZjUserBeans.forEach(orgZjUserBean -> {
-                            JSONObject data2 = new JSONObject();
-                            data2.put("id",orgZjUserBean.getId());
-                            data2.put("zjName",orgZjUserBean.getZjName());
-                            data2.put("zjUnitname",orgZjUserBean.getZjUnitname());
-                            data2.put("zjPszyxl",orgZjUserBean.getZjPszyxl());
-                            jsonArray.add(data2);
-                        });
-                        data.put("jsonArray", jsonArray);
-                        data.put("listSize",orgZjUserBeans.size());
+                orgZjUserBeans.forEach(orgZjUserBean -> {
+                    JSONObject data2 = new JSONObject();
+                    data2.put("id",orgZjUserBean.getId());
+                    data2.put("zjName",orgZjUserBean.getZjName());
+                    data2.put("zjUnitname",orgZjUserBean.getZjUnitname());
+                    data2.put("zjPszyxl",orgZjUserBean.getZjPszyxl());
+                    jsonArray.add(data2);
+                });
+                data.put("jsonArray", jsonArray);
+                data.put("listSize",orgZjUserBeans.size());
 
-                        break;
-                    case "3":
-                        List <String> hyflIdList=new ArrayList<>();
+                break;
+            case "3":
+                List <String> hyflIdList=new ArrayList<>();
 
-                        filterConditionBeanList.forEach(filterConditionBean -> {
-                            if(filterConditionBean.getType().equals((short)4)){
-                                HyflBean hyflBean=iHyflService.selectById(filterConditionBean.getRelateId());
-                                hyflIdList.add(hyflBean.getHyflMc());
-                            } });
-                        List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList=iOrgZjUserJyjcService.selectOrgZjUserJyjcOrderByJgLaboraInfoIdList(hyflIdList);
-                        orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
-                            JSONObject data2 = new JSONObject();
-                            data2.put("id",orgZjUserJyjcBean.getId());
-                            data2.put("zjName",orgZjUserJyjcBean.getZjName());
-                            data2.put("zjUnitname",orgZjUserJyjcBean.getZjUnitname());
-                            data2.put("zjPszyxl",orgZjUserJyjcBean.getZjZy());
-                            jsonArray.add(data2);
-                        });
-                        data.put("jsonArray", jsonArray);
-                        data.put("listSize",orgZjUserJyjcBeanList.size());
+                filterConditionBeanList.forEach(filterConditionBean -> {
+                    if(filterConditionBean.getType().equals((short)4)){
+                        HyflBean hyflBean=iHyflService.selectById(filterConditionBean.getRelateId());
+                        hyflIdList.add(hyflBean.getHyflMc());
+                    } });
+                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList=iOrgZjUserJyjcService.selectOrgZjUserJyjcOrderByJgLaboraInfoIdList(hyflIdList);
+                orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
+                    JSONObject data2 = new JSONObject();
+                    data2.put("id",orgZjUserJyjcBean.getId());
+                    data2.put("zjName",orgZjUserJyjcBean.getZjName());
+                    data2.put("zjUnitname",orgZjUserJyjcBean.getZjUnitname());
+                    data2.put("zjPszyxl",orgZjUserJyjcBean.getZjZy());
+                    jsonArray.add(data2);
+                });
+                data.put("jsonArray", jsonArray);
+                data.put("listSize",orgZjUserJyjcBeanList.size());
 
-                        break;
-                    default:
-                        break; }
-                return result.success(data, "查询成功");
-            }
+                break;
+            default:
+                break; }
+        return result.success(data, "查询成功");
+    }
 
     /**
      * 通过任务ID插入随机结果数据
@@ -433,7 +433,7 @@ public class HomeController {
                         ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
                         protypeIdList.add(proTypeInfoBean.getProTypecategory());
                         protypeIdList1.add(filterConditionBean.getRelateId());
-                        } });
+                    } });
 
                 List<QyEntInfoBean> qyEntInfoBeanSjList=iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList1,count1);
                 iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList,taskId);

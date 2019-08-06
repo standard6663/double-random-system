@@ -109,7 +109,6 @@
   
   <select id="selectRRandomResultsBytaskInfoIdList" resultMap="BaseResultMap" >
     SELECT * FROM RANDOM_RESULTS
-
     <where>
 
       <if test="taskInfoIdList!=null and  taskInfoIdList.size>0  ">
@@ -118,8 +117,7 @@
         #{item}
       </foreach>
       </if>
-  </where>
-
+    </where>
   </select>
 
 </mapper>

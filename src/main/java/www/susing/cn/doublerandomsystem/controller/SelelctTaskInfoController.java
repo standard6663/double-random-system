@@ -58,7 +58,7 @@ public class SelelctTaskInfoController {
             return result.success(data, "查询成功"); }
         /**
          * 通过任务ID查询企业或者是专家
-         * @param taskId
+         * @param taskId 任务id
          * @date 2019-8-2
          */
     @RequestMapping("/selectZjOrQyByTaskInfoId")
@@ -98,7 +98,7 @@ public class SelelctTaskInfoController {
             count=count+1;
         }
         ResultBean<JSONObject> result = new ResultBean<>();
-        JSONObject data = new JSONObject();
+
         TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
         if (taskInfoBean==null){
             return result.error("查询失败");
