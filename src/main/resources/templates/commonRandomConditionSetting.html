@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="style/main.css" />
+    <script src="./js/jquery-3.4.0.min.js"></script>
+    <script src="./js/echarts.min.js"></script>
+    <script src="./js/anime.min.js"></script>
+    <script src="./js/jquery.nicescroll.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.company-list').niceScroll({
+                autohidemode: "leave",
+                cursorcolor: "#2cd5ff",
+                cursoropacitymax: .7,
+                zindex: "100",
+            });
+            $('.expert-list').niceScroll({
+                autohidemode: "leave",
+                cursorcolor: "#2cd5ff",
+                cursoropacitymax: .7,
+                zindex: "100",
+            });
+        });
+    </script>
+    <title>行政监督检查工作台</title>
+</head>
+
+<body>
+    <div class="page">
+        <div class="video-bg">
+            <video src="./video/dataFlowInto.mp4" class="video" autoplay="autoplay"></video>
+        </div>
+        <div class="header">
+            <div class="left-area"></div>
+            <div class="title">行政监督检查工作台</div>
+            <div class="right-area">
+                <div class="action-area">
+                    <div class="agency">湖北省市场监督管理局</div>
+                    <div class="dropdown">
+                        <div onclick="dropdown()" class="trigger">
+                            <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="title"></sapn>
+                            <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="title"></sapn>
+                            <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="title"></sapn>
+                            <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" id="title"></sapn>
+                        </div>
+                        <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
+                        <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
+                        <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab">
+            <div class="left-holder"></div>
+            <div class="tab-bar">
+                <a class="tab-item" th:href="@{/entry(taskId=${taskId},taskType=${taskType})}">源数据选择</a>
+                <a class="tab-item current" href="javascript:void(0);">随机条件设置</a>
+                <a class="tab-item" href="javascript:void(0);">随机结果</a>
+            </div>
+            <div class="right-holder"></div>
+        </div>
+        <div class="condition-setting-viewer">
+            <div class="panel company-panel">
+                <div class="background">
+                    <div class="top-left"></div>
+                    <div class="top-center"></div>
+                    <div class="top-right"></div>
+                    <div class="center-left"></div>
+                    <div class="center-center"></div>
+                    <div class="center-right"></div>
+                    <div class="bottom-left"></div>
+                    <div class="bottom-center"></div>
+                    <div class="bottom-right"></div>
+                </div>
+                <div class="panel-title">企&nbsp;业</div>
+                <div class="setting-bar">
+                    <div class="label">随机数量</div>
+                    <input type="text" class="input" id="entNum"
+                           onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+                           onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
+                    <div class="count" id="companyCount"><span id="spanNumber-1">0</span>家</div>
+                </div>
+                <div class="company-list" id="companyList">
+
+
+                </div>
+            </div>
+            <div class="panel expert-panel">
+                <div class="background">
+                    <div class="top-left"></div>
+                    <div class="top-center"></div>
+                    <div class="top-right"></div>
+                    <div class="center-left"></div>
+                    <div class="center-center"></div>
+                    <div class="center-right"></div>
+                    <div class="bottom-left"></div>
+                    <div class="bottom-center"></div>
+                    <div class="bottom-right"></div>
+                </div>
+                <div class="panel-title">专&nbsp;家</div>
+                <div class="clear-fix" style="clear: both"></div>
+                <div class="setting-bar">
+                    <div class="label">随机数量</div>
+                    <input type="text" class="input" id="expertNum"
+                           onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+                           onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
+                    <div class="count" id="expertCount"><span id="spanNumber-2">0</span>人</div>
+                </div>
+                <div class="expert-list" id="expertList">
+
+
+                </div>
+            </div>
+            <div class="start" onclick="start()">开始随机抽取</div>
+        </div>
+
+    </div>
+    </div>
+    <script>
+        var isClose = true;
+
+        function dropdown() {
+            if (isClose) {
+                anime({
+                    targets: '.dropdown .option',
+                    translateY: anime.stagger(42, {
+                        start: 12
+                    }),
+                    opacity: [0, 1],
+                    delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+                });
+            } else {
+                anime({
+                    targets: '.dropdown .option',
+                    translateY: anime.stagger(-42),
+                    opacity: [1, 0],
+                    delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+                });
+            }
+            isClose = !isClose;
+        }
+    </script>
+    <script>
+    // <![CDATA[
+    var ent;
+    var entCount;
+    var expert;
+    var expertCount;
+    $(function() {
+        var taskId = "[[${taskId}]]";
+        var taskType = "[[${taskType}]]";
+        $.ajax({
+            url: "HomeController/selectQyOrJgOrderByTaskId",
+            type:"post",
+            data:{taskId:taskId,type:taskType},
+            success: function (data) {
+                ent=data.data.jsonArray;
+                entCount=data.data.listSize;
+                // $("#companyCount").html(entCount+"家");
+                setTimeout(function (){
+                    play();
+                    timedCount();
+                }, 3000);
+            }
+        });
+        $.ajax({
+            url: "HomeController/selectZjByTaskId",
+            type:"post",
+            data:{taskId:taskId,type:taskType},
+            success: function (data) {
+                expert=data.data.jsonArray;
+                expertCount = data.data.listSize;
+                // $("#expertCount").html(expertCount+"人");
+                setTimeout(function (){
+                    play2();
+                    timedCount2();
+                }, 3000);
+            }
+        });
+    });
+
+    var index = 0;
+    function timedCount() {//加载企业
+        index++;
+        if (index <= entCount) {
+            var html = "";
+            html += "<div class=\"company-item\">";
+            html += "<div class=\"index\">"+index+"</div>";
+            html += "<div class=\"info-area\">";
+            html += "<div class=\"title\">"+(ent[index-1].dwmc==null?"":ent[index-1].dwmc)+"</div>";
+            html += "<div class=\"code\">"+(ent[index-1].xydm==null?"":ent[index-1].xydm)+"</div>";
+            html += "<div class=\"address\">"+(ent[index-1].dz==null?"":ent[index-1].dz)+"</div>";
+            html += "</div>";
+            html += "</div>";
+            $("#companyList").append(html);
+
+            // 控制延时时间  模拟重力加速度
+            var time = 200 - index * 20;
+            time = time <= 30 ? 30 : time;
+            anime({
+                targets: html,
+                translateY: [-50, 0], // from 100 to 250
+                duration: time,
+                opacity: [0, 1],
+                easing: 'linear'
+            })
+            setTimeout(function (){
+                timedCount();
+            }, time)
+        }
+
+    }
+
+    var index2 = 0;
+    function timedCount2() {//加载专家
+        index2++;
+        if (index2 <= expertCount) {
+            var html2 = "";
+            html2 += "<div class=\"expert-item\">";
+            html2 += "<div class=\"index\">"+index2+"</div>";
+            html2 += "<div class=\"title\">"+(expert[index2-1].zjName==null?"":expert[index2-1].zjName)+"</div>";
+            html2 += "<div class=\"info-area\">";
+            html2 += "<div class=\"company\">"+(expert[index2-1].zjUnitname==null?"":expert[index2-1].zjUnitname)+"</div>";
+            html2 += "<div class=\"name\">"+(expert[index2-1].zjPszyxl==null?"":expert[index2-1].zjPszyxl)+"</div>";
+            html2 += "</div>";
+            html2 += "</div>";
+            $("#expertList").append(html2);
+
+            // 控制延时时间  模拟重力加速度
+            var time2 = 1000 - index2 * 100;
+            time2 = time2 <= 150 ? 150 : time2;
+            anime({
+                targets: html2,
+                translateY: [-50, 0], // from 100 to 250
+                duration: time2,
+                opacity: [0, 1],
+                easing: 'linear'
+            })
+            setTimeout(function (){
+                timedCount2();
+            }, time2)
+        }
+
+    }
+
+    function play() {
+        var numberAnime = [];
+        var spanId = "spanNumber-1";
+        var spanTag = document.getElementById(spanId);
+        var count = entCount;
+        // 创建内部信息  标题+数量
+        var animation = anime({
+            targets: spanTag,
+            innerHTML: [0, count],
+            easing: 'linear',
+            round: 1, // Will round the animated value to 1 decimal
+            duration: count*10,
+        });
+
+        numberAnime.push(animation);
+        numberAnime[0].restart();
+    }
+    function play2() {
+        var numberAnime = [];
+        var spanId = "spanNumber-2";
+        var spanTag = document.getElementById(spanId);
+        var count = expertCount;
+        // 创建内部信息  标题+数量
+        var animation = anime({
+            targets: spanTag,
+            innerHTML: [0, count],
+            easing: 'linear',
+            round: 1, // Will round the animated value to 1 decimal
+            duration: count*20,
+        });
+
+        numberAnime.push(animation);
+        numberAnime[0].restart();
+    }
+    function start() {
+        var count1 = $("#entNum").val();
+        var count2 = $("#expertNum").val();
+        var taskId = "[[${taskId}]]";
+        var taskType = "[[${taskType}]]";
+        if(taskId==null || taskId=="" || taskId=="null"){
+            alert("任务不存在");
+        }else{
+            $.ajax({
+                url: "HomeController/insertToRandomResultsBean",
+                type:"post",
+                data:{taskId:taskId,count1:count1,count2:count2,type:taskType},
+                success: function (data) {
+                    if(data.code==200){
+                        window.location.href="dataRandom?taskId="+taskId+"&taskType="+taskType;
+                    }else{
+                        alert("随机出错");
+                    }
+                }
+            });
+        }
+    }
+    // ]]>
+    </script>
+    <script>
+        //改变任务类型
+        function change(taskType) {
+            window.location.href='entry?taskType='+taskType;
+        }
+    </script>
+</body>
+
+</html>

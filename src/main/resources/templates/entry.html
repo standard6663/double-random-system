@@ -43,11 +43,13 @@
                             <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="trigger"></sapn>
                             <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="trigger"></sapn>
                             <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="trigger"></sapn>
+                            <sapn th:if="${taskType=='4'}" th:text="公用随机" id="trigger"></sapn>
                             <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" id="trigger"></sapn>
                         </div>
                         <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
                         <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
                         <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
+                        <div onclick="change('4')" class="option" style="opacity: 0;">公用随机</div>
                     </div>
                 </div>
             </div>
@@ -64,7 +66,7 @@
         </div>
         <div class="data-source-viewer">
             <div class="map-container" id="mapContainer"></div>
-            <div class="panel region-selection">
+            <div class="panel region-selection" id="leftPanel">
                 <div class="top"></div>
                 <div class="center"></div>
                 <div class="bottom"></div>
@@ -83,9 +85,10 @@
                 </div>
             </div>
             <div class="action">
-                <div class="start" onclick="start()">检查范围设置</div>
+                <div class="start" onclick="start()" id="start">检查范围设置</div>
+                <div class="start" style="margin-left: 20px;display: none;" id="export">导入数据</div>
             </div>
-            <div class="panel product-category">
+            <div class="panel product-category"  id="rightPanel">
                 <div class="top"></div>
                 <div class="center"></div>
                 <div class="bottom"></div>
@@ -138,7 +141,18 @@
         var xzqhListBean;
         var xzqhCountList;
         var taskType = "[[${taskType}]]";
+        var ggTaskId ;
         $(function() {
+            $.ajax({
+                url: "SelelctTaskInfoController/selectXzqhByType",
+                type:"post",
+                data:{type:taskType},
+                success: function (data) {
+                    xzqhListBean=data.data.jsonArray;
+                    timedCount();
+                }
+            });
+
             $.ajax({
                 url: "HomeController/selectXzqhByType",
                 type:"post",
@@ -484,38 +498,43 @@
     <script th:inline="javascript">//提交
     // <![CDATA[
         function start() {
-            var m = 0;
-            var filter = new Array();
-            $("input[name='qh']:checked").each(function () {
-                var FilterConditionBean={};
-                FilterConditionBean['relateId']=$("#"+this.id+"-id").val();
-                FilterConditionBean['type']=$("#"+this.id+"-type").val();
-                filter.push(FilterConditionBean);
-                m++;
-            });
-            $("input[name='fllx']:checked").each(function () {
-                var FilterConditionBean={};
-                FilterConditionBean['relateId']=this.id;
-                FilterConditionBean['type']=this.className;
-                filter.push(FilterConditionBean);
-            });
-            var taskId = [[${taskId}]];
-
-            if(m==0){
-                alert("请选择地区");
+            if(taskType==4){
+                var ggtaskId = [[${ggtaskId}]];
+                window.location.href="randomConditionSetting2?taskId=&taskType="+taskType;
             }else{
-                $.ajax({
-                    url: "HomeController/saveFilter",
-                    type:"post",
-                    data:{taskId:taskId,type:taskType,filter:JSON.stringify(filter)},
-                    success: function (data) {
-                        if(data.code==200){
-                            window.location.href="randomConditionSetting?taskId="+data.data.taskInfoId+"&taskType="+taskType;
-                        }else{
-                            alert("范围设置出错");
-                        }
-                    }
+                var m = 0;
+                var filter = new Array();
+                $("input[name='qh']:checked").each(function () {
+                    var FilterConditionBean={};
+                    FilterConditionBean['relateId']=$("#"+this.id+"-id").val();
+                    FilterConditionBean['type']=$("#"+this.id+"-type").val();
+                    filter.push(FilterConditionBean);
+                    m++;
                 });
+                $("input[name='fllx']:checked").each(function () {
+                    var FilterConditionBean={};
+                    FilterConditionBean['relateId']=this.id;
+                    FilterConditionBean['type']=this.className;
+                    filter.push(FilterConditionBean);
+                });
+                var taskId = [[${taskId}]];
+
+                if(m==0){
+                    alert("请选择地区");
+                }else{
+                    $.ajax({
+                        url: "HomeController/saveFilter",
+                        type:"post",
+                        data:{taskId:taskId,type:taskType,filter:JSON.stringify(filter)},
+                        success: function (data) {
+                            if(data.code==200){
+                                window.location.href="randomConditionSetting?taskId="+data.data.taskInfoId+"&taskType="+taskType;
+                            }else{
+                                alert("范围设置出错");
+                            }
+                        }
+                    });
+                }
             }
         }
     // ]]>
@@ -538,131 +557,139 @@
                 document.getElementById("trigger").innerText="检验检测机构资质认定飞行检查";
                 document.getElementById("title").innerText="检验检测机构分类";
             }
-            index = 0;
-            numberAnime = [];
-            $.ajax({
-                url: "HomeController/selectXzqhByType",
-                type:"post",
-                data:{type:type},
-                success: function (data) {
-                    xzqhListBean=data.data.jsonArray;
-                    timedCount();
-                }
-            });
-            $.ajax({
-                url: "HomeController/selectQyOrJyjcjgCountOrderByXzquList",
-                type:"post",
-                data:{type:type},
-                success: function (data) {
-                    xzqhCountList = data.data;
-                }
-            });
-            index2 = 0;
-            index3 = 0;
-            index4 = 0;
-            numberAnime2 = [];
-            a.length=0;
-            b.length=0;
-            c.length=0;
-            d.length=0;
-            e.length=0;
-            f.length=0;
-            g.length=0;
-            h.length=0;
-            i.length=0;
-            j.length=0;
-            k.length=0;
-            l.length=0;
-            m.length=0;
-            n.length=0;
-            o.length=0;
-            p.length=0;
-            q.length=0;
-            r.length=0;
-            s.length=0;
-            t.length=0;
-            u.length=0;
-            v.length=0;
-            w.length=0;
-            x.length=0;
-            y.length=0;
-            z.length=0;
-            $.ajax({
-                url: "HomeController/selectFlByType",
-                type:"post",
-                data:{type:taskType},
-                success: function (data) {
-                    proTypeInfo=data.data.jsonArray;
-                    for(var i=0;i<proTypeInfo.length;i++){
-                        var firstChinese = proTypeInfo[i].name.substr(0,1);
-                        proTypeInfo[i].firstetter=pinyinUtil.getFirstLetter(firstChinese);
-                        if(proTypeInfo[i].firstetter=="A"){
-                            a.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="B"){
-                            b.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="C"){
-                            c.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="D"){
-                            d.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="E"){
-                            e.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="F"){
-                            f.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="G"){
-                            g.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="H"){
-                            h.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="I"){
-                            i.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="J"){
-                            j.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="K"){
-                            k.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="L"){
-                            l.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="M"){
-                            m.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="N"){
-                            n.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="O"){
-                            o.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="P"){
-                            p.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="Q"){
-                            q.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="R"){
-                            r.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="S"){
-                            s.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="T"){
-                            t.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="U"){
-                            u.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="V"){
-                            v.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="W"){
-                            w.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="X"){
-                            x.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="Y"){
-                            y.push(proTypeInfo[i]);
-                        }else if(proTypeInfo[i].firstetter=="Z"){
-                            z.push(proTypeInfo[i]);
-                        }
+            if(type==4){
+                document.getElementById("trigger").innerText="公共随机";
+                $("#leftPanel").hide();
+                $("#rightPanel").hide();
+            }else {
+                $("#leftPanel").show();
+                $("#rightPanel").show();
+                index = 0;
+                numberAnime = [];
+                $.ajax({
+                    url: "HomeController/selectXzqhByType",
+                    type:"post",
+                    data:{type:type},
+                    success: function (data) {
+                        xzqhListBean=data.data.jsonArray;
+                        timedCount();
                     }
-                    letterArea()
-                    timedCount2();
-                }
-            });
-            $.ajax({
-                url: "HomeController/selectQyOrJgOrderByLx",
-                type:"post",
-                data:{type:taskType},
-                async:false,
-                success: function (data) {
-                    proTypeCountList = data.data;
-                }
-            });
+                });
+                $.ajax({
+                    url: "HomeController/selectQyOrJyjcjgCountOrderByXzquList",
+                    type:"post",
+                    data:{type:type},
+                    success: function (data) {
+                        xzqhCountList = data.data;
+                    }
+                });
+                index2 = 0;
+                index3 = 0;
+                index4 = 0;
+                numberAnime2 = [];
+                a.length=0;
+                b.length=0;
+                c.length=0;
+                d.length=0;
+                e.length=0;
+                f.length=0;
+                g.length=0;
+                h.length=0;
+                i.length=0;
+                j.length=0;
+                k.length=0;
+                l.length=0;
+                m.length=0;
+                n.length=0;
+                o.length=0;
+                p.length=0;
+                q.length=0;
+                r.length=0;
+                s.length=0;
+                t.length=0;
+                u.length=0;
+                v.length=0;
+                w.length=0;
+                x.length=0;
+                y.length=0;
+                z.length=0;
+                $.ajax({
+                    url: "HomeController/selectFlByType",
+                    type:"post",
+                    data:{type:taskType},
+                    success: function (data) {
+                        proTypeInfo=data.data.jsonArray;
+                        for(var i=0;i<proTypeInfo.length;i++){
+                            var firstChinese = proTypeInfo[i].name.substr(0,1);
+                            proTypeInfo[i].firstetter=pinyinUtil.getFirstLetter(firstChinese);
+                            if(proTypeInfo[i].firstetter=="A"){
+                                a.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="B"){
+                                b.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="C"){
+                                c.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="D"){
+                                d.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="E"){
+                                e.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="F"){
+                                f.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="G"){
+                                g.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="H"){
+                                h.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="I"){
+                                i.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="J"){
+                                j.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="K"){
+                                k.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="L"){
+                                l.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="M"){
+                                m.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="N"){
+                                n.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="O"){
+                                o.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="P"){
+                                p.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="Q"){
+                                q.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="R"){
+                                r.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="S"){
+                                s.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="T"){
+                                t.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="U"){
+                                u.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="V"){
+                                v.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="W"){
+                                w.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="X"){
+                                x.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="Y"){
+                                y.push(proTypeInfo[i]);
+                            }else if(proTypeInfo[i].firstetter=="Z"){
+                                z.push(proTypeInfo[i]);
+                            }
+                        }
+                        letterArea()
+                        timedCount2();
+                    }
+                });
+                $.ajax({
+                    url: "HomeController/selectQyOrJgOrderByLx",
+                    type:"post",
+                    data:{type:taskType},
+                    async:false,
+                    success: function (data) {
+                        proTypeCountList = data.data;
+                    }
+                });
+            }
         }
     </script>
 </body>

@@ -198,6 +198,8 @@
   display: flex;
   align-items: flex-end;
   padding-bottom: 32px;
+  flex:1;
+  justify-content:center;
 }
 .data-source-viewer .start {
   width: 285px;
