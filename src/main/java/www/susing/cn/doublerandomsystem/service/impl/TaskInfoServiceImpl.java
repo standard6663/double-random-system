@@ -1,9 +1,12 @@
 package www.susing.cn.doublerandomsystem.service.impl;
 import org.springframework.stereotype.Service;
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.TaskInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.ITaskInfoService;
 import www.susing.cn.doublerandomsystem.util.DateUtil;
+import www.susing.cn.doublerandomsystem.util.IpAddress;
+
 import javax.annotation.Resource;
 import java.util.Date;
 import java.util.List;
@@ -94,6 +97,42 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
     @Override
     public int updateByPrimaryKeySelective(TaskInfoBean taskInfoBean) {
         return taskInfoBeanMapper.updateByPrimaryKeySelective(taskInfoBean);
+    }
+
+    /**
+     * 插入企业任务
+     * @date  2019-8-6
+     */
+    @Override
+    public String insertEntInfoBean() {
+        TaskInfoBean taskInfoBean=new TaskInfoBean();
+        taskInfoBean.setUsageState((short)1);
+        taskInfoBean.setTaskId(UUID.randomUUID().toString());
+        taskInfoBean.setCreateDate(new Date());
+        taskInfoBean.setTaskType((short)4);
+        taskInfoBean.setTaskName("企业"+DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
+        taskInfoBean.setIpAddress(IpAddress.getipAddress());
+        taskInfoBeanMapper.insertSelective(taskInfoBean);
+        return taskInfoBean.getTaskId();
+
+    }
+
+    /**
+     * 插入专家任务
+     * @date  2019-8-6
+     * @return String
+     */
+    @Override
+    public String insertExpertInfoBean() {
+        TaskInfoBean taskInfoBean=new TaskInfoBean();
+        taskInfoBean.setUsageState((short)1);
+        taskInfoBean.setTaskId(UUID.randomUUID().toString());
+        taskInfoBean.setCreateDate(new Date());
+        taskInfoBean.setTaskType((short)5);
+        taskInfoBean.setTaskName("专家"+DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
+        taskInfoBean.setIpAddress(IpAddress.getipAddress());
+        taskInfoBeanMapper.insertSelective(taskInfoBean);
+        return taskInfoBean.getTaskId();
     }
 
 

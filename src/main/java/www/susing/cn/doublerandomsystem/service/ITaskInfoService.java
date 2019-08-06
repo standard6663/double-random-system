@@ -1,4 +1,5 @@
 package www.susing.cn.doublerandomsystem.service;
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 
 import java.util.Date;
@@ -62,4 +63,17 @@ public interface ITaskInfoService {
      * @return  int
      */
     int updateByPrimaryKeySelective(TaskInfoBean taskInfoBean);
+
+    /**
+     * 插入企业任务
+     * @date  2019-8-6
+     * @return String
+     */
+    String insertEntInfoBean();
+    /**
+     * 插入专家任务
+     * @date  2019-8-6
+     * @return String
+     */
+    String insertExpertInfoBean();
 }

@@ -23,7 +23,6 @@ import java.util.List;
 @Controller
 /**
  * describe:
- *
  * @author zbw
  * @date 2019/08/05
  */
@@ -53,7 +52,9 @@ public class SelelctTaskInfoController {
             TaskInfoBean taskInfoBean=iTaskInfoService.selectByIpAddress(ipAddress);
             if(taskInfoBean==null){
                 return result.error("查询失败");
-            }
+
+                //创建任务
+    }
             data.put("taskInfoBeanId",taskInfoBean.getTaskId());
             return result.success(data, "查询成功"); }
         /**
@@ -72,11 +73,15 @@ public class SelelctTaskInfoController {
         }
         if(taskInfoBean.getTaskType()==(short)4){
             List<EntInfoBean> entInfoBeanList=iEntInfoService.selectByTaskId(taskId);
+            String taskIdByqy = iTaskInfoService.insertEntInfoBean();
+            data.put("taskId",taskIdByqy);
             data.put("list",entInfoBeanList);
             result.success(data, "查询成功");
         }
         if(taskInfoBean.getTaskType()==(short)5){
             List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByTaskId(taskId);
+            String taskIdByZj=iTaskInfoService.insertExpertInfoBean();
+            data.put("taskId",taskIdByZj);
             data.put("list",expertInfoBeanList);
             result.success(data, "查询成功");
         }
