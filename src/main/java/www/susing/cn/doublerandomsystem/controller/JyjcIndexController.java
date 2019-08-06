@@ -132,7 +132,7 @@ public class JyjcIndexController {
         ResultBean<Object> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         if(StringUtil.isEmpty(taskId)){
-            String taskInfoId = iTaskInfoService.insert();
+            String taskInfoId = iTaskInfoService.insertJyjc();
             iFilterConditionService.insert(filterConditionBeans,taskInfoId);
             data.put("taskInfoId",taskInfoId);
         }else{
