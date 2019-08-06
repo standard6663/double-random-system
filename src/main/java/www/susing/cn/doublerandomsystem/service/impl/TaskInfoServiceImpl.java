@@ -56,7 +56,7 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         taskInfoBean.setTaskType((short)3);
         taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setUsageState((short)1);
-        taskInfoBeanMapper.insert(taskInfoBean);
+        taskInfoBeanMapper.insertSelective(taskInfoBean);
         return taskInfoBean.getTaskId();
 
     }

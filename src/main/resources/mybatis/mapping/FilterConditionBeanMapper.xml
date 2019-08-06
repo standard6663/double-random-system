@@ -6,7 +6,7 @@
     <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
     <result column="RELATE_ID" jdbcType="VARCHAR" property="relateId" />
     <result column="TYPE" jdbcType="DECIMAL" property="type" />
-    <result column="CREATE_DATE" jdbcType="DATE" property="createDate" />
+    <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
     <result column="USAGE_STATE" jdbcType="DECIMAL" property="usageState" />
   </resultMap>
   <sql id="Base_Column_List">
@@ -27,7 +27,7 @@
       TYPE, CREATE_DATE, USAGE_STATE
       )
     values (#{taskAreaId,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, #{relateId,jdbcType=VARCHAR}, 
-      #{type,jdbcType=DECIMAL}, #{createDate,jdbcType=DATE}, #{usageState,jdbcType=DECIMAL}
+      #{type,jdbcType=DECIMAL}, #{createDate,jdbcType=TIMESTAMP}, #{usageState,jdbcType=DECIMAL}
       )
   </insert>
   <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.FilterConditionBean">
@@ -66,7 +66,7 @@
         #{type,jdbcType=DECIMAL},
       </if>
       <if test="createDate != null">
-        #{createDate,jdbcType=DATE},
+        #{createDate,jdbcType=TIMESTAMP},
       </if>
       <if test="usageState != null">
         #{usageState,jdbcType=DECIMAL},
@@ -86,7 +86,7 @@
         TYPE = #{type,jdbcType=DECIMAL},
       </if>
       <if test="createDate != null">
-        CREATE_DATE = #{createDate,jdbcType=DATE},
+        CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
       </if>
       <if test="usageState != null">
         USAGE_STATE = #{usageState,jdbcType=DECIMAL},
@@ -99,7 +99,7 @@
     set TASK_ID = #{taskId,jdbcType=VARCHAR},
       RELATE_ID = #{relateId,jdbcType=VARCHAR},
       TYPE = #{type,jdbcType=DECIMAL},
-      CREATE_DATE = #{createDate,jdbcType=DATE},
+      CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
       USAGE_STATE = #{usageState,jdbcType=DECIMAL}
     where TASK_AREA_ID = #{taskAreaId,jdbcType=VARCHAR}
   </update>

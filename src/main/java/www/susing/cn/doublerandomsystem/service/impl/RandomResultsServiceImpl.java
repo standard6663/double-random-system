@@ -14,6 +14,7 @@ import www.susing.cn.doublerandomsystem.util.DateUtil;
 
 import javax.annotation.Resource;
 
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 /**
@@ -64,7 +65,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
             RandomResultsBean randomResultsBean=new RandomResultsBean();
             randomResultsBean.setRandomResultId(UUID.randomUUID().toString());
             randomResultsBean.setTaskId(taskId);
-            randomResultsBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+            randomResultsBean.setCreateDate(new Date());
             randomResultsBean.setType((short)2);
             randomResultsBean.setRelateId(qyEntInfoBean.getId());
             randomResultsBean.setUsageState((short)1);
@@ -96,7 +97,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
                 RandomResultsBean randomResultsBean=new RandomResultsBean();
                 randomResultsBean.setRandomResultId(UUID.randomUUID().toString());
                 randomResultsBean.setTaskId(taskId);
-                randomResultsBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+                randomResultsBean.setCreateDate(new Date());
                 randomResultsBean.setType((short)3);
                 randomResultsBean.setRelateId(jgLaboraInfoBean.getLiid());
                 randomResultsBean.setUsageState((short)1);
@@ -117,7 +118,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
             RandomResultsBean randomResultsBean=new RandomResultsBean();
             randomResultsBean.setRandomResultId(UUID.randomUUID().toString());
             randomResultsBean.setTaskId(taskId);
-            randomResultsBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+            randomResultsBean.setCreateDate(new Date());
             randomResultsBean.setType((short)4);
             randomResultsBean.setRelateId(orgZjUserJyjcBean.getId());
             randomResultsBean.setUsageState((short)1);
@@ -147,7 +148,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
             RandomResultsBean randomResultsBean=new RandomResultsBean();
             randomResultsBean.setRandomResultId(UUID.randomUUID().toString());
             randomResultsBean.setTaskId(taskId);
-            randomResultsBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+            randomResultsBean.setCreateDate(new Date());
             randomResultsBean.setType((short)5);
             randomResultsBean.setRelateId(entInfoBean.getEntId());
             randomResultsBean.setUsageState((short)1);
@@ -166,7 +167,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
             RandomResultsBean randomResultsBean=new RandomResultsBean();
             randomResultsBean.setRandomResultId(UUID.randomUUID().toString());
             randomResultsBean.setTaskId(taskId);
-            randomResultsBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+            randomResultsBean.setCreateDate(new Date());
             randomResultsBean.setType((short)6);
             randomResultsBean.setRelateId(expertInfoBean.getExpertId());
             randomResultsBean.setUsageState((short)1);
