@@ -75,7 +75,7 @@
         TASK_TYPE = #{taskType,jdbcType=DECIMAL},
       </if>
       <if test="createDate != null">
-        CREATE_DATE = #{createDate,jdbcType=DATE},
+        CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
       </if>
       <if test="usageState != null">
         USAGE_STATE = #{usageState,jdbcType=DECIMAL},

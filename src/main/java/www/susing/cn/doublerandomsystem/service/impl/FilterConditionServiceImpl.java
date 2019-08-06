@@ -6,6 +6,7 @@ import www.susing.cn.doublerandomsystem.service.IFilterConditionService;
 import www.susing.cn.doublerandomsystem.util.DateUtil;
 import www.susing.cn.doublerandomsystem.util.StringUtil;
 import javax.annotation.Resource;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -50,7 +51,7 @@ public class FilterConditionServiceImpl implements IFilterConditionService {
 
         filter.forEach(filterConditionBean -> {
             filterConditionBean.setTaskAreaId(UUID.randomUUID().toString());
-            filterConditionBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+            filterConditionBean.setCreateDate(new Date());
             filterConditionBean.setTaskId(taskId);
             filterConditionBean.setUsageState((short) 1);
             filterConditionBeanMapper.insertSelective(filterConditionBean);
