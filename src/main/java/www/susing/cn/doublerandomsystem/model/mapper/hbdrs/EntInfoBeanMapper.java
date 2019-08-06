@@ -2,48 +2,55 @@ package www.susing.cn.doublerandomsystem.model.mapper.hbdrs;
 
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
+
+import java.util.List;
 
 
 @Mapper
 public interface EntInfoBeanMapper {
 
-
-    /**
-     *
-     * @mbg.generated 2019-08-05
-     */
     int deleteByPrimaryKey(String entId);
 
-    /**
-     *
-     * @mbg.generated 2019-08-05
-     */
+
     int insert(EntInfoBean record);
 
-    /**
-     *
-     * @mbg.generated 2019-08-05
-     */
+
     int insertSelective(EntInfoBean record);
 
 
-
-    /**
-     *
-     * @mbg.generated 2019-08-05
-     */
     EntInfoBean selectByPrimaryKey(String entId);
 
-    /**
-     *
-     * @mbg.generated 2019-08-05
-     */
+
     int updateByPrimaryKeySelective(EntInfoBean record);
 
-    /**
-     *
-     * @mbg.generated 2019-08-05
-     */
+
     int updateByPrimaryKey(EntInfoBean record);
+
+    /**
+     * 通过任务id查询企业信息
+     *@param taskId 任务Id
+     * @date  2019-08-05
+     * @return List<EntInfoBean>
+     */
+    List<EntInfoBean> selectByTaskId(String taskId);
+
+    /**
+     * 通过任务id查询随机企业信息
+     *@param taskId 任务Id
+     *@param  count 随机数量
+     * @date  2019-08-05
+     * @return List<EntInfoBean>
+     */
+    List<EntInfoBean> selectSjQyByTaskId(@Param("taskId") String taskId, @Param("count") Integer count);
+
+
+    /**
+     * 通过任务id查询企业信息
+     *@param entInfoIdList 企业ID集合
+     * @date  2019-08-05
+     * @return List<EntInfoBean>
+     */
+    List<EntInfoBean> selectByEntIdList(@Param("entInfoIdList") List<String> entInfoIdList);
 }

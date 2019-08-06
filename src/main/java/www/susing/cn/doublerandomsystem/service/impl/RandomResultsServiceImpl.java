@@ -1,5 +1,7 @@
 package www.susing.cn.doublerandomsystem.service.impl;
 import org.springframework.stereotype.Service;
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
@@ -129,6 +131,44 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
         return randomResultsBeanMapper.selectRRandomResultsBytaskInfoIdList(taskInfoIdList);
     }
 
+    /**
+     *企业随机结果插入数据到数据库
+     * @param entInfoBeanList 任务ID集合
+     * @param taskId 任务id
+     *  @date 2019-08-06
+     */
+    @Override
+    public void insertEntInfoBean(List<EntInfoBean> entInfoBeanList,String taskId) {
+        entInfoBeanList.forEach(entInfoBean -> {
+            RandomResultsBean randomResultsBean=new RandomResultsBean();
+            randomResultsBean.setRandomResultId(UUID.randomUUID().toString());
+            randomResultsBean.setTaskId(taskId);
+            randomResultsBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+            randomResultsBean.setType((short)5);
+            randomResultsBean.setRelateId(entInfoBean.getEntId());
+            randomResultsBean.setUsageState((short)1);
+            randomResultsBeanMapper.insertSelective(randomResultsBean);
+        });
+    }
+    /**
+     *企业随机结果插入数据到数据库
+     * @param expertInfoBeanList 企业集合
+     * @param taskId 任务ID
+     *  @date 2019-08-06
+     */
+    @Override
+    public void insertExpertInfoBean(List<ExpertInfoBean> expertInfoBeanList, String taskId) {
+        expertInfoBeanList.forEach(expertInfoBean -> {
+            RandomResultsBean randomResultsBean=new RandomResultsBean();
+            randomResultsBean.setRandomResultId(UUID.randomUUID().toString());
+            randomResultsBean.setTaskId(taskId);
+            randomResultsBean.setCreateDate(DateUtil.getNowPreciseToSecond());
+            randomResultsBean.setType((short)6);
+            randomResultsBean.setRelateId(expertInfoBean.getExpertId());
+            randomResultsBean.setUsageState((short)1);
+            randomResultsBeanMapper.insertSelective(randomResultsBean);
+        });
+    }
 
 
 

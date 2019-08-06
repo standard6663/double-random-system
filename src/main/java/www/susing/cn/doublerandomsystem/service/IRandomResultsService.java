@@ -1,5 +1,7 @@
 package www.susing.cn.doublerandomsystem.service;
 
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
@@ -60,7 +62,18 @@ public interface IRandomResultsService {
 
     List<RandomResultsBean> selectRRandomResultsBytaskInfoIdList(List<String> taskInfoIdList);
 
-
-
-
+    /**
+     *企业随机结果插入数据到数据库
+     * @param entInfoBeanList 企业集合
+     * @param taskId 任务ID
+     *  @date 2019-08-06
+     */
+    void insertEntInfoBean(List<EntInfoBean> entInfoBeanList,String taskId);
+    /**
+     *企业随机结果插入数据到数据库
+     * @param expertInfoBeanList 企业集合
+     * @param taskId 任务ID
+     *  @date 2019-08-06
+     */
+    void insertExpertInfoBean(List<ExpertInfoBean> expertInfoBeanList, String taskId);
 }
