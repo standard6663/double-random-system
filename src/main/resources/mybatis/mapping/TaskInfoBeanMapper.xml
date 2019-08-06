@@ -117,6 +117,10 @@
     </where>
   </select>
   <select id="selectByIpAddress" parameterType="java.lang.String" resultMap="BaseResultMap">
-    SELECT TASK_ID FROM TASK_INFO WHERE IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL}
+
+    SELECT TASK_ID FROM TASK_INFO
+    <where>
+    IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL}
+    </where>
   </select>
 </mapper>

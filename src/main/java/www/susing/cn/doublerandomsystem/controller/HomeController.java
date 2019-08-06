@@ -387,11 +387,11 @@ public class HomeController {
     public Object insertToRandomResultsBean(HttpServletRequest request, @RequestParam(value = "type") String type, @RequestParam(value = "count1") Integer count1, @RequestParam(value = "count2") Integer count2 , @RequestParam(value = "taskId") String taskId) {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        if(count1==null|| count1.equals("")){
+        if(count1==null|| "".equals(count1)){
             count1=1; }else {
             count1=count1+1;
         }
-        if(count2==null|| count1.equals("")){
+        if(count2==null|| "".equals(count2)){
             count2=1; }else {
             count2=count2+1;
         }
@@ -435,7 +435,7 @@ public class HomeController {
     }
 
     /**
-         * 通过任务ID查询并返回企业和专家信息
+     * 通过任务ID查询并返回企业和专家信息
      * @param taskId 任务Id
      * @param type 类型
      * @date 2019-06-27

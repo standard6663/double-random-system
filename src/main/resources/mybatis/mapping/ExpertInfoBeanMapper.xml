@@ -160,4 +160,37 @@
       USAGE_STATE = #{usageState,jdbcType=DECIMAL}
     where EXPERT_ID = #{expertId,jdbcType=VARCHAR}
   </update>
+  <select id="selectByTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    SELECT * FROM EXPERT_INFO <where>
+    TASK_ID = #{taskId,jdbcType=VARCHAR}
+  </where>
+  </select>
+  <select id="selectSjZjByTaskId" resultMap="BaseResultMap">
+    SELECT * FROM (
+    SELECT * FROM EXPERT_INFO <where>
+    TASK_ID = #{taskId,jdbcType=VARCHAR}
+  </where>
+    <if test="count!=1">
+      ORDER BY
+      SYS_GUID ()
+    </if> ) <if test="count!=1">
+    WHERE
+
+    ROWNUM  &lt; #{count,jdbcType=DECIMAL}
+  </if>
+  </select>
+  <select id="selectByExpertIdList" resultMap="BaseResultMap">
+
+    SELECT * FROM EXPERT_INFO <where>
+    <if test="expertInfoIdList !=null and expertInfoIdList.size>0">
+      TASK_ID IN
+      <foreach collection="expertInfoIdList" item="item" index="index" open="(" close=")" separator=",">
+        #{item}
+      </foreach>
+
+    </if>
+
+
+  </where>
+  </select>
 </mapper>

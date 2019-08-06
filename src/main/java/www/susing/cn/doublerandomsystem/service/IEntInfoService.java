@@ -1,0 +1,49 @@
+package www.susing.cn.doublerandomsystem.service;
+
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
+
+import java.util.List;
+
+public interface IEntInfoService {
+
+
+    int deleteByPrimaryKey(String entId);
+
+
+    int insert(EntInfoBean record);
+
+
+    int insertSelective(EntInfoBean record);
+
+
+    EntInfoBean selectByPrimaryKey(String entId);
+
+    int updateByPrimaryKeySelective(EntInfoBean record);
+
+
+    int updateByPrimaryKey(EntInfoBean record);
+
+    /**
+     * 通过任务id查询企业信息
+     *@param taskId 任务Id
+     * @date  2019-08-05
+     * @return List<EntInfoBean>
+     */
+
+    List<EntInfoBean> selectByTaskId(String taskId);
+    /**
+     * 通过任务id查询随机企业信息
+     *@param taskId 任务Id
+     *@param  count 随机数量
+     * @date  2019-08-05
+     * @return List<EntInfoBean>
+     */
+    List<EntInfoBean> selectSjQyByTaskId(String taskId,Integer count);
+    /**
+     * 通过任务id查询企业信息
+     *@param entInfoIdList 企业ID集合
+     * @date  2019-08-05
+     * @return List<EntInfoBean>
+     */
+    List<EntInfoBean> selectByEntIdList(List<String> entInfoIdList);
+}
