@@ -3,7 +3,7 @@ import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
-import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
+
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.OrgZjUserJyjcBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
@@ -13,10 +13,15 @@ import www.susing.cn.doublerandomsystem.service.IRandomResultsService;
 import www.susing.cn.doublerandomsystem.util.DateUtil;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
+
 import java.util.List;
 import java.util.UUID;
-
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Service
 public class RandomResultsServiceImpl implements IRandomResultsService {
     @Resource
@@ -29,7 +34,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
      *通过分类Id和企业证书类型ID集合查询专家
      * @param taskId 任务ID
      * @param qyEntInfoBeanSjList 企业集合
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      */
     @Override
     public void insertQyEntInfoBean(List<QyEntInfoBean> qyEntInfoBeanSjList, String taskId) {
@@ -50,7 +55,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
      *插入数据到数据库
      * @param taskId 任务ID
      * @param orgZjSjUserBeanList 专家集合
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      */
 
     @Override
@@ -70,9 +75,8 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
     /**
      *通过任务Id查询结果数据
      * @param taskId 任务ID
-     * @param
-     * @mbg.generated 2019-07-22
-     * @return List
+     * @date  2019-07-22
+     * @return List<RandomResultsBean>
      */
 
     @Override
@@ -83,7 +87,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
      *检验检测机构随机结果插入数据到数据库
      * @param taskId 任务ID
      * @param jgLaboraInfoBeanList 检验检测机构随机结果
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      *
      */
     @Override
@@ -105,7 +109,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
      *专家随机结果插入数据到数据库
      * @param taskId 任务ID
      * @param orgZjUserJyjcBeanList 专家集合
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      */
     @Override
     public void insertorgZjUserJyjcBeanList(List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList, String taskId) {

@@ -6,6 +6,13 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 
 import java.util.List;
 
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
+
 @Mapper
 public interface OrgZjUserBeanMapper {
     int deleteByPrimaryKey(String id);
@@ -22,7 +29,7 @@ public interface OrgZjUserBeanMapper {
     /**
      *通过行政的集合Id和企业证书类型ID集合查询专家
      * @param proTypeInfoBeanIdList  企业证书类型ID
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      * @return  List 查询专家
      */
     List<OrgZjUserBean> selectOrgZjUserBeanOrderByAndProTypeInfoIdList(@Param("proTypeInfoBeanIdList") List<String> proTypeInfoBeanIdList);
@@ -31,7 +38,7 @@ public interface OrgZjUserBeanMapper {
      *通过分类Id和企业证书类型ID集合查询专家
      * @param protypeIdList 分类Id集合
      * @param count 数量
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      * @return  List 查询专家
      */
     List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(@Param("protypeIdList") List<String> protypeIdList,@Param("count") Integer count);
@@ -39,7 +46,7 @@ public interface OrgZjUserBeanMapper {
     /**
      *通过专家Id集合查询企业
      * @param zjIdList 任务ID
-     * @mbg.generated 2019-07-22
+     * @date 2019-07-22
      * @return List
      */
     List<OrgZjUserBean> selectOrgZjUserBeanByzjIdList(@Param("zjIdList") List<String> zjIdList);
@@ -49,7 +56,7 @@ public interface OrgZjUserBeanMapper {
      * @param qyZjIdList 专家Id集合
      * @param page 当前页
      *  @param size 每页大小
-     * @mbg.generated 2019-07-22
+     * @date 2019-07-22
      * @return List<OrgZjUserBean>
      */
     List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(@Param("qyZjIdList") List<String> qyZjIdList,@Param("page") Integer page, @Param("size") Integer size);

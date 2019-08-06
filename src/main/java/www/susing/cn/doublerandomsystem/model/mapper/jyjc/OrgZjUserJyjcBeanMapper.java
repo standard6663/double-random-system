@@ -5,6 +5,12 @@ import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.OrgZjUserJyjcBean;
 
 import java.util.List;
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 
 @Mapper
 public interface OrgZjUserJyjcBeanMapper {

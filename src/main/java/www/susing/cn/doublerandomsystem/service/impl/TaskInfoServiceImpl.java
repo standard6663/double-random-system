@@ -8,6 +8,12 @@ import javax.annotation.Resource;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Service
 public class TaskInfoServiceImpl implements ITaskInfoService {
     @Resource
@@ -71,7 +77,7 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
 
     /**
      * 通过Ip查询任务
-     * @param ipAddress
+     * @param ipAddress ip地址
      * @date 2019-8-2
      * @return  TaskInfoBean
      */

@@ -7,7 +7,12 @@ import www.susing.cn.doublerandomsystem.service.IDxzqhService;
 import javax.annotation.Resource;
 import java.util.List;
 
-
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Service
 public class DxzqhServiceImpl implements IDxzqhService {
     @Resource

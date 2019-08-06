@@ -5,6 +5,13 @@ import www.susing.cn.doublerandomsystem.model.bean.jyjc.DxzqhJyjcBean;
 
 import java.util.List;
 
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
+
 @Mapper
 public interface DxzqhJyjcBeanMapper {
     int deleteByPrimaryKey(String xzqhDm);
@@ -22,7 +29,7 @@ public interface DxzqhJyjcBeanMapper {
     /**
      * 通过行政区划ID查询行政区划的名称和ID
      * 行政区划的ID
-     * @@date 2019-07-29
+     * @date 2019-07-29
      * @return  List<DxzqhJyjcBean>
      */
     List<DxzqhJyjcBean> selectByXzquhId(String xzqhId);

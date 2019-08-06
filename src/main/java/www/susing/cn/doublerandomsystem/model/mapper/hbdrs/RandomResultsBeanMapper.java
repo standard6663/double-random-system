@@ -3,10 +3,14 @@ package www.susing.cn.doublerandomsystem.model.mapper.hbdrs;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
-import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 
 import java.util.List;
-
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Mapper
 public interface RandomResultsBeanMapper {
     int deleteByPrimaryKey(String randomResultId);
@@ -25,9 +29,8 @@ public interface RandomResultsBeanMapper {
      * 通过任务Id查询结果数据
      *
      * @param taskId 任务ID
-     * @param
-     * @return List
-     * @mbg.generated 2019-07-22
+     * @return List<RandomResultsBean>
+     * @date  2019-07-22
      */
     List<RandomResultsBean> selectByTaskId(String taskId);
     /**

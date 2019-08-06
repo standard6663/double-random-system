@@ -1,17 +1,20 @@
 package www.susing.cn.doublerandomsystem.service.impl;
 
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Isolation;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
+
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.pqc.QyEntInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IQyEntInfoService;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
-import java.util.List;
 
+import java.util.List;
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Service
 public class QyEntInfoServiceImpl implements IQyEntInfoService {
     @Resource

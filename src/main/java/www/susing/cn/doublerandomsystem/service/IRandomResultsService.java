@@ -11,6 +11,12 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 
 import java.util.List;
 
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 public interface IRandomResultsService {
     /**
      *  企业随机结果插入数据到数据库

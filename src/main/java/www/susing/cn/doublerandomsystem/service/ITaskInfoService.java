@@ -3,14 +3,19 @@ import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 
 import java.util.Date;
 import java.util.List;
-
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 public interface ITaskInfoService {
 
 
 
     /**
      * 插入过滤条件到任务表
-     * @mbg.generated 2019-07-23
+     * @date  2019-07-23
      * @return String 任务Id
      */
     String insert();
@@ -44,7 +49,7 @@ public interface ITaskInfoService {
 
     /**
      * 通过Ip查询任务
-     * @param ipAddress
+     * @param ipAddress ip地址
      * @date 2019-8-2
      * @return  TaskInfoBean
      */

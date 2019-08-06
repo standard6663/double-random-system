@@ -3,10 +3,14 @@ import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 import www.susing.cn.doublerandomsystem.model.mapper.pqc.OrgZjUserBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IOrgZjUserService;
-
 import javax.annotation.Resource;
-import java.util.ArrayList;
 import java.util.List;
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 @Service
 public class OrgZjUserServiceImpl implements IOrgZjUserService {
     @Resource
@@ -15,7 +19,7 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
     /**
      *通过行政的集合Id和企业证书类型ID集合查询专家
      * @param proTypeInfoBeanIdList  企业证书类型ID
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      * @return  List<OrgZjUserBean>
      */
     @Override
@@ -26,7 +30,7 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
      *通过分类Id和企业证书类型ID集合查询专家
      * @param protypeIdList 分类Id集合
      * @param count 数量
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      * @return  List<OrgZjUserBean>
      */
     @Override
@@ -38,7 +42,7 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
     /**
      *通过专家Id集合查询企业
      * @param zjIdList 任务ID
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      * @return List<OrgZjUserBean>
      */
     @Override
@@ -50,8 +54,8 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
      *通过专家Id集合查询专家
      * @param qyZjIdList 专家Id集合
      * @param page 当前页
-     *  @param size 每页大小
-     * @mbg.generated 2019-07-22
+     * @param size 每页大小
+     * @date 2019-07-22
      * @return List<OrgZjUserBean>
      */
     @Override

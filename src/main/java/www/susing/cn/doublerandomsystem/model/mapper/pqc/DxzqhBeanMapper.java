@@ -5,6 +5,14 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.DxzqhBean;
 
 import java.util.List;
 
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
+
+
 @Mapper
 public interface DxzqhBeanMapper {
     int deleteByPrimaryKey(String id);

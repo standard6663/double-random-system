@@ -7,6 +7,12 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 
 import java.util.List;
 
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 public interface IQyEntInfoService {
     /**
      *通过行政Id查询行政Id下的所有企业

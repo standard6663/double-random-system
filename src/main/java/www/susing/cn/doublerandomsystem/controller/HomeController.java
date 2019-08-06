@@ -497,7 +497,6 @@ public class HomeController {
                 });
                 data.put("jsonArray",jsonArray);
                 List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(zjIdList);
-                List <OrgZjUserFzBean> orgZjUserBeans =new ArrayList<>();
                 orgZjUserBeanList.forEach(orgZjUserBean -> {
                     JSONObject data3 = new JSONObject();
                     data3.put("id",orgZjUserBean.getId());

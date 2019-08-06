@@ -5,6 +5,12 @@ import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
 
 import java.util.List;
 
+/**
+ * describe:
+ *
+ * @author zbw
+ * @date 2019/07/25
+ */
 public interface IJgLaboraInfoService {
 
     /**
@@ -28,7 +34,7 @@ public interface IJgLaboraInfoService {
      *查询所有的行业分类
      * @param xzqhIdList 行政企划Id集合
      * @param hyflIdList 机构Id集合
-     *  2019-07-29
+     *  @date 2019-07-29
      *  @return List<JgLaboraInfoBean>
      */
     List<JgLaboraInfoBean> selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList(List<String> xzqhIdList, List<String> hyflIdList);
