@@ -18,7 +18,7 @@ public class DxzqhJyjcServiceImpl implements IDxzqhJyjcService {
     /**
      * 通过行政区划ID查询行政区划的名称和ID
      *@param xzqhId 行政区划的ID
-     * 2019-07-29
+     * @date 2019-07-29
      * @return  List<DxzqhJyjcBean>
      */
     @Override

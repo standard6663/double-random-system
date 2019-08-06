@@ -44,4 +44,14 @@ public interface OrgZjUserJyjcBeanMapper {
      *  @return List<JgLaboraInfoBean>
      */
     List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdList(@Param("zjIdList") List<String> zjIdList);
+
+    /**
+     *通过检验检测机构Id集合查询检验检测机构
+     * @param jgZjIdList 行政企划Id集合
+     * @param size 每页大小
+     * @param page 当前页
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
+    List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(@Param("jgZjIdList") List<String> jgZjIdList, @Param("page") Integer page,@Param("size") Integer size);
 }

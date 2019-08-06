@@ -14,7 +14,7 @@ public interface IRandomResultsService {
      *  企业随机结果插入数据到数据库
      * @param taskId 任务ID
      * @param qyEntInfoBeanSjList 企业集合
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      */
     void insertQyEntInfoBean(List<QyEntInfoBean> qyEntInfoBeanSjList,String taskId);
 
@@ -22,7 +22,7 @@ public interface IRandomResultsService {
      *专家随机结果插入数据到数据库
      * @param taskId 任务ID
      * @param orgZjSjUserBeanList 专家集合
-     * @mbg.generated 2019-07-22
+     * @date 2019-07-22
      */
     void insertOrgZjUserBean(List<OrgZjUserBean> orgZjSjUserBeanList, String taskId);
 
@@ -30,8 +30,8 @@ public interface IRandomResultsService {
      *通过任务Id查询结果数据
      * @param taskId 任务ID
      * @param
-     * @mbg.generated 2019-07-22
-     * @return List
+     * @date 2019-07-22
+     * @return List<RandomResultsBean>
      */
     List<RandomResultsBean> selectByTaskId(String taskId);
 
@@ -39,7 +39,7 @@ public interface IRandomResultsService {
      *检验检测机构随机结果插入数据到数据库
      * @param taskId 任务ID
      * @param jgLaboraInfoBeanList 检验检测机构随机结果
-     * @mbg.generated 2019-07-22
+     * @date  2019-07-22
      *
      */
     void insertjgLaboraInfoBeanList(List<JgLaboraInfoBean> jgLaboraInfoBeanList, String taskId);

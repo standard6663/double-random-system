@@ -5,6 +5,7 @@ import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
@@ -14,10 +15,8 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import www.susing.cn.doublerandomsystem.service.*;
 import www.susing.cn.doublerandomsystem.util.DateUtil;
-import www.susing.cn.doublerandomsystem.util.PageInfo;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 import www.susing.cn.doublerandomsystem.util.StringUtil;
-
 import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.Date;
@@ -55,7 +54,7 @@ public class SearchController {
      *@param  createDate 创建时间
      * @date 2019-7-31
      */
-    @RequestMapping("selectTaskInfo")
+    @RequestMapping("/selectTaskInfo")
     @ResponseBody
     private Object selectTaskInfo(String taskType, String taskName, String  createDate){
         ResultBean<JSONObject> result = new ResultBean<>();
@@ -88,11 +87,10 @@ public class SearchController {
      */
         @RequestMapping("/selectQyOrZjByTaskIdAndType")
     @ResponseBody
-    private Object selectQyOrZjByTaskIdAndType(String taskId, String type, PageInfo pageInfo){
+    private Object selectQyOrZjByTaskIdAndType(String taskId, String type, @RequestParam(value = "page", required = false, defaultValue = "1")Integer page ,@RequestParam(value = "size", required = false,defaultValue = "10") Integer size){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        data.put("pageSize",pageInfo.getPageSize());
-        data.put("pageNumber",pageInfo.getPageNumber());
+
         TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
         List<RandomResultsBean> randomResultsBeanList= iRandomResultsService.selectByTaskId(taskId);
         List<String> qyIdList=new ArrayList<>();
@@ -112,12 +110,10 @@ public class SearchController {
                 if(randomResultsBean.getType()==(short)4){
                     jgZjIdList.add(randomResultsBean.getRelateId()); } });
 
-
         if("1".equals(type)){
             JSONArray jsonArray=new JSONArray();
             if(taskInfoBean.getTaskType()==(short)1){
-                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListOne(qyIdList);
-                data.put("total",qyEntInfoBeanList.size());
+                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListFy(qyIdList,page,size);
                 if(qyEntInfoBeanList!=null){
                     qyEntInfoBeanList.forEach(qyEntInfoBean -> {
                         JSONObject data2 = new JSONObject();
@@ -131,8 +127,8 @@ public class SearchController {
                 }
                      }
             if(taskInfoBean.getTaskType()==(short)3) {
-                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
-                data.put("total",jgLaboraInfoBeanList.size());
+                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdListFy(jgIdList,page,size);
+
                 if(jgLaboraInfoBeanList!=null){
                     jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
                         JSONObject data2 = new JSONObject();
@@ -146,8 +142,8 @@ public class SearchController {
         if("2".equals(type)){
             JSONArray jsonArray=new JSONArray();
             if(taskInfoBean.getTaskType()==(short)1){
-                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
-                data.put("total",orgZjUserBeanList.size());
+                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdListFy(qyZjIdList,page,size);
+
                 if(orgZjUserBeanList!=null){
                     orgZjUserBeanList.forEach(orgZjUserBean -> {
                         JSONObject data2 = new JSONObject();
@@ -158,8 +154,8 @@ public class SearchController {
                         jsonArray.add(data2);
                     }); data.put("jsonArray",jsonArray); } }
             if(taskInfoBean.getTaskType()==(short)3) {
-                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
-                data.put("total",orgZjUserJyjcBeanList.size());
+                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList,page,size);
+
                 if(orgZjUserJyjcBeanList!=null){
                     orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
                         JSONObject data2 = new JSONObject();
@@ -170,8 +166,5 @@ public class SearchController {
                         jsonArray.add(data2);
                     });data.put("jsonArray",jsonArray);
                 }
-                 } }
-        return result.success(data, "查询成功");
-    }
-
-}
+                } }
+        return result.success(data, "查询成功"); }}

@@ -1,6 +1,5 @@
 package www.susing.cn.doublerandomsystem.service.impl;
 import org.springframework.stereotype.Service;
-
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.TaskInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.ITaskInfoService;
@@ -17,7 +16,7 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
 
     /**
      * 插入过滤条件到任务表
-     * @mbg.generated 2019-07-23
+     * @date  2019-07-23
      * @return String 任务Id
      */
     @Override
@@ -35,7 +34,7 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
     /**
      *  通过任务Id查询实体
      *@param id 任务Id
-     * @mbg.generated 2019-07-23
+     * @date 2019-07-23
      * @return TaskInfoBean 实体
      */
     @Override
@@ -69,8 +68,16 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         return taskInfoBeanMapper.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(taskType,taskName,createDate);
     }
 
-
-
+    /**
+     * 通过Ip查询任务
+     * @param ipAddress
+     * @date 2019-8-2
+     * @return  TaskInfoBean
+     */
+    @Override
+    public TaskInfoBean selectByIpAddress(String ipAddress) {
+        return taskInfoBeanMapper.selectByIpAddress(ipAddress);
+    }
 
 
 }

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.hbdrs.ExpertInfoBeanMapper">
+  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean">
+    <id column="EXPERT_ID" jdbcType="VARCHAR" property="expertId" />
+    <result column="OLD_EXPERT_ID" jdbcType="VARCHAR" property="oldExpertId" />
+    <result column="EXPERT_NAME" jdbcType="VARCHAR" property="expertName" />
+    <result column="EXPERT_UNITNAME" jdbcType="VARCHAR" property="expertUnitname" />
+    <result column="EXPERT_TYPE" jdbcType="VARCHAR" property="expertType" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="USAGE_STATE" jdbcType="DECIMAL" property="usageState" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    EXPERT_ID, OLD_EXPERT_ID, EXPERT_NAME, EXPERT_UNITNAME, EXPERT_TYPE, TASK_ID, CREATE_DATE, 
+    USAGE_STATE
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from EXPERT_INFO
+    where EXPERT_ID = #{expertId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from EXPERT_INFO
+    where EXPERT_ID = #{expertId,jdbcType=VARCHAR}
+  </delete>
+
+  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean">
+    <selectKey keyProperty="expertId" order="BEFORE" resultType="java.lang.String">
+      SELECT SYS_GUID() FROM DUAL
+    </selectKey>
+    insert into EXPERT_INFO (EXPERT_ID, OLD_EXPERT_ID, EXPERT_NAME, 
+      EXPERT_UNITNAME, EXPERT_TYPE, TASK_ID, 
+      CREATE_DATE, USAGE_STATE)
+    values (#{expertId,jdbcType=VARCHAR}, #{oldExpertId,jdbcType=VARCHAR}, #{expertName,jdbcType=VARCHAR}, 
+      #{expertUnitname,jdbcType=VARCHAR}, #{expertType,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, 
+      #{createDate,jdbcType=TIMESTAMP}, #{usageState,jdbcType=DECIMAL})
+  </insert>
+  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean">
+    <selectKey keyProperty="expertId" order="BEFORE" resultType="java.lang.String">
+      SELECT SYS_GUID() FROM DUAL
+    </selectKey>
+    insert into EXPERT_INFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      EXPERT_ID,
+      <if test="oldExpertId != null">
+        OLD_EXPERT_ID,
+      </if>
+      <if test="expertName != null">
+        EXPERT_NAME,
+      </if>
+      <if test="expertUnitname != null">
+        EXPERT_UNITNAME,
+      </if>
+      <if test="expertType != null">
+        EXPERT_TYPE,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="usageState != null">
+        USAGE_STATE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      #{expertId,jdbcType=VARCHAR},
+      <if test="oldExpertId != null">
+        #{oldExpertId,jdbcType=VARCHAR},
+      </if>
+      <if test="expertName != null">
+        #{expertName,jdbcType=VARCHAR},
+      </if>
+      <if test="expertUnitname != null">
+        #{expertUnitname,jdbcType=VARCHAR},
+      </if>
+      <if test="expertType != null">
+        #{expertType,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="usageState != null">
+        #{usageState,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean">
+    update EXPERT_INFO
+    <set>
+      <if test="oldExpertId != null">
+        OLD_EXPERT_ID = #{oldExpertId,jdbcType=VARCHAR},
+      </if>
+      <if test="expertName != null">
+        EXPERT_NAME = #{expertName,jdbcType=VARCHAR},
+      </if>
+      <if test="expertUnitname != null">
+        EXPERT_UNITNAME = #{expertUnitname,jdbcType=VARCHAR},
+      </if>
+      <if test="expertType != null">
+        EXPERT_TYPE = #{expertType,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        TASK_ID = #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="usageState != null">
+        USAGE_STATE = #{usageState,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where EXPERT_ID = #{expertId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean">
+    update EXPERT_INFO
+    set OLD_EXPERT_ID = #{oldExpertId,jdbcType=VARCHAR},
+      EXPERT_NAME = #{expertName,jdbcType=VARCHAR},
+      EXPERT_UNITNAME = #{expertUnitname,jdbcType=VARCHAR},
+      EXPERT_TYPE = #{expertType,jdbcType=VARCHAR},
+      TASK_ID = #{taskId,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      USAGE_STATE = #{usageState,jdbcType=DECIMAL}
+    where EXPERT_ID = #{expertId,jdbcType=VARCHAR}
+  </update>
+</mapper>

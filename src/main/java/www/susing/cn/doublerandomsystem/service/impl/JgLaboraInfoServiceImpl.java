@@ -18,7 +18,7 @@ public class JgLaboraInfoServiceImpl implements IJgLaboraInfoService {
      *通过行政Id查询行政Id下的所有检验检测机构
      * @param xzqhDm  行政ID
      * 2019-07-20
-     * @return int
+     * @return Integer
      */
     @Override
     public Integer selectCountOrderByXzqhId(String xzqhDm) {
@@ -30,7 +30,7 @@ public class JgLaboraInfoServiceImpl implements IJgLaboraInfoService {
      * @param xzqhList 行政企划Id集合
      * @param hyflDm 行业分类
      *  2019-07-29
-     *  @return Integer
+     *  @return int
      */
     @Override
     public int selectByXzqhIdListAndHyflDm(List<String> xzqhList, String hyflDm) {
@@ -70,5 +70,18 @@ public class JgLaboraInfoServiceImpl implements IJgLaboraInfoService {
     @Override
     public List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdList(List<String> jgIdList) {
         return jgLaboraInfoBeanMapper.selectJgLaboraInfoBeanByjgIdList(jgIdList);
+    }
+
+    /**
+     *通过检验检测机构Id集合查询检验检测机构
+     * @param jgIdList 行政企划Id集合
+     * @param  page 当前页
+     * @param  size 每页大小
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
+    @Override
+    public List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(List<String> jgIdList,Integer page,Integer size) {
+        return jgLaboraInfoBeanMapper.selectJgLaboraInfoBeanByjgIdListFy(jgIdList,page,size);
     }
 }

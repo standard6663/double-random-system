@@ -30,4 +30,12 @@ public interface TaskInfoBeanMapper {
      * @return List<TaskInfoBean>
      */
     List<TaskInfoBean> selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(@Param("taskType") short taskType, @Param("taskName") String taskName, @Param("createDate") Date createDate);
+
+    /**
+     * 通过Ip查询任务
+     * @param ipAddress
+     * @date 2019-8-2
+     * @return  TaskInfoBean
+     */
+    TaskInfoBean selectByIpAddress(String ipAddress);
 }

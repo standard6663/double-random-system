@@ -13,6 +13,8 @@ public class TaskInfoBean {
 
     private Short usageState;
 
+    private String ipAddress;
+
     public String getTaskId() {
         return taskId;
     }
@@ -52,4 +54,8 @@ public class TaskInfoBean {
     public void setUsageState(Short usageState) {
         this.usageState = usageState;
     }
+
+    public String getIpAddress() { return ipAddress; }
+
+    public void setIpAddress(String ipAddress) { this.ipAddress = ipAddress; }
 }

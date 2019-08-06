@@ -22,8 +22,8 @@ public class ProTypeInfoServiceImpl implements IProTypeInfoService {
     }
     /**
      *查询所有工业产品证书分类
-     * @mbg.generated 2019-07-20
-     * @return List 查询工业产品分类
+     * @date 2019-07-20
+     * @return List<ProTypeInfoBean>
      */
     @Override
     public List<ProTypeInfoBean> selectAll() {

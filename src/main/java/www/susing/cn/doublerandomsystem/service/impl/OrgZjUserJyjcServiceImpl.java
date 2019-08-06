@@ -47,4 +47,17 @@ public class OrgZjUserJyjcServiceImpl implements IOrgZjUserJyjcService {
     public List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdList(List<String> zjIdList) {
         return orgZjUserJyjcBeanMapper.selectOrgZjUserJyjcBeanByzjIdList(zjIdList);
     }
+
+    /**
+     *通过检验检测机构Id集合查询检验检测机构
+     * @param jgZjIdList 行政企划Id集合
+     * @param size 每页大小
+     * @param page 当前页
+     *  2019-07-29
+     *  @return List<JgLaboraInfoBean>
+     */
+    @Override
+    public List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(List<String> jgZjIdList, Integer page, Integer size) {
+        return orgZjUserJyjcBeanMapper.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList,page,size);
+    }
 }

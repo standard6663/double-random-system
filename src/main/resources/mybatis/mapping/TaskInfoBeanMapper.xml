@@ -7,9 +7,10 @@
     <result column="TASK_TYPE" jdbcType="DECIMAL" property="taskType" />
     <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
     <result column="USAGE_STATE" jdbcType="DECIMAL" property="usageState" />
+    <result column="IP_ADDRESS" jdbcType="DECIMAL" property="ipAddress" />
   </resultMap>
   <sql id="Base_Column_List">
-    TASK_ID, TASK_NAME, TASK_TYPE, CREATE_DATE, USAGE_STATE
+    TASK_ID, TASK_NAME, TASK_TYPE, CREATE_DATE, USAGE_STATE , IP_ADDRESS
   </sql>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
     delete from TASK_INFO
@@ -19,7 +20,7 @@
     insert into TASK_INFO (TASK_ID, TASK_NAME, TASK_TYPE, 
       CREATE_DATE, USAGE_STATE)
     values (#{taskId,jdbcType=VARCHAR}, #{taskName,jdbcType=VARCHAR}, #{taskType,jdbcType=DECIMAL}, 
-      #{createDate,jdbcType=TIMESTAMP}, #{usageState,jdbcType=DECIMAL})
+      #{createDate,jdbcType=TIMESTAMP},#{ipAddress,jdbcType=VARCHAR}, #{usageState,jdbcType=DECIMAL})
   </insert>
   <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean">
     insert into TASK_INFO
@@ -39,6 +40,9 @@
       <if test="usageState != null">
         USAGE_STATE,
       </if>
+      <if test="ipAddress != null">
+        IP_ADDRESS,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
       <if test="taskId != null">
@@ -55,6 +59,9 @@
       </if>
       <if test="usageState != null">
         #{usageState,jdbcType=DECIMAL},
+      </if>
+      <if test="ipAddress != null">
+        IP_ADDRESS,
       </if>
     </trim>
   </insert>
@@ -73,6 +80,9 @@
       <if test="usageState != null">
         USAGE_STATE = #{usageState,jdbcType=DECIMAL},
       </if>
+      <if test="ipAddress != null">
+        IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL},
+      </if>
     </set>
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </update>
@@ -82,6 +92,7 @@
       TASK_TYPE = #{taskType,jdbcType=DECIMAL},
       CREATE_DATE = #{createDate,jdbcType=DATE},
       USAGE_STATE = #{usageState,jdbcType=DECIMAL}
+      IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL}
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </update>
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
@@ -104,6 +115,8 @@
       AND  CREATE_DATE like  #{createDate,jdbcType=DATE}
     </if>
     </where>
-
+  </select>
+  <select id="selectByIpAddress" parameterType="java.lang.String" resultMap="BaseResultMap">
+    SELECT TASK_ID FROM TASK_INFO WHERE IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL}
   </select>
 </mapper>

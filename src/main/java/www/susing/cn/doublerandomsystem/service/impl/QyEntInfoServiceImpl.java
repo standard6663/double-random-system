@@ -21,7 +21,7 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
      *通过行政Id查询行政Id下的所有企业
      * @param xzqhId  行政ID
      * @mbg.generated 2019-07-20
-     * @return int
+     * @return Integer
      */
     @Override
     public Integer selectCountOrderByXzqhId(String xzqhId) {
@@ -32,7 +32,7 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
      *  注：市级查询总数包含区县的数量
      *  @param proTypeInfoBeanId 工业生产许可证分类ID
      *  @param xzquIdList 行政区划集合
-     * @return int 查询的数量
+     * @return Integer 查询的数量
      */
     @Override
     public Integer selectByXzqhIdListAndProTypeInfoBeanId(List<String> xzquIdList, String proTypeInfoBeanId) {
@@ -44,7 +44,7 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
      *  注：市级查询总数包含区县的数量
      *  @param  xzquIdList 行政区划集合
      *  @param  proTypeInfoBeanIdList 工业生产许可证分类ID
-     * @return List 查询企业
+     * @return List<QyEntInfoBean>
      */
     @Override
     public List<QyEntInfoBean> selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(List<String> xzquIdList, List<String> proTypeInfoBeanIdList) {
@@ -55,7 +55,7 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
      *  @param xzqhIdList 行政区划集合Id
      *  @param  protypeIdList 分类Id集合
      *  @param  count 数量
-     * @return List 企业集合
+     * @return List<QyEntInfoBean>
      */
     @Override
     public List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList,  int count) {
@@ -65,8 +65,8 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
     /**
      *通过企业Id集合查询企业
      * @param qyIdList 任务ID
-     * @mbg.generated 2019-07-22
-     * @return List
+     * @date  2019-07-22
+     * @return List<QyEntInfoBean>
      */
     @Override
     public List<QyEntInfoBean> selectQyEntInfoByqyIdList(List<String> qyIdList) {
@@ -76,12 +76,14 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
     /**
      *通过企业Id集合查询企业
      * @param qyIdList 任务ID
-     * @mbg.generated 2019-07-22
-     * @return List
+     * @param  page 当前页
+     * @param  size 每页大小
+     * @date  2019-07-22
+     * @return  List<QyEntInfoBean>
      */
     @Override
-    public List<QyEntInfoBean> selectQyEntInfoByqyIdListOne(List<String> qyIdList) {
-        return qyEntInfoBeanMapper.selectQyEntInfoByqyIdListOne(qyIdList);
+    public List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(List<String> qyIdList,Integer page,Integer size) {
+        return qyEntInfoBeanMapper.selectQyEntInfoByqyIdListFy(qyIdList,page,size);
     }
 
 }

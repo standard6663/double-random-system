@@ -9,7 +9,7 @@ public interface IHyflService {
 
     /**
      *查询所有的行业分类
-     *  2019-07-29
+     * @date  2019-07-29
      *  @return List<HyflBean>
      */
     List<HyflBean> selectAll();
@@ -17,8 +17,8 @@ public interface IHyflService {
      *通过Id查行业分类
      *  2019-07-29 HyflId
      *  @param  hyflId
-     *  @return List<HyflBean>
-     * @return HyflBean
+     *  @return HyflBean
+     *
      */
     HyflBean selectById(String hyflId);
 }
