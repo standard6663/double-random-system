@@ -47,9 +47,9 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         TaskInfoBean taskInfoBean=new TaskInfoBean();
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setTaskName("检验检测机构资质认定飞行检查"+ DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
-        taskInfoBean.setTaskType((short)1);
+        taskInfoBean.setTaskType((short)3);
         taskInfoBean.setCreateDate(new Date());
-        taskInfoBean.setUsageState((short)2);
+        taskInfoBean.setUsageState((short)1);
         taskInfoBeanMapper.insert(taskInfoBean);
         return taskInfoBean.getTaskId();
 
