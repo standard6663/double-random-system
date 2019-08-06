@@ -411,7 +411,6 @@ public class HomeController {
         iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
 
         ResultBean<JSONObject> result = new ResultBean<>();
-        JSONObject data = new JSONObject();
         if(count1==null|| "".equals(count1)){
             count1=1; }else {
             count1=count1+1;

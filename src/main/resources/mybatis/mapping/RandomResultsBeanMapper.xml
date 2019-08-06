@@ -107,7 +107,7 @@
     SELECT * from RANDOM_RESULTS where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </select>
   
-  <select id="selectRRandomResultsBytaskInfoIdList" resultMap="BaseResultMap" >
+  <select id="selectRandomResultsBytaskInfoIdList" resultMap="BaseResultMap" >
     SELECT * FROM RANDOM_RESULTS
     <where>
 

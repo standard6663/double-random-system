@@ -132,8 +132,8 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
      * @return  List<RandomResultsBean>
      */
     @Override
-    public List<RandomResultsBean> selectRRandomResultsBytaskInfoIdList(List<String> taskInfoIdList) {
-        return randomResultsBeanMapper.selectRRandomResultsBytaskInfoIdList(taskInfoIdList);
+    public List<RandomResultsBean> selectRandomResultsBytaskInfoIdList(List<String> taskInfoIdList) {
+        return randomResultsBeanMapper.selectRandomResultsBytaskInfoIdList(taskInfoIdList);
     }
 
     /**

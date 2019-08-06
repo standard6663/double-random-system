@@ -39,7 +39,7 @@ public interface RandomResultsBeanMapper {
      *  @date 2019-07-22
      * @return List<RandomResultsBean>
      */
-    List<RandomResultsBean> selectRRandomResultsBytaskInfoIdList(@Param("taskInfoIdList") List<String> taskInfoIdList);
+    List<RandomResultsBean> selectRandomResultsBytaskInfoIdList(@Param("taskInfoIdList") List<String> taskInfoIdList);
 
 
 

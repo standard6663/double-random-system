@@ -22,8 +22,6 @@ public interface IExpertInfoServcie {
     int insertSelective(ExpertInfoBean record);
 
 
-
-
     ExpertInfoBean selectByPrimaryKey(String expertId);
 
 
