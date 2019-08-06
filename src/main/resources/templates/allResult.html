@@ -286,7 +286,7 @@
                     laypage.render({
                         elem: 'qyPage-'+taskId,
                         theme: '#508ee5',
-                        count:data.data.total,
+                        count:data.data.jsonArray.length,
                         curr:1,
                         limit:size,
                         layout: ['count', 'prev', 'page', 'next'],
@@ -321,7 +321,7 @@
                     laypage.render({
                         elem: 'zjPage-'+taskId,
                         theme: '#508ee5',
-                        count:data.data.total,
+                        count:data.data.jsonArray.length,
                         curr:1,
                         limit:size,
                         layout: ['count', 'prev', 'page', 'next'],
@@ -347,7 +347,8 @@
     function addCont(type,data,taskId) {
         if(type==1){
             var qyList = data.data.jsonArray;
-            for(var i=0;i<qyList.length;i++){
+            // for(var i=0;i<qyList.length;i++){
+            for(var i=0;i<10;i++){
                 var qyCont = "";
                 qyCont += "<tr style=\"background: white;\">";
                 qyCont += "<td align=\"left\" class=\"pl10 info\" height=\"35\">"+(qyList[i].dwmc==null?"":qyList[i].dwmc)+"</td>";
@@ -358,7 +359,8 @@
             }
         }else if(type==2){
             var zjList = data.data.jsonArray;
-            for(var i=0;i<zjList.length;i++){
+            // for(var i=0;i<zjList.length;i++){
+            for(var i=0;i<10;i++){
                 var zjCont = "";
                 zjCont += "<tr style=\"background: white;\">";
                 zjCont += "<td align=\"left\" class=\"pl10 info\" height=\"35\">"+(zjList[i].zjName==null?"":zjList[i].zjName)+"</td>";

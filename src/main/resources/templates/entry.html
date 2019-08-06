@@ -507,7 +507,7 @@
                 $.ajax({
                     url: "HomeController/saveFilter",
                     type:"post",
-                    data:{taskId:taskId,filter:JSON.stringify(filter)},
+                    data:{taskId:taskId,type:taskType,filter:JSON.stringify(filter)},
                     success: function (data) {
                         if(data.code==200){
                             window.location.href="randomConditionSetting?taskId="+data.data.taskInfoId+"&taskType="+taskType;
