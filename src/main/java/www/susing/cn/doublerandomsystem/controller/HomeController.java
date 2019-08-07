@@ -51,6 +51,9 @@ public class HomeController {
     private  IOrgZjUserService iOrgZjUserService;
     @Resource
     private  IRandomResultsService iRandomResultsService;
+    private  final  static String One ="1"; //获证企业类型参数
+
+    private  final  static String Three="3";//检验检测类型参数
 
     /**
      * 根据类型跳转首页查询行政区划名称和Id
@@ -64,7 +67,7 @@ public class HomeController {
         JSONObject data = new JSONObject();
         JSONArray jsonArray = new JSONArray();
         switch (type) {
-            case "1":
+            case One :
                 List<DxzqhBean> dxzqhBeans = iDxzqhService.selectByXzquhId("420000");
                 dxzqhBeans.forEach(dxzqhBean -> {
                     JSONObject data2 = new JSONObject();
@@ -74,7 +77,7 @@ public class HomeController {
                     jsonArray.add(data2);
                 });
                 break;
-            case "3":
+            case Three:
                 List<DxzqhJyjcBean> dxzqhJyjcBeanList = iDxzqhJyjcService.selectByXzquhId("420000");
                 dxzqhJyjcBeanList.forEach(dxzqhJyjcBean -> {
                     JSONObject data2 = new JSONObject();
@@ -104,7 +107,7 @@ public class HomeController {
         JSONObject data = new JSONObject();
         JSONArray jsonArray = new JSONArray();
         switch (type) {
-            case "1":
+            case One:
                 List<ProTypeInfoBean> proTypeInfoBeans = iProTypeInfoService.selectAll();
                 proTypeInfoBeans.forEach(proTypeInfoBean -> {
                     JSONObject data2 = new JSONObject();
@@ -115,7 +118,7 @@ public class HomeController {
                 });
 
                 break;
-            case "3":
+            case Three:
                 List<HyflBean> hyflBeanList=iHyflService.selectAll();
                 hyflBeanList.forEach(hyflBean -> {
                     JSONObject data2 = new JSONObject();
@@ -145,7 +148,7 @@ public class HomeController {
         JSONObject data = new JSONObject();
 
         switch (type) {
-            case "1":
+            case One:
                 List<DxzqhBean> dxzqhBeanList = iDxzqhService.selectByXzquhId("420000");
                 dxzqhBeanList.forEach(dxzqhBean -> {
                     Integer count = iQyEntInfoService.selectCountOrderByXzqhId(dxzqhBean.getId());
@@ -153,7 +156,7 @@ public class HomeController {
                 });
 
                 break;
-            case "3":
+            case Three:
                 List<DxzqhJyjcBean> dxzqhJyjcBeanList = iDxzqhJyjcService.selectByXzquhId("420000");
                 dxzqhJyjcBeanList.forEach(dxzqhJyjcBean -> {
                     Integer count = iJgLaboraInfoService.selectCountOrderByXzqhId(dxzqhJyjcBean.getXzqhDm());
@@ -177,7 +180,7 @@ public class HomeController {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         switch (type) {
-            case "1":
+            case One:
                 List<ProTypeInfoBean> proTypeInfoBeans = iProTypeInfoService.selectAll();
                 if(xzqhList!=null){
                     proTypeInfoBeans.forEach(proTypeInfoBean -> {
@@ -193,7 +196,7 @@ public class HomeController {
 
 
                 break;
-            case "3":
+            case Three:
                 List<HyflBean> hyflBeans = iHyflService.selectAll();
                 if(xzqhList!=null){
                     hyflBeans.forEach(hyflBean -> {
@@ -231,7 +234,7 @@ public class HomeController {
         ResultBean<Object> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         switch (type) {
-            case "1":
+            case One:
                 if(StringUtil.isEmpty(taskId)){
                     String taskInfoId = iTaskInfoService.insert();
                     iFilterConditionService.insert(filterConditionBeans,taskInfoId);
@@ -246,7 +249,7 @@ public class HomeController {
 
 
                 break;
-            case "3":
+            case Three:
                 if(StringUtil.isEmpty(taskId)){
                     String taskInfoId = iTaskInfoService.insertJyjc();
                     iFilterConditionService.insert(filterConditionBeans,taskInfoId);
@@ -283,7 +286,7 @@ public class HomeController {
         List <String> xzqhIdList=new ArrayList<>();
 
         switch (type) {
-            case "1":
+            case One:
                 List <String> protypeIdList=new ArrayList<>();
                 filterConditionBeanList.forEach(filterConditionBean -> {
                     if(filterConditionBean.getType()==((short)1)){
@@ -305,7 +308,7 @@ public class HomeController {
                 data.put("jsonArray",jsonArray);
                 data.put("listSize",qyEntInfoBeans.size());
                 break;
-            case "3" :
+            case Three :
                 List<String> hyflIdList = new ArrayList<>();
                 filterConditionBeanList.forEach(filterConditionBean -> {
                     if (filterConditionBean.getType() == ((short) 1)) {
@@ -348,7 +351,7 @@ public class HomeController {
         JSONArray jsonArray=new JSONArray();
         List<FilterConditionBean> filterConditionBeanList  =iFilterConditionService.selectByTaskId(taskId);
         switch (type) {
-            case "1":
+            case One:
                 List <String> protypeIdList=new ArrayList<>();
 
                 filterConditionBeanList.forEach(filterConditionBean -> {
@@ -370,7 +373,7 @@ public class HomeController {
                 data.put("listSize",orgZjUserBeans.size());
 
                 break;
-            case "3":
+            case Three:
                 List <String> hyflIdList=new ArrayList<>();
 
                 filterConditionBeanList.forEach(filterConditionBean -> {
@@ -405,24 +408,26 @@ public class HomeController {
      */
     @ResponseBody
     @RequestMapping("/insertToRandomResultsBean")
-    public Object insertToRandomResultsBean(HttpServletRequest request, @RequestParam(value = "type") String type, @RequestParam(value = "count1") Integer count1, @RequestParam(value = "count2") Integer count2 , @RequestParam(value = "taskId") String taskId) {
+    public Object insertToRandomResultsBean(HttpServletRequest request, @RequestParam(value = "type") String type, @RequestParam(value = "count1") int count1, @RequestParam(value = "count2") int count2 , @RequestParam(value = "taskId") String taskId) {
         TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
         taskInfoBean.setUsageState((short)2);
         iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
 
         ResultBean<JSONObject> result = new ResultBean<>();
-        if(count1==null|| "".equals(count1)){
-            count1=1; }else {
+        if(count1==0){
+            count1=1; }
+            else {
             count1=count1+1;
         }
-        if(count2==null|| "".equals(count2)){
-            count2=1; }else {
+        if(count2==0){
+            count2=1; }
+            else {
             count2=count2+1;
         }
         List <String> xzqhIdList=new ArrayList<>();
         List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
         switch (type) {
-            case "1":
+            case One:
                 List <String> protypeIdList=new ArrayList<>();
                 List<String> protypeIdList1= new ArrayList<>();
                 filterConditionBeanList.forEach(filterConditionBean -> {
@@ -439,7 +444,7 @@ public class HomeController {
                 List<OrgZjUserBean> orgZjSjUserBeanList=iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList,count2);
                 iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList,taskId);
                 break;
-            case "3":
+            case Three:
                 List <String> hyflIdList=new ArrayList<>();
                 filterConditionBeanList.forEach(filterConditionBean -> {
                     if(filterConditionBean.getType()==(short)1){
@@ -474,7 +479,7 @@ public class HomeController {
         JSONArray jsonArray=new JSONArray();
         JSONArray jsonArray1=new JSONArray();
         switch (type) {
-            case "1":
+            case One:
 
                 List <String> qyIdList=new ArrayList<>();
 
@@ -503,7 +508,7 @@ public class HomeController {
                 });
                 data.put("jsonArray1",jsonArray1);
                 break;
-            case "3":
+            case Three:
                 List <String> jgIdList=new ArrayList<>();
                 randomResultsBeanList.forEach(randomResultsBean -> {
                     if(randomResultsBean.getType()==(short)3){

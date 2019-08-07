@@ -52,4 +52,12 @@ public interface IEntInfoService {
      * @return List<EntInfoBean>
      */
     List<EntInfoBean> selectByEntIdList(List<String> entInfoIdList);
+
+    /**
+     * 通过任务ID和企业集合插入数据到数据库
+     *@param entInfoBeanList 企业ID集合
+     *@param taskIdByqy 任务ID
+     * @date  2019-08-05
+     */
+    void insertEntInfoBean(List<EntInfoBean> entInfoBeanList, String taskIdByqy);
 }

@@ -45,7 +45,7 @@ public class SelelctTaskInfoController {
          */
     @RequestMapping("/selectTaskInfoByIp")
     @ResponseBody
-    private Object selectTaskInfoByIp(){
+    public Object selectTaskInfoByIp(){
         String ipAddress = IpAddress.getipAddress();
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
@@ -64,7 +64,7 @@ public class SelelctTaskInfoController {
          */
     @RequestMapping("/selectZjOrQyByTaskInfoId")
     @ResponseBody
-    private Object selectZjOrQyByTaskInfoId(String taskId){
+    public Object selectZjOrQyByTaskInfoId(String taskId){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
@@ -72,8 +72,9 @@ public class SelelctTaskInfoController {
             return result.error("查询失败");
         }
         if(taskInfoBean.getTaskType()==(short)4){
-            List<EntInfoBean> entInfoBeanList=iEntInfoService.selectByTaskId(taskId);
+            List<EntInfoBean> entInfoBeanList=iEntInfoService.selectByTaskId(taskId);;
             String taskIdByqy = iTaskInfoService.insertEntInfoBean();
+            iEntInfoService.insertEntInfoBean(entInfoBeanList,taskIdByqy);
             data.put("taskId",taskIdByqy);
             data.put("list",entInfoBeanList);
             result.success(data, "查询成功");
@@ -81,6 +82,7 @@ public class SelelctTaskInfoController {
         if(taskInfoBean.getTaskType()==(short)5){
             List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByTaskId(taskId);
             String taskIdByZj=iTaskInfoService.insertExpertInfoBean();
+            iExpertInfoServcie.insertExpertInfoBean(expertInfoBeanList,taskIdByZj);
             data.put("taskId",taskIdByZj);
             data.put("list",expertInfoBeanList);
             result.success(data, "查询成功");
@@ -97,17 +99,21 @@ public class SelelctTaskInfoController {
      */
     @RequestMapping("/insertSjQyOrZj")
     @ResponseBody
-    private Object insertSjQyOrZj(String taskId,Integer count){
-        if(count==null|| "".equals(count)){
-            count=1; }else {
+    public Object insertSjQyOrZj(String taskId,int count){
+        if(count==0){
+            count=1; }
+            else {
             count=count+1;
         }
+
         ResultBean<JSONObject> result = new ResultBean<>();
 
         TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
         if (taskInfoBean==null){
             return result.error("查询失败");
         }
+        taskInfoBean.setUsageState((short)2);
+        iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
         if(taskInfoBean.getTaskType()==(short)4){
             List<EntInfoBean> entInfoBeanList=iEntInfoService.selectSjQyByTaskId(taskId,count);
             iRandomResultsService.insertEntInfoBean(entInfoBeanList,taskId);
@@ -127,7 +133,7 @@ public class SelelctTaskInfoController {
      */
         @RequestMapping("/selectSjQyOrZj")
     @ResponseBody
-    private Object selectSjQyOrZj(String taskId){
+    public Object selectSjQyOrZj(String taskId){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
             TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
@@ -156,8 +162,6 @@ public class SelelctTaskInfoController {
         }
         return result.success(data, "查询成功");
     }
-
-
 }
 
 

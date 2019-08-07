@@ -56,7 +56,7 @@ public class SearchController {
      */
     @RequestMapping("/selectTaskInfo")
     @ResponseBody
-    private Object selectTaskInfo(String taskType, String taskName, String  createDate){
+    public Object selectTaskInfo(String taskType, String taskName, String  createDate){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         data.put("taskType",taskType);
@@ -88,7 +88,7 @@ public class SearchController {
      */
         @RequestMapping("/selectQyOrZjByTaskIdAndType")
     @ResponseBody
-    private Object selectQyOrZjByTaskIdAndType(String taskId, String type, @RequestParam(value = "page", required = false, defaultValue = "1")Integer page ,@RequestParam(value = "size", required = false,defaultValue = "10") Integer size){
+    public Object selectQyOrZjByTaskIdAndType(String taskId, String type, @RequestParam(value = "page", required = false, defaultValue = "1")Integer page ,@RequestParam(value = "size", required = false,defaultValue = "10") Integer size){
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
 
