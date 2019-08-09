@@ -54,4 +54,11 @@ public interface IExpertInfoServcie {
      * @return   List<ExpertInfoBean>
      */
     List<ExpertInfoBean> selectByExpertIdList(List<String> expertInfoIdList);
+    /**
+     * 通过专家集合和任务ID插入专家
+     *@param expertInfoBeanList 专家集合
+     *@param taskIdByZj 任务ID
+     *@date  2019-08-05
+     */
+    void insertExpertInfoBean(List<ExpertInfoBean> expertInfoBeanList,String taskIdByZj);
 }

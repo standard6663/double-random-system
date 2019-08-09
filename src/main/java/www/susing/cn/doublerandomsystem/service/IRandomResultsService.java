@@ -81,4 +81,5 @@ public interface IRandomResultsService {
      *  @date 2019-08-06
      */
     void insertExpertInfoBean(List<ExpertInfoBean> expertInfoBeanList, String taskId);
+
 }

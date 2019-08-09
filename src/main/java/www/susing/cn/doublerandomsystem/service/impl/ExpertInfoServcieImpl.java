@@ -6,7 +6,9 @@ import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.ExpertInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IExpertInfoServcie;
 
 import javax.annotation.Resource;
+import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * describe:
@@ -16,6 +18,8 @@ import java.util.List;
  */
 @Service
 public class ExpertInfoServcieImpl implements IExpertInfoServcie {
+    @Resource
+    private IExpertInfoServcie iExpertInfoServcie;
     @Resource
     private ExpertInfoBeanMapper expertInfoBeanMapper;
     @Override
@@ -79,5 +83,28 @@ public class ExpertInfoServcieImpl implements IExpertInfoServcie {
     @Override
     public List<ExpertInfoBean> selectByExpertIdList(List<String> expertInfoIdList) {
         return expertInfoBeanMapper.selectByExpertIdList(expertInfoIdList);
+    }
+
+    /**
+     * 通过专家集合和任务ID插入专家
+     *@param expertInfoBeanList 专家集合
+     *@param taskIdByZj 任务ID
+     *@date  2019-08-05
+     */
+    @Override
+    public void insertExpertInfoBean(List<ExpertInfoBean> expertInfoBeanList, String taskIdByZj) {
+        expertInfoBeanList.forEach(expertInfoBean -> {
+            ExpertInfoBean newExpertInfoBean=new ExpertInfoBean();
+            newExpertInfoBean.setExpertId(UUID.randomUUID().toString());
+            newExpertInfoBean.setOldExpertId(expertInfoBean.getExpertId());
+            newExpertInfoBean.setExpertName(expertInfoBean.getExpertName());
+            newExpertInfoBean.setExpertUnitname(expertInfoBean.getExpertUnitname());
+            newExpertInfoBean.setExpertType(expertInfoBean.getExpertType());
+            newExpertInfoBean.setTaskId(taskIdByZj);
+            newExpertInfoBean.setCreateDate(new Date());
+            newExpertInfoBean.setUsageState((short)1);
+            iExpertInfoServcie.insertSelective(newExpertInfoBean);
+        });
+
     }
 }
