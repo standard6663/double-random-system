@@ -17,6 +17,7 @@ import www.susing.cn.doublerandomsystem.service.*;
 import www.susing.cn.doublerandomsystem.util.DateUtil;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 import www.susing.cn.doublerandomsystem.util.StringUtil;
+
 import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.Date;
@@ -30,7 +31,7 @@ import java.util.List;
  */
 @CrossOrigin
 @Controller
-    @RequestMapping("/SearchController")
+@RequestMapping("/SearchController")
 public class SearchController {
 
     @Resource
@@ -49,123 +50,141 @@ public class SearchController {
 
     /**
      * 通过任务时间或者任务名称或者任务类型查询任务
-     *@param taskType 任务类型
-     *@param  taskName 任务名称
-     *@param  createDate 创建时间
+     *
+     * @param taskType   任务类型
+     * @param taskName   任务名称
+     * @param createDate 创建时间
      * @date 2019-7-31
      */
     @RequestMapping("/selectTaskInfo")
     @ResponseBody
-    public Object selectTaskInfo(String taskType, String taskName, String  createDate){
+    public Object selectTaskInfo(String taskType, String taskName, String createDate) {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        data.put("taskType",taskType);
-        data.put("taskName",taskName);
-        data.put("createDate",createDate);
-        short type=0;
-        if(!StringUtil.isEmpty(taskType)){
-            type=Short.parseShort(taskType);
+        data.put("taskType", taskType);
+        data.put("taskName", taskName);
+        data.put("createDate", createDate);
+        short type = 0;
+        if (!StringUtil.isEmpty(taskType)) {
+            type = Short.parseShort(taskType);
         }
-        Date date=null;
-       Short usageState=(short)2;
-        if(!StringUtil.isEmpty(createDate)){
-        date =DateUtil.toDateFromYearMonthDayPattern(createDate);}
-        List<TaskInfoBean> taskInfoBeanList=iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(type,taskName,date,usageState);
-        JSONArray jsonArray=new JSONArray();
+        Date date = null;
+        Short usageState = (short) 2;
+        if (!StringUtil.isEmpty(createDate)) {
+            date = DateUtil.toDateFromYearMonthDayPattern(createDate);
+        }
+        List<TaskInfoBean> taskInfoBeanList = iTaskInfoService.selectTaskInfoListBytaskTypeOrtaskNameOrcreateDate(type, taskName, date, usageState);
+        JSONArray jsonArray = new JSONArray();
         taskInfoBeanList.forEach(taskInfoBean -> {
             JSONObject data2 = new JSONObject();
-            data2.put("taskId",taskInfoBean.getTaskId());
-            data2.put("taskName",taskInfoBean.getTaskName());
-            data2.put("taskType",taskInfoBean.getTaskType());
-            data2.put("createDate",DateUtil.toStringInYearMonthDayHourMinSszPattern(taskInfoBean.getCreateDate()));
+            data2.put("taskId", taskInfoBean.getTaskId());
+            data2.put("taskName", taskInfoBean.getTaskName());
+            data2.put("taskType", taskInfoBean.getTaskType());
+            data2.put("createDate", DateUtil.toStringInYearMonthDayHourMinSszPattern(taskInfoBean.getCreateDate()));
             jsonArray.add(data2);
         });
-        data.put("jsonArray",jsonArray);
-        return result.success(data, "查询成功"); }
+        data.put("jsonArray", jsonArray);
+        return result.success(data, "查询成功");
+    }
+
     /**
      * 通过任务Id和任务类型查询企业或专家
+     *
      * @date 2019-8-2
      */
-        @RequestMapping("/selectQyOrZjByTaskIdAndType")
+    @RequestMapping("/selectQyOrZjByTaskIdAndType")
     @ResponseBody
-    public Object selectQyOrZjByTaskIdAndType(String taskId, String type, @RequestParam(value = "page", required = false, defaultValue = "1")Integer page ,@RequestParam(value = "size", required = false,defaultValue = "10") Integer size){
+    public Object selectQyOrZjByTaskIdAndType(String taskId, String type, @RequestParam(value = "page", required = false, defaultValue = "1") Integer page, @RequestParam(value = "size", required = false, defaultValue = "10") Integer size) {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
 
         TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
-        List<RandomResultsBean> randomResultsBeanList= iRandomResultsService.selectByTaskId(taskId);
-        List<String> qyIdList=new ArrayList<>();
-        List<String> qyZjIdList=new ArrayList<>();
-        List<String> jgIdList=new ArrayList<>();
-        List<String> jgZjIdList=new ArrayList<>();
+        List<RandomResultsBean> randomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
+        List<String> qyIdList = new ArrayList<>();
+        List<String> qyZjIdList = new ArrayList<>();
+        List<String> jgIdList = new ArrayList<>();
+        List<String> jgZjIdList = new ArrayList<>();
         randomResultsBeanList.forEach(randomResultsBean -> {
-                    if(randomResultsBean.getType()==(short)1){
-                    qyIdList.add(randomResultsBean.getRelateId());
-                }
-                if(randomResultsBean.getType()==(short)3){
-                    jgIdList.add(randomResultsBean.getRelateId()); }
+            if (randomResultsBean.getType() == (short) 1) {
+                qyIdList.add(randomResultsBean.getRelateId());
+            }
+            if (randomResultsBean.getType() == (short) 3) {
+                jgIdList.add(randomResultsBean.getRelateId());
+            }
 
-                if(randomResultsBean.getType()==(short)2){
-                    qyZjIdList.add(randomResultsBean.getRelateId());
-                }
-                if(randomResultsBean.getType()==(short)4){
-                    jgZjIdList.add(randomResultsBean.getRelateId()); } });
+            if (randomResultsBean.getType() == (short) 2) {
+                qyZjIdList.add(randomResultsBean.getRelateId());
+            }
+            if (randomResultsBean.getType() == (short) 4) {
+                jgZjIdList.add(randomResultsBean.getRelateId());
+            }
+        });
 
-        if("1".equals(type)){
-            JSONArray jsonArray=new JSONArray();
-            if(taskInfoBean.getTaskType()==(short)1){
-                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListFy(qyIdList,page,size);
-                if(qyEntInfoBeanList!=null){
+        if ("1".equals(type)) {
+            JSONArray jsonArray = new JSONArray();
+            if (taskInfoBean.getTaskType() == (short) 1) {
+                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListFy(qyIdList, page, size);
+                if (qyEntInfoBeanList != null) {
                     qyEntInfoBeanList.forEach(qyEntInfoBean -> {
                         JSONObject data2 = new JSONObject();
-                        data2.put("id",qyEntInfoBean.getId());
-                        data2.put("dwmc",qyEntInfoBean.getDecDwmc());
-                        data2.put("dz",qyEntInfoBean.getDecJycs());
-                        data2.put("xydm",qyEntInfoBean.getDecTyshxydm());
+                        data2.put("id", qyEntInfoBean.getId());
+                        data2.put("dwmc", qyEntInfoBean.getDecDwmc());
+                        data2.put("dz", qyEntInfoBean.getDecJycs());
+                        data2.put("xydm", qyEntInfoBean.getDecTyshxydm());
                         jsonArray.add(data2);
                     });
-                    data.put("jsonArray",jsonArray);
+                    data.put("jsonArray", jsonArray);
                 }
-                     }
-            if(taskInfoBean.getTaskType()==(short)3) {
-                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdListFy(jgIdList,page,size);
+            }
+            if (taskInfoBean.getTaskType() == (short) 3) {
+                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdListFy(jgIdList, page, size);
 
-                if(jgLaboraInfoBeanList!=null){
+                if (jgLaboraInfoBeanList != null) {
                     jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
                         JSONObject data2 = new JSONObject();
-                        data2.put("id",jgLaboraInfoBean.getLiid());
-                        data2.put("dwmc",jgLaboraInfoBean.getLaboraname());
-                        data2.put("xydm",jgLaboraInfoBean.getDecTyshxydm());
-                        data2.put("dz",jgLaboraInfoBean.getLaboraaddress());
+                        data2.put("id", jgLaboraInfoBean.getLiid());
+                        data2.put("dwmc", jgLaboraInfoBean.getLaboraname());
+                        data2.put("xydm", jgLaboraInfoBean.getDecTyshxydm());
+                        data2.put("dz", jgLaboraInfoBean.getLaboraaddress());
                         jsonArray.add(data2);
-                    }); data.put("jsonArray",jsonArray);
-                } } }
-        if("2".equals(type)){
-            JSONArray jsonArray=new JSONArray();
-            if(taskInfoBean.getTaskType()==(short)1){
-                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdListFy(qyZjIdList,page,size);
+                    });
+                    data.put("jsonArray", jsonArray);
+                }
+            }
+        }
+        if ("2".equals(type)) {
+            JSONArray jsonArray = new JSONArray();
+            if (taskInfoBean.getTaskType() == (short) 1) {
+                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdListFy(qyZjIdList, page, size);
 
-                if(orgZjUserBeanList!=null){
+                if (orgZjUserBeanList != null) {
                     orgZjUserBeanList.forEach(orgZjUserBean -> {
                         JSONObject data2 = new JSONObject();
-                        data2.put("id",orgZjUserBean.getId());
-                        data2.put("zjName",orgZjUserBean.getZjName());
-                        data2.put("zjUnitname",orgZjUserBean.getZjUnitname());
-                        data2.put("zjPszyxl",orgZjUserBean.getZjPszyxl());
+                        data2.put("id", orgZjUserBean.getId());
+                        data2.put("zjName", orgZjUserBean.getZjName());
+                        data2.put("zjUnitname", orgZjUserBean.getZjUnitname());
+                        data2.put("zjPszyxl", orgZjUserBean.getZjPszyxl());
                         jsonArray.add(data2);
-                    }); data.put("jsonArray",jsonArray); } }
-            if(taskInfoBean.getTaskType()==(short)3) {
-                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList,page,size);
+                    });
+                    data.put("jsonArray", jsonArray);
+                }
+            }
+            if (taskInfoBean.getTaskType() == (short) 3) {
+                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList, page, size);
 
-                if(orgZjUserJyjcBeanList!=null){
+                if (orgZjUserJyjcBeanList != null) {
                     orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
                         JSONObject data2 = new JSONObject();
-                        data2.put("id",orgZjUserJyjcBean.getId());
-                        data2.put("zjName",orgZjUserJyjcBean.getZjName());
-                        data2.put("zjUnitname",orgZjUserJyjcBean.getZjUnitname());
-                        data2.put("zjPszyxl",orgZjUserJyjcBean.getZjZy());
+                        data2.put("id", orgZjUserJyjcBean.getId());
+                        data2.put("zjName", orgZjUserJyjcBean.getZjName());
+                        data2.put("zjUnitname", orgZjUserJyjcBean.getZjUnitname());
+                        data2.put("zjPszyxl", orgZjUserJyjcBean.getZjZy());
                         jsonArray.add(data2);
-                    });data.put("jsonArray",jsonArray);
+                    });
+                    data.put("jsonArray", jsonArray);
                 }
-                } }
-        return result.success(data, "查询成功"); }}
+            }
+        }
+        return result.success(data, "查询成功");
+    }
+}

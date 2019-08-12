@@ -24,7 +24,7 @@ public class EntInfoBean {
     /**
      * 企业地址
      */
-    private String entAddress;
+        private String entAddress;
 
     /**
      * 统一社会性用代码

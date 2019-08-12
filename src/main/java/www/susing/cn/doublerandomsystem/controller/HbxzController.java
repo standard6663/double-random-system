@@ -8,6 +8,7 @@ import javax.servlet.http.HttpServletRequest;
 
 /**
  * describe:跳转页面控制层
+ *
  * @author lyl
  */
 @Controller
@@ -18,12 +19,12 @@ public class HbxzController {
      * 默认首页
      */
     @RequestMapping("/")
-    public String index(HttpServletRequest request){
+    public String index(HttpServletRequest request) {
         String taskType = request.getParameter("taskType");
-        if(StringUtil.isEmpty(taskType)){
+        if (StringUtil.isEmpty(taskType)) {
             taskType = "1";
         }
-        request.setAttribute("taskType",taskType);
+        request.setAttribute("taskType", taskType);
         return "/entry";
     }
 
@@ -31,7 +32,7 @@ public class HbxzController {
      * 跳转数据源选择
      */
     @RequestMapping("/entry")
-    public String entry(HttpServletRequest request){
+    public String entry(HttpServletRequest request) {
         getAndSetParam(request);
         return "/entry";
     }
@@ -40,7 +41,7 @@ public class HbxzController {
      * 跳转随机条件设置
      */
     @RequestMapping("/randomConditionSetting")
-    public String randomConditionSetting(HttpServletRequest request){
+    public String randomConditionSetting(HttpServletRequest request) {
         getAndSetParam(request);
         return "/randomConditionSetting";
     }
@@ -49,7 +50,7 @@ public class HbxzController {
      * 跳转随机条件设置（公共）
      */
     @RequestMapping("/commonRandomConditionSetting")
-    public String randomConditionSetting2(HttpServletRequest request){
+    public String randomConditionSetting2(HttpServletRequest request) {
         getAndSetParam(request);
         return "/commonRandomConditionSetting";
     }
@@ -58,7 +59,7 @@ public class HbxzController {
      * 跳转随机结果
      */
     @RequestMapping("/dataRandom")
-    public String dataRandom(HttpServletRequest request){
+    public String dataRandom(HttpServletRequest request) {
         getAndSetParam(request);
         return "/dataRandom";
     }
@@ -67,18 +68,17 @@ public class HbxzController {
      * 跳转随机结果（公共）
      */
     @RequestMapping("/commonDataRandom")
-    public String dataRandom2(HttpServletRequest request){
+    public String dataRandom2(HttpServletRequest request) {
         getAndSetParam(request);
         return "/commonDataRandom";
     }
-
 
 
     /**
      * 查看所有随机结果
      */
     @RequestMapping("/allResult")
-    public String allResult(){
+    public String allResult() {
         return "/allResult";
     }
 

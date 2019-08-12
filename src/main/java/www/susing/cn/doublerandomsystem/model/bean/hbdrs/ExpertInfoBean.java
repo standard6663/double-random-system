@@ -1,5 +1,6 @@
 package www.susing.cn.doublerandomsystem.model.bean.hbdrs;
 
+import com.alibaba.excel.annotation.ExcelProperty;
 import lombok.Data;
 
 import java.util.Date;

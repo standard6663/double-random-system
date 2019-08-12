@@ -1030,7 +1030,7 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
 
   </select>
   <select id="selectJgLaboraInfoBeanByjgIdList" resultMap="BaseResultMap">
-    SELECT  * from JG_LABORA_INFO where  1=1 <if test="jgIdList!=null and  jgIdList.size>0 ">
+    SELECT  * from JG_LABORA_INFO  <where> <if test="jgIdList!=null and  jgIdList.size>0 ">
     AND
     LIID IN <foreach collection="jgIdList" index="index" item="item" open="("
                    separator="," close=")">
@@ -1038,9 +1038,11 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
     <if test="(index % 999) == 998"> NULL ) OR LIID IN (</if>#{item}
   </foreach>
   </if>
+
+  </where>
   </select>
   <select id="selectJgLaboraInfoBeanByjgIdListFy" resultMap="BaseResultMap">
-    SELECT  * from JG_LABORA_INFO where  1=1 <if test="jgIdList!=null and  jgIdList.size>0 ">
+    SELECT  * from JG_LABORA_INFO <where> <if test="jgIdList!=null and  jgIdList.size>0 ">
     AND
     LIID IN <foreach collection="jgIdList" index="index" item="item" open="("
                      separator="," close=")">
@@ -1048,5 +1050,6 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
     <if test="(index % 999) == 998"> NULL ) OR LIID IN (</if>#{item}
   </foreach>
   </if>
+  </where>
   </select>
 </mapper>

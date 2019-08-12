@@ -76,4 +76,5 @@ public interface ITaskInfoService {
      * @return String
      */
     String insertExpertInfoBean();
+
 }
