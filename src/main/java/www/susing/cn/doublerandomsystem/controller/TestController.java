@@ -1,5 +1,7 @@
 package www.susing.cn.doublerandomsystem.controller;
 
+import com.alibaba.excel.EasyExcelFactory;
+import com.alibaba.excel.metadata.Sheet;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
@@ -17,7 +19,11 @@ import www.susing.cn.doublerandomsystem.util.ResultBean;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
+
+import static org.apache.tomcat.util.file.ConfigFileLoader.getInputStream;
 
 /**
  * describe:
@@ -105,5 +111,20 @@ public class TestController {
         }
         data.put("jsonArray", jsonArray);
         return result.success(data, "查询成功");
+    }
+
+
+    @ResponseBody
+    @RequestMapping("/test001")
+    public Object test001(){
+        try {
+            InputStream inputStream = getInputStream("D:\\aa.xlsx");
+            List<Object> read = EasyExcelFactory.read(inputStream, new Sheet(1, 0));
+            System.out.print(read);
+            return read;
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return "0";
     }
 }

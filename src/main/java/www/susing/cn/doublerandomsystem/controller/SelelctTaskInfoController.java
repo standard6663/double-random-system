@@ -1,10 +1,17 @@
 package www.susing.cn.doublerandomsystem.controller;
 
+import com.alibaba.excel.ExcelReader;
+import com.alibaba.excel.context.AnalysisContext;
+import com.alibaba.excel.event.AnalysisEventListener;
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
+import org.springframework.web.multipart.commons.CommonsMultipartResolver;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
@@ -18,14 +25,11 @@ import www.susing.cn.doublerandomsystem.util.IpAddress;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
-import static org.apache.tomcat.util.file.ConfigFileLoader.getInputStream;
 
 /**
  * describe:
@@ -68,70 +72,87 @@ public class SelelctTaskInfoController {
 
 
     /**
-     * 导入到数据库
+     * 文件上传导入到数据库
      *
      * @date 2019-8-6
      */
-    public Object testExcel2003NoModel() throws Exception {
-
+    @RequestMapping("/attachmentUpload")
+    @ResponseBody
+    public Object attachmentUpload(HttpServletRequest request) {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-        InputStream inputStream = getInputStream("loan1.xls");
-        try {
-            List<List<String>> lists = EasyExcelUtil.readExcelWithStringList(inputStream, ExcelTypeEnum.XLS);
-            String type = lists.get(0).get(1);
-            if (type.equals("1")) {
-                String taskId = iTaskInfoService.insertEntInfoBean();
-                data.put("taskId", taskId);
-                for (int i = 0; i < lists.size() && i > 2; i++) {
-                    EntInfoBean entInfoBean = new EntInfoBean();
-                    String oldEntId = lists.get(i).get(0);
-                    String entName = lists.get(i).get(1);
-                    String entAddress = lists.get(i).get(2);
-                    String tyshxydm = lists.get(i).get(3);
-                    entInfoBean.setUsageState((short) 1);
-                    entInfoBean.setTaskId(taskId);
-                    entInfoBean.setTyshxydm(tyshxydm);
-                    entInfoBean.setEntAddress(entAddress);
-                    entInfoBean.setCreateDate(new Date());
-                    entInfoBean.setEntName(entName);
-                    entInfoBean.setEntId(UUID.randomUUID().toString());
-                    entInfoBean.setOldEntId(oldEntId);
-                    iEntInfoService.insertSelective(entInfoBean);
-                }
-            }
-            if (type.equals("2")) {
-                String taskId = iTaskInfoService.insertExpertInfoBean();
-                data.put("taskId", taskId);
-                for (int i = 0; i < lists.size() && i > 2; i++) {
-                    ExpertInfoBean expertInfoBean = new ExpertInfoBean();
-                    String oldExpertId = lists.get(i).get(0);
-                    String expertName = lists.get(i).get(1);
-                    String expertUnitname = lists.get(i).get(2);
-                    String expertType = lists.get(i).get(3);
-                    expertInfoBean.setCreateDate(new Date());
-                    expertInfoBean.setTaskId(taskId);
-                    expertInfoBean.setExpertType(expertType);
-                    expertInfoBean.setOldExpertId(oldExpertId);
-                    expertInfoBean.setExpertName(expertName);
-                    expertInfoBean.setUsageState((short) 1);
-                    expertInfoBean.setExpertUnitname(expertUnitname);
-                    expertInfoBean.setExpertId(UUID.randomUUID().toString());
-                    iExpertInfoServcie.insertSelective(expertInfoBean);
-                }
-            }
-        } catch (Exception e) {
+        // 1.附件上传
 
-        } finally {
-            try {
-                inputStream.close();
-            } catch (IOException e) {
-                e.printStackTrace();
+        // 2.采用阿里easyExcel解析数据
+        // 1.2013
+        // 2.2107
+        // 3.保存数据
+        try {
+            //创建一个通用的多部分解析器
+            CommonsMultipartResolver multipartResolver = new CommonsMultipartResolver(request.getSession().getServletContext());
+            //判断request是否有文件上传，即多部分请求
+            if (multipartResolver.isMultipart(request)) {
+                //转换成多部分request
+                MultipartHttpServletRequest multiRequest = (MultipartHttpServletRequest) request;
+                //获取request中的所有文件名
+                Iterator<String> iter = multiRequest.getFileNames();
+                while (iter.hasNext()) {
+                    //取得上传文件
+                    MultipartFile file = multiRequest.getFile(iter.next());
+                    //对上传文件进行处理
+                    if (!file.isEmpty()) {
+                        InputStream inputStream = file.getInputStream();
+                        List<List<String>> lists = EasyExcelUtil.readExcelWithStringList(inputStream, ExcelTypeEnum.XLS);
+                        String type = lists.get(0).get(1);
+                        if ("1".equals(type)) {
+                            String taskId = iTaskInfoService.insertEntInfoBean();
+                            data.put("taskId", taskId);
+                            for (int i = 2; i < lists.size(); i++) {
+                                EntInfoBean entInfoBean = new EntInfoBean();
+                                String oldEntId = lists.get(i).get(0);
+                                String entName = lists.get(i).get(1);
+                                String entAddress = lists.get(i).get(2);
+                                String tyshxydm = lists.get(i).get(3);
+                                entInfoBean.setUsageState((short) 1);
+                                entInfoBean.setTaskId(taskId);
+                                entInfoBean.setTyshxydm(tyshxydm);
+                                entInfoBean.setEntAddress(entAddress);
+                                entInfoBean.setCreateDate(new Date());
+                                entInfoBean.setEntName(entName);
+                                entInfoBean.setEntId(UUID.randomUUID().toString());
+                                entInfoBean.setOldEntId(oldEntId);
+                                iEntInfoService.insertSelective(entInfoBean);
+                            }
+                        }
+                        if ("2".equals(type)) {
+                            String taskId = iTaskInfoService.insertExpertInfoBean();
+                            data.put("taskId", taskId);
+                            for (int i = 2; i < lists.size(); i++) {
+                                ExpertInfoBean expertInfoBean = new ExpertInfoBean();
+                                String oldExpertId = lists.get(i).get(0);
+                                String expertName = lists.get(i).get(1);
+                                String expertUnitname = lists.get(i).get(2);
+                                String expertType = lists.get(i).get(3);
+                                expertInfoBean.setCreateDate(new Date());
+                                expertInfoBean.setTaskId(taskId);
+                                expertInfoBean.setExpertType(expertType);
+                                expertInfoBean.setOldExpertId(oldExpertId);
+                                expertInfoBean.setExpertName(expertName);
+                                expertInfoBean.setUsageState((short) 1);
+                                expertInfoBean.setExpertUnitname(expertUnitname);
+                                expertInfoBean.setExpertId(UUID.randomUUID().toString());
+                                iExpertInfoServcie.insertSelective(expertInfoBean);
+                            }
+                        }
+
+                    }
+                }
             }
+        } catch (IOException e1) {
+            e1.printStackTrace();
         }
         return result.success(data, "查询成功");
     }
-
 
     /**
      * 通过任务ID查询企业或者是专家
@@ -243,6 +264,73 @@ public class SelelctTaskInfoController {
         }
         return result.success(data, "查询成功");
     }
+
+
+    /**
+     * 文件上传导入到数据库
+     *
+     * @date 2019-8-6
+     */
+    @ResponseBody
+    @RequestMapping("/excelUtils")
+    public Object excelUtils(
+            @RequestParam("file") MultipartFile file
+    ) {
+        ResultBean<JSONObject> result = new ResultBean<>();
+        JSONObject data = new JSONObject();
+        try {
+            if (file.isEmpty()) {
+                return result.error("文件为空");
+            }
+            InputStream inputStream = file.getInputStream();
+            List<List<String>> lists = EasyExcelUtil.readExcelWithStringList(inputStream, ExcelTypeEnum.XLSX);
+            String type = lists.get(0).get(1);
+            if ("1".equals(type)) {
+                String taskId = iTaskInfoService.insertEntInfoBean();
+                data.put("taskId", taskId);
+                for (int i = 2; i < lists.size(); i++) {
+                    EntInfoBean entInfoBean = new EntInfoBean();
+                    String oldEntId = lists.get(i).get(0);
+                    String entName = lists.get(i).get(1);
+                    String entAddress = lists.get(i).get(2);
+                    String tyshxydm = lists.get(i).get(3);
+                    entInfoBean.setUsageState((short) 1);
+                    entInfoBean.setTaskId(taskId);
+                    entInfoBean.setTyshxydm(tyshxydm);
+                    entInfoBean.setEntAddress(entAddress);
+                    entInfoBean.setCreateDate(new Date());
+                    entInfoBean.setEntName(entName);
+                    entInfoBean.setEntId(UUID.randomUUID().toString());
+                    entInfoBean.setOldEntId(oldEntId);
+                    iEntInfoService.insertSelective(entInfoBean);
+                }
+            }
+            if ("2".equals(type)) {
+                String taskId = iTaskInfoService.insertExpertInfoBean();
+                data.put("taskId", taskId);
+                for (int i = 2; i < lists.size(); i++) {
+                    ExpertInfoBean expertInfoBean = new ExpertInfoBean();
+                    String oldExpertId = lists.get(i).get(0);
+                    String expertName = lists.get(i).get(1);
+                    String expertUnitname = lists.get(i).get(2);
+                    String expertType = lists.get(i).get(3);
+                    expertInfoBean.setCreateDate(new Date());
+                    expertInfoBean.setTaskId(taskId);
+                    expertInfoBean.setExpertType(expertType);
+                    expertInfoBean.setOldExpertId(oldExpertId);
+                    expertInfoBean.setExpertName(expertName);
+                    expertInfoBean.setUsageState((short) 1);
+                    expertInfoBean.setExpertUnitname(expertUnitname);
+                    expertInfoBean.setExpertId(UUID.randomUUID().toString());
+                    iExpertInfoServcie.insertSelective(expertInfoBean);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result.error("未知异常");
+    }
+
 }
 
 

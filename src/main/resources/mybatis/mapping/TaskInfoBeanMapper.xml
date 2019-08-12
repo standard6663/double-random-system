@@ -61,7 +61,7 @@
         #{usageState,jdbcType=DECIMAL},
       </if>
       <if test="ipAddress != null">
-        IP_ADDRESS,
+        #{ipAddress,jdbcType=VARCHAR},
       </if>
     </trim>
   </insert>

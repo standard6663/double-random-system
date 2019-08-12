@@ -72,6 +72,14 @@ public class HbxzController {
         getAndSetParam(request);
         return "/commonDataRandom";
     }
+    /**
+     * 跳转企业或专家（公共）
+     */
+    @RequestMapping("/dataConditionSetting")
+    public String dataConditionSetting(HttpServletRequest request) {
+        getAndSetParam(request);
+        return "/dataConditionSetting";
+    }
 
 
     /**
