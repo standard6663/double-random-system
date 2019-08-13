@@ -7,7 +7,7 @@
     <result column="TASK_TYPE" jdbcType="DECIMAL" property="taskType" />
     <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
     <result column="USAGE_STATE" jdbcType="DECIMAL" property="usageState" />
-    <result column="IP_ADDRESS" jdbcType="DECIMAL" property="ipAddress" />
+    <result column="IP_ADDRESS" jdbcType="VARCHAR" property="ipAddress" />
   </resultMap>
   <sql id="Base_Column_List">
     TASK_ID, TASK_NAME, TASK_TYPE, CREATE_DATE, USAGE_STATE , IP_ADDRESS
@@ -81,7 +81,7 @@
         USAGE_STATE = #{usageState,jdbcType=DECIMAL},
       </if>
       <if test="ipAddress != null">
-        IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL},
+        IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR},
       </if>
     </set>
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
@@ -92,7 +92,7 @@
       TASK_TYPE = #{taskType,jdbcType=DECIMAL},
       CREATE_DATE = #{createDate,jdbcType=DATE},
       USAGE_STATE = #{usageState,jdbcType=DECIMAL}
-      IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL}
+      IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR}
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </update>
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
@@ -117,13 +117,16 @@
       <if test="usageState!=null">
       AND USAGE_STATE = #{usageState,jdbcType=DECIMAL}
       </if>
+      <if test="ipAddress!=null">
+        AND IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL}
+      </if>
     </where>
   </select>
-  <select id="selectByIpAddress" parameterType="java.lang.String" resultMap="BaseResultMap">
+  <select id="selectByIpAddress"  resultMap="BaseResultMap">
 
     SELECT TASK_ID FROM TASK_INFO
     <where>
-    IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL}
+    IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR} AND  USAGE_STATE = #{usageState,jdbcType=DECIMAL}
     </where>
   </select>
 </mapper>

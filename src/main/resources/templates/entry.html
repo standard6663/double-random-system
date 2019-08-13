@@ -502,8 +502,7 @@
     // <![CDATA[
         function start() {
             if(taskType==4){
-                var ggtaskId = [[${ggtaskId}]];
-                window.location.href="dataConditionSetting?taskId=&"+ggtaskId+"&taskType='"+taskType;
+                window.location.href="dataConditionSetting?taskId="+ggtaskId+"&taskType='"+taskType;
             }else{
                 var m = 0;
                 var filter = new Array();
@@ -573,9 +572,11 @@
                 $.ajax({
                     url: "SelelctTaskInfoController/selectTaskInfoByIp",
                     type:"post",
+                    data:{taskId:ggTaskId},
                     success: function (data) {
                         if(data.data.taskInfoBeanId!=null){
                             $("#start").show();
+                            ggtaskId=data.data.taskInfoBeanId;
                         }
                     }
                 });
@@ -716,7 +717,8 @@
                 ,upload = layui.upload;
             upload.render({
                 elem: '#export'
-                ,url: 'SelelctTaskInfoController/attachmentUpload'
+                ,url: 'SelelctTaskInfoController/excelUtils'
+
                 ,accept: 'file' //普通文件
                 ,done: function(res){
                     console.log(res)

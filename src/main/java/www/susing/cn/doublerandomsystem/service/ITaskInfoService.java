@@ -54,7 +54,7 @@ public interface ITaskInfoService {
      * @date 2019-8-2
      * @return  TaskInfoBean
      */
-    TaskInfoBean selectByIpAddress(String ipAddress);
+    TaskInfoBean selectByIpAddress(String ipAddress,Short usageState);
 
     /**
      * 通过Ip查询任务

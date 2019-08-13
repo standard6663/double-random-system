@@ -85,8 +85,8 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
      * @return  TaskInfoBean
      */
     @Override
-    public TaskInfoBean selectByIpAddress(String ipAddress) {
-        return taskInfoBeanMapper.selectByIpAddress(ipAddress);
+    public TaskInfoBean selectByIpAddress(String ipAddress,Short usageState) {
+        return taskInfoBeanMapper.selectByIpAddress(ipAddress,usageState);
     }
     /**
      * 通过Ip查询任务
