@@ -144,7 +144,7 @@
         var xzqhListBean;
         var xzqhCountList;
         var taskType = "[[${taskType}]]";
-        var ggTaskId ;
+        var ggtaskId ;
         $(function() {
             $.ajax({
                 url: "SelelctTaskInfoController/selectXzqhByType",
@@ -572,12 +572,32 @@
                 $.ajax({
                     url: "SelelctTaskInfoController/selectTaskInfoByIp",
                     type:"post",
-                    data:{taskId:ggTaskId},
+                    data:{taskId:ggtaskId},
                     success: function (data) {
                         if(data.data.taskInfoBeanId!=null){
                             $("#start").show();
                             ggtaskId=data.data.taskInfoBeanId;
+                        }else {
+                            ggtaskId=null;
                         }
+                        layui.use('upload', function(){
+                            var $ = layui.jquery
+                                ,upload = layui.upload;
+                            var tempTaskId = ggtaskId===undefined||ggtaskId==='undefined'?null:ggtaskId;
+                            upload.render({
+                                elem: '#export'
+                                ,url: 'SelelctTaskInfoController/excelUtils?taskId='+tempTaskId
+                                ,accept: 'file' //普通文件
+                                ,done: function(res){
+                                    $("#start").show();
+                                    console.log(res)
+                                    // TODO:
+                                    /*tempTaskId=res.data.taskId;*/
+                                    location.reload();
+                                }
+                            });
+                            $(".file").hide();
+                        });
                     }
                 });
             }else {
@@ -710,22 +730,6 @@
                 });
             }
         }
-    </script>
-    <script >
-        layui.use('upload', function(){
-            var $ = layui.jquery
-                ,upload = layui.upload;
-            upload.render({
-                elem: '#export'
-                ,url: 'SelelctTaskInfoController/excelUtils'
-
-                ,accept: 'file' //普通文件
-                ,done: function(res){
-                    console.log(res)
-                }
-            });
-            $(".file").hide();
-        });
     </script>
 </body>
 

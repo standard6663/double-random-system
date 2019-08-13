@@ -62,7 +62,8 @@ public class SelelctTaskInfoController {
         String ipAddress = IpAddress.getipAddress();
         TaskInfoBean taskInfoBean = iTaskInfoService.selectByIpAddress(ipAddress,(short)1);
         if (taskInfoBean == null) {
-            return result.error("查询失败");
+            data.put("taskInfoBeanId",null);
+            return result.success(data, "查询失败");
         }
         data.put("taskInfoBeanId", taskInfoBean.getTaskId());
         return result.success(data, "查询成功");
@@ -84,8 +85,7 @@ public class SelelctTaskInfoController {
 
         if (taskInfoBean.getTaskType() == (short) 4) {
             List<EntInfoBean> entInfoBeanList = iEntInfoService.selectByTaskId(taskId);
-            /*String taskIdByqy = iTaskInfoService.insertEntInfoBean();
-            iEntInfoService.insertEntInfoBean(entInfoBeanList, taskIdByqy);*/
+
             data.put("taskId", taskId);
             data.put("list", entInfoBeanList);
             data.put("sizesize",entInfoBeanList.size());
@@ -93,8 +93,6 @@ public class SelelctTaskInfoController {
         }
         if (taskInfoBean.getTaskType() == (short) 5) {
             List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByTaskId(taskId);
-           /* String taskIdByZj = iTaskInfoService.insertExpertInfoBean();
-            iExpertInfoServcie.insertExpertInfoBean(expertInfoBeanList, taskIdByZj);*/
             data.put("taskId", taskId);
             data.put("list", expertInfoBeanList);
             data.put("sizesize",expertInfoBeanList.size());
@@ -189,15 +187,18 @@ public class SelelctTaskInfoController {
     @RequestMapping("/excelUtils")
     public Object excelUtils(
             @RequestParam("file") MultipartFile file
-    ,@RequestParam("taskId")String taskId) {
-        if(taskId!=null){
-            TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
-            taskInfoBean.setUsageState((short)3);
-            iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
-        }
+    ,String taskId) {
 
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
+
+        if(taskId!=null&&!"null".equals(taskId.toLowerCase())&&!"undefined".equals(taskId.toLowerCase())){
+            TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+            if (taskInfoBean!=null){
+                taskInfoBean.setUsageState((short)3);
+                iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
+            }
+        }
         try {
             if (file.isEmpty()) {
                 return result.error("文件为空");
@@ -248,7 +249,7 @@ public class SelelctTaskInfoController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return result.error("未知异常"); }
+        return result.success(data,"查询成功") ;}
 }
 
 
