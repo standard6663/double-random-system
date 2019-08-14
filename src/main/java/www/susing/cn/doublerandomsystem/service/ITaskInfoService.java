@@ -52,9 +52,9 @@ public interface ITaskInfoService {
      * 通过Ip查询任务
      * @param ipAddress ip地址
      * @date 2019-8-2
-     * @return  TaskInfoBean
+     * @return  List<TaskInfoBean>
      */
-    TaskInfoBean selectByIpAddress(String ipAddress,Short usageState);
+    List<TaskInfoBean> selectByIpAddress(String ipAddress);
 
     /**
      * 通过Ip查询任务

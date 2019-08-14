@@ -124,9 +124,9 @@
   </select>
   <select id="selectByIpAddress"  resultMap="BaseResultMap">
 
-    SELECT TASK_ID FROM TASK_INFO
+    SELECT * FROM TASK_INFO
     <where>
-    IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR} AND  USAGE_STATE = #{usageState,jdbcType=DECIMAL}
+    IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR}
     </where>
   </select>
 </mapper>

@@ -96,10 +96,10 @@
 
 <script>
 
-    var ent;
-    var entCount;
-    var expert;
-    var expertCount;
+    var qyOrZj;
+    var Count;
+
+    var type;
     $(function() {
         var taskId = "[[${taskId}]]";
         var taskType = "[[${taskType}]]";
@@ -108,8 +108,9 @@
             type:"post",
             data:{taskId:taskId,type:taskType},
             success: function (data) {
-                ent=data.data.list;
-                entCount=data.data.listSize;
+                qyOrZj=data.data.list;
+                type=data.data.type;
+                Count=data.data.listSize;
                 // $("#companyCount").html(entCount+"家");
                 setTimeout(function (){
                     /*play();*/
@@ -118,7 +119,7 @@
             }
         });});
 
-
+    if(type=="1"){
     var index = 0;
     function timedCount() {//加载企业
         index++;
@@ -127,9 +128,9 @@
             html += "<div class=\"company-item\">";
             html += "<div class=\"index\">"+index+"</div>";
             html += "<div class=\"info-area\">";
-            html += "<div class=\"title\">"+(ent[index-1].entName==null?"":ent[index-1].entName)+"</div>";
-            html += "<div class=\"code\">"+(ent[index-1].tyshxydm==null?"":ent[index-1].tyshxydm)+"</div>";
-            html += "<div class=\"address\">"+(ent[index-1].entAddress==null?"":ent[index-1].entAddress)+"</div>";
+            html += "<div class=\"title\">"+(qyOrZj[index-1].entName==null?"":qyOrZj[index-1].entName)+"</div>";
+            html += "<div class=\"code\">"+(qyOrZj[index-1].tyshxydm==null?"":qyOrZj[index-1].tyshxydm)+"</div>";
+            html += "<div class=\"address\">"+(qyOrZj[index-1].entAddress==null?"":qyOrZj[index-1].entAddress)+"</div>";
             html += "</div>";
             html += "</div>";
             $("#companyList").append(html);
@@ -150,8 +151,9 @@
         }
 
     }
+    }
 
-
+    if(type=="2"){
     var index2 = 0;
     function timedCount2() {//加载专家
         index2++;
@@ -159,10 +161,10 @@
             var html2 = "";
             html2 += "<div class=\"expert-item\">";
             html2 += "<div class=\"index\">"+index2+"</div>";
-            html2 += "<div class=\"title\">"+(expert[index2-1].expertName==null?"":expert[index2-1].expertName)+"</div>";
+            html2 += "<div class=\"title\">"+(qyOrZj[index2-1].expertName==null?"":qyOrZj[index2-1].expertName)+"</div>";
             html2 += "<div class=\"info-area\">";
-            html2 += "<div class=\"company\">"+(expert[index2-1].expertUnitname==null?"":expert[index2-1].expertUnitname)+"</div>";
-         /*   html2 += "<div class=\"name\">"+(expert[index2-1].zjPszyxl==null?"":expert[index2-1].zjPszyxl)+"</div>";*/
+            html2 += "<div class=\"company\">"+(qyOrZj[index2-1].expertUnitname==null?"":qyOrZj[index2-1].expertUnitname)+"</div>";
+            html2 += "<div class=\"name\">"+(qyOrZj[index2-1].zjPszyxl==null?"":expert[index2-1].zjPszyxl)+"</div>";
             html2 += "</div>";
             html2 += "</div>";
             $("#company-list").append(html2);
@@ -181,9 +183,8 @@
                 timedCount2();
             }, time2)
         }
-
     }
-
+    }
 </script>
 
 </body>

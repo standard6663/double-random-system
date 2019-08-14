@@ -82,11 +82,11 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
      * 通过Ip查询任务
      * @param ipAddress ip地址
      * @date 2019-8-2
-     * @return  TaskInfoBean
+     * @return List<TaskInfoBean>
      */
     @Override
-    public TaskInfoBean selectByIpAddress(String ipAddress,Short usageState) {
-        return taskInfoBeanMapper.selectByIpAddress(ipAddress,usageState);
+    public List<TaskInfoBean> selectByIpAddress(String ipAddress) {
+        return taskInfoBeanMapper.selectByIpAddress(ipAddress);
     }
     /**
      * 通过Ip查询任务

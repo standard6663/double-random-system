@@ -42,7 +42,7 @@ public interface TaskInfoBeanMapper {
      * 通过Ip查询任务
      * @param ipAddress ip地址
      * @date 2019-8-2
-     * @return  TaskInfoBean
+     * @return  List<TaskInfoBean>
      */
-    TaskInfoBean selectByIpAddress(@Param("ipAddress") String ipAddress,@Param("usageState") Short usageState);
+    List<TaskInfoBean> selectByIpAddress(@Param("ipAddress") String ipAddress);
 }

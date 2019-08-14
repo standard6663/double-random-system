@@ -2,6 +2,7 @@ package www.susing.cn.doublerandomsystem.controller;
 
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.alibaba.fastjson.JSONObject;
+import org.apache.poi.ss.formula.functions.T;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -60,15 +61,20 @@ public class SelelctTaskInfoController {
             }
         }
         String ipAddress = IpAddress.getipAddress();
-        TaskInfoBean taskInfoBean = iTaskInfoService.selectByIpAddress(ipAddress,(short)1);
-        if (taskInfoBean == null) {
+        List<TaskInfoBean> taskInfoBeanList= iTaskInfoService.selectByIpAddress(ipAddress);
+        if (taskInfoBeanList == null) {
             data.put("taskInfoBeanId",null);
             return result.success(data, "查询失败");
         }
-        data.put("taskInfoBeanId", taskInfoBean.getTaskId());
+        if(taskInfoBeanList.size()!=0){
+            taskInfoBeanList.forEach(taskInfoBean -> {
+                if(taskInfoBean.getUsageState()==(short)1){
+                    data.put("taskInfoBeanId", taskInfoBean.getTaskId());
+                }
+            });
+        }
         return result.success(data, "查询成功");
     }
-
 
     /**
      * 通过任务ID查询企业或者是专家
@@ -85,7 +91,7 @@ public class SelelctTaskInfoController {
 
         if (taskInfoBean.getTaskType() == (short) 4) {
             List<EntInfoBean> entInfoBeanList = iEntInfoService.selectByTaskId(taskId);
-
+            data.put("type","1");
             data.put("taskId", taskId);
             data.put("list", entInfoBeanList);
             data.put("sizesize",entInfoBeanList.size());
@@ -93,6 +99,7 @@ public class SelelctTaskInfoController {
         }
         if (taskInfoBean.getTaskType() == (short) 5) {
             List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByTaskId(taskId);
+            data.put("type","2");
             data.put("taskId", taskId);
             data.put("list", expertInfoBeanList);
             data.put("sizesize",expertInfoBeanList.size());
@@ -216,7 +223,7 @@ public class SelelctTaskInfoController {
                     String entAddress = lists.get(i).get(2);
                     String tyshxydm = lists.get(i).get(3);
                     entInfoBean.setUsageState((short) 1);
-                    entInfoBean.setTaskId(taskId);
+                    entInfoBean.setTaskId(newTaskId);
                     entInfoBean.setTyshxydm(tyshxydm);
                     entInfoBean.setEntAddress(entAddress);
                     entInfoBean.setCreateDate(new Date());
@@ -236,7 +243,7 @@ public class SelelctTaskInfoController {
                     String expertUnitname = lists.get(i).get(2);
                     String expertType = lists.get(i).get(3);
                     expertInfoBean.setCreateDate(new Date());
-                    expertInfoBean.setTaskId(taskId);
+                    expertInfoBean.setTaskId(newTaskId);
                     expertInfoBean.setExpertType(expertType);
                     expertInfoBean.setOldExpertId(oldExpertId);
                     expertInfoBean.setExpertName(expertName);
