@@ -366,25 +366,25 @@
     function addCont(type,data,taskId) {
         if(type==1){
             var qyList = data.data.jsonArray;
-            for(var i=0;i<qyList.length&&i<10;i++){
+            $.each(qyList, function (index, n) {
                 var qyCont = "";
                 qyCont += "<tr>";
-                qyCont += "<td>"+(qyList[i].dwmc==null?"":qyList[i].dwmc)+"</td>";
-                qyCont += "<td>"+(qyList[i].xydm==null?"":qyList[i].xydm)+"</td>";
-                qyCont += "<td>"+(qyList[i].dz==null?"":qyList[i].dz)+"</td>";
+                qyCont += "<td>" + (qyList[index].dwmc == null ? "" : qyList[index].dwmc) + "</td>";
+                qyCont += "<td>" + (qyList[index].xydm == null ? "" : qyList[index].xydm) + "</td>";
+                qyCont += "<td>" + (qyList[index].dz == null ? "" : qyList[index].dz) + "</td>";
                 qyCont += "</tr>";
-                $("#qy-"+taskId).append(qyCont);
-            }
+                $("#qy-" + taskId).append(qyCont);
+            })
         }else if(type==2){
             var zjList = data.data.jsonArray;
-            for(var i=0;i<zjList.length&&i<10;i++){
+            $.each(zjList, function (index, n) {
                 var zjCont = "";
                 zjCont += "<tr>";
-                zjCont += "<td>"+(zjList[i].zjName==null?"":zjList[i].zjName)+"</td>";
-                zjCont += "<td>"+(zjList[i].zjUnitname==null?"":zjList[i].zjUnitname)+"</td>";
+                zjCont += "<td>" + (zjList[index].zjName == null ? "" : zjList[index].zjName) + "</td>";
+                zjCont += "<td>" + (zjList[index].zjUnitname == null ? "" : zjList[index].zjUnitname) + "</td>";
                 zjCont += "</tr>";
-                $("#zj-"+taskId).append(zjCont);
-            }
+                $("#zj-" + taskId).append(zjCont);
+            })
         }
     }
 
