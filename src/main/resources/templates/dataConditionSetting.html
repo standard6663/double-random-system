@@ -9,6 +9,7 @@
     <script src="./js/jquery-3.4.0.min.js"></script>
     <script src="./js/echarts.min.js"></script>
     <script src="./js/jquery.nicescroll.min.js"></script>
+    <script src="./js/anime.min.js"></script>
     <script>
         $(document).ready(function () {
             $('.expert-list').niceScroll({
@@ -20,79 +21,63 @@
 </head>
 
 <body>
-    <div class="page">
-        <div class="header">
-            <div class="left-area"></div>
-            <div class="title">行政监督检查工作台</div>
-            <div class="right-area"></div>
-        </div>
+<div class="page">
+    <div class="header">
+        <div class="left-area"></div>
+        <div class="title">行政监督检查工作台</div>
+        <div class="right-area"></div>
+    </div>
 
-        <div class="tab">
-            <div class="left-holder"></div>
-            <div class="tab-bar">
-                <a href="entry.html" class="tab-item">源数据选择</a>
-                <a href="dataRandom.html" class="tab-item current">随机结果</a>
+    <div class="tab">
+        <div class="left-holder"></div>
+        <div class="tab-bar">
+            <a href="entry.html" class="tab-item">源数据选择</a>
+            <a href="dataRandom.html" class="tab-item current">随机结果</a>
+        </div>
+        <div class="right-holder"></div>
+    </div>
+    <div class="condition-setting-viewer">
+        <div class="setting-panel panel company-panel">
+            <div class="bg-left">
+                <div class="grid-1"></div>
+                <div class="grid-2"></div>
+                <div class="grid-3"></div>
+                <div class="grid-4"></div>
+                <div class="grid-5"></div>
+                <div class="grid-6"></div>
+                <div class="grid-7"></div>
+                <div class="grid-8"></div>
             </div>
-            <div class="right-holder"></div>
-        </div>
-        <div class="condition-setting-viewer">
-                <div class="setting-panel panel company-panel">
-                        <div class="bg-left">
-                            <div class="grid-1"></div>
-                            <div class="grid-2"></div>
-                            <div class="grid-3"></div>
-                            <div class="grid-4"></div>
-                            <div class="grid-5"></div>
-                            <div class="grid-6"></div>
-                            <div class="grid-7"></div>
-                            <div class="grid-8"></div>
-                        </div>
-                        <div class="bg-left right-transform">
-                            <div class="grid-1"></div>
-                            <div class="grid-2"></div>
-                            <div class="grid-3"></div>
-                            <div class="grid-4"></div>
-                            <div class="grid-5"></div>
-                            <div class="grid-6"></div>
-                            <div class="grid-7"></div>
-                            <div class="grid-8"></div>
-                        </div>            
-                        <div class="panel-title">企业 </div>
-                            <div class="setting-bar">
-                                <div class="label">随机数量</div>
-                                <input type="text" class="input">
-                                <div class="count">1000家</div>
-                            </div>
-                            <div class="list" id="companyList">
-
-                               <!-- <div class="company-item">
-                                    <div class="index">01</div>
-                                    <div class="info-area">
-                                        <div class="title">title</div>
-                                        <div class="code">code</div>
-                                        <div class="address">address</div>
-                                    </div>
-                                </div>
-                                <div class="expert-item">
-                                        <div class="index">01</div>
-                                        <div class="title">专家</div>
-                                        <div class="info-area">
-                                            <div class="name">name</div>
-                                            <div class="company">company</div>
-                                        </div>
-                                </div>-->
+            <div class="bg-left right-transform">
+                <div class="grid-1"></div>
+                <div class="grid-2"></div>
+                <div class="grid-3"></div>
+                <div class="grid-4"></div>
+                <div class="grid-5"></div>
+                <div class="grid-6"></div>
+                <div class="grid-7"></div>
+                <div class="grid-8"></div>
+            </div>
+            <div class="panel-title" id="qyOrZj"></div>
+            <div class="setting-bar">
+                <div class="label">随机数量</div>
+                <input type="text" class="input" id="sjNum"/>
+                <div class="count" id="sjCount"></div>
+            </div>
+            <div class="list" id="companyList">
 
 
 
-                            </div>
-                    </div>
-                <div class="button start">开始随机抽取</div>
+
             </div>
         </div>
+        <div class="button start" onclick="start()">开始随机抽取</div>
+    </div>
+</div>
 
 
-    </div>
-    </div>
+</div>
+</div>
 
 <script>
 
@@ -111,29 +96,49 @@
                 qyOrZj=data.data.list;
                 type=data.data.type;
                 Count=data.data.listSize;
-                // $("#companyCount").html(entCount+"家");
+
+                if(type=="1") {
+                    document.getElementById("qyOrZj").innerText="企业";
+                }
+                else{
+                    document.getElementById("qyOrZj").innerText="专家";
+                }
+                document.getElementById("sjCount").innerText=Count;
                 setTimeout(function (){
-                    /*play();*/
                     timedCount();
                 }, 3000);
             }
         });});
 
-    if(type=="1"){
+
     var index = 0;
     function timedCount() {//加载企业
         index++;
-        if (index <= entCount) {
-            var html = "";
-            html += "<div class=\"company-item\">";
-            html += "<div class=\"index\">"+index+"</div>";
-            html += "<div class=\"info-area\">";
-            html += "<div class=\"title\">"+(qyOrZj[index-1].entName==null?"":qyOrZj[index-1].entName)+"</div>";
-            html += "<div class=\"code\">"+(qyOrZj[index-1].tyshxydm==null?"":qyOrZj[index-1].tyshxydm)+"</div>";
-            html += "<div class=\"address\">"+(qyOrZj[index-1].entAddress==null?"":qyOrZj[index-1].entAddress)+"</div>";
-            html += "</div>";
-            html += "</div>";
-            $("#companyList").append(html);
+        if (index <= Count) {
+            if(type=="1") {
+                var html = "";
+                html += "<div class=\"company-item\">";
+                html += "<div class=\"index\">"+index+"</div>";
+                html += "<div class=\"info-area\">";
+                html += "<div class=\"title\">"+(qyOrZj[index-1].entName==null?"":qyOrZj[index-1].entName)+"</div>";
+                html += "<div class=\"code\">"+(qyOrZj[index-1].tyshxydm==null?"":qyOrZj[index-1].tyshxydm)+"</div>";
+                html += "<div class=\"address\">"+(qyOrZj[index-1].entAddress==null?"":qyOrZj[index-1].entAddress)+"</div>";
+                html += "</div>";
+                html += "</div>";
+                $("#companyList").append(html);
+            }else if(type=="2") {
+                var html2 = "";
+                html2 += "<div class=\"expert-item\">";
+                html2 += "<div class=\"index\">"+index+"</div>";
+                html2 += "<div class=\"title\">"+(qyOrZj[index-1].expertName==null?"":qyOrZj[index-1].expertName)+"</div>";
+                html2 += "<div class=\"info-area\">";
+                html2 += "<div class=\"company\">"+(qyOrZj[index-1].expertUnitname==null?"":qyOrZj[index-1].expertUnitname)+"</div>";
+                html2 += "<div class=\"name\">"+(qyOrZj[index-1].expertType==null?"":qyOrZj[index-1].expertType)+"</div>";
+                html2 += "</div>";
+                html2 += "</div>";
+                $("#companyList").append(html2);
+            }
+
 
             // 控制延时时间  模拟重力加速度
             var time = 200 - index * 20;
@@ -151,40 +156,35 @@
         }
 
     }
-    }
 
-    if(type=="2"){
-    var index2 = 0;
-    function timedCount2() {//加载专家
-        index2++;
-        if (index2 <= expertCount) {
-            var html2 = "";
-            html2 += "<div class=\"expert-item\">";
-            html2 += "<div class=\"index\">"+index2+"</div>";
-            html2 += "<div class=\"title\">"+(qyOrZj[index2-1].expertName==null?"":qyOrZj[index2-1].expertName)+"</div>";
-            html2 += "<div class=\"info-area\">";
-            html2 += "<div class=\"company\">"+(qyOrZj[index2-1].expertUnitname==null?"":qyOrZj[index2-1].expertUnitname)+"</div>";
-            html2 += "<div class=\"name\">"+(qyOrZj[index2-1].zjPszyxl==null?"":expert[index2-1].zjPszyxl)+"</div>";
-            html2 += "</div>";
-            html2 += "</div>";
-            $("#company-list").append(html2);
 
-            // 控制延时时间  模拟重力加速度
-            var time2 = 1000 - index2 * 100;
-            time2 = time2 <= 150 ? 150 : time2;
-            anime({
-                targets: html2,
-                translateY: [-50, 0], // from 100 to 250
-                duration: time2,
-                opacity: [0, 1],
-                easing: 'linear'
-            })
-            setTimeout(function (){
-                timedCount2();
-            }, time2)
+
+</script>
+<script>
+    function start() {
+        var count = $("#sjNum").val();
+        if(count==""||count=="null"){
+            count=0;
+        }
+        var taskId = "[[${taskId}]]";
+        if(taskId==null || taskId=="" || taskId=="null"){
+            alert("任务不存在");
+        }else{
+            $.ajax({
+                url: "SelelctTaskInfoController/insertSjQyOrZj",
+                type:"post",
+                data:{taskId:taskId,count:count},
+                success: function (data) {
+                    if(data.code==200){
+                        window.location.href="qyOrZjSjResult?taskId="+taskId;
+                    }else{
+                        alert("随机出错");
+                    }
+                }
+            });
         }
     }
-    }
+    
 </script>
 
 </body>

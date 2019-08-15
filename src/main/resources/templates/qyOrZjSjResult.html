@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="style/main.css" />
+    <script src="./js/jquery-3.4.0.min.js"></script>
+    <script src="./js/echarts.min.js"></script>
+    <script src="./js/anime.min.js"></script>
+    <script src="./js/jquery.nicescroll.min.js"></script>
+    <style>
+        @keyframes motion{
+            0%{
+                opacity: 0;
+                top: 50%;
+                left: 50%;
+            }
+            95%{
+                opacity: 1;
+            }
+            100%{
+                opacity: 0;
+                left: 200px;
+                top: 360px;
+                margin-top: 0;
+                margin-left: 0;
+            }
+        }
+    </style>
+    <script>
+        function companyRandom(LABORANAME) {
+            var top = Math.random()*(Math.random()>0.5?1:-1)*400+"px";
+            var left = Math.random()*(Math.random()>0.5?1:-1)*33+"%";
+            $(".random-result-viewer").append(
+                "<div class='list-item' style='margin-top:"+top+";margin-left:"+left+";animation: motion3 1.5s ease-in;'>"+LABORANAME+"</div>");
+            //margin-left随机范围+-400px;margin-top随机范围+-33%;animation随机值为motion1~motion6,未选中则为disappear
+            setTimeout(function(){
+                $(".company .list").append("<div class='list-item' id='"+LABORANAME+"'>"+LABORANAME+"</div>");
+                var obj = document.getElementById(LABORANAME);
+                document.getElementById("qy").scrollTop = obj.offsetTop;
+            }, 1500);
+        }
+        function expertRandom(ZJ_NAME) {
+            var top = Math.random()*(Math.random()>0.5?1:-1)*400+"px";
+            var right = Math.random()*(Math.random()>0.5?1:-1)*33+"%";
+            $(".random-result-viewer").append(
+                "<div class='list-item' style='margin-top:"+top+";margin-left:"+right+";animation: motion9 1.5s ease-in;'>"+ZJ_NAME+"</div>");
+            //margin-left随机范围+-400px;margin-top随机范围+-33%;animation随机值为motion1~motion6,未选中则为disappear
+            setTimeout(function(){
+                $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>"+ZJ_NAME+"</div>");
+                var obj = document.getElementById(ZJ_NAME);
+                document.getElementById("zj").scrollTop = obj.offsetTop;
+            }, 1500);
+        }
+        $(document).ready(function () {
+            $('.scroll-area').niceScroll({
+                horizrailenabled: false,
+                autohidemode: 'hidden',
+            });
+            var taskId = "[[${taskId}]]";
+            if(taskId==null || taskId==""){
+                alert("任务不存在");
+            }else{
+                $.ajax({
+                    url: "SelelctTaskInfoController/selectSjQyOrZj",
+                    type:"post",
+                    data:{taskId:taskId},
+                    success: function (data) {
+
+                        var QYINFO = data.data.infoBeanList;
+                        type=data.data.type;
+                        if(type=="1"){
+                            document.getElementById("qyOrzJ1").innerText="企业";
+                            document.getElementById("qyOrzJ2").innerText="企业";
+                        }else {
+                            document.getElementById("qyOrzJ1").innerText="专家";
+                            document.getElementById("qyOrzJ2").innerText="专家";
+                        }
+                        for( var i = 0 ; i < QYINFO.length ; i++ ){
+                            (function(i) {
+                                var LABORANAME = QYINFO[i];
+                                setTimeout(function() {
+                                    if(i%2==0){ companyRandom(LABORANAME);}
+
+                                }, (i + 1) * 90);
+                            })(i)
+                        }
+                        var ZJINFO = data.data.infoBeanList;
+                        for( var j = 0 ; j < ZJINFO.length ; j++ ){
+                            (function(j) {
+                                var ZJ_NAME = ZJINFO[j];
+                                setTimeout(function() {
+                                    if(j%2==1){expertRandom(ZJ_NAME);}
+
+
+                                }, (j + 1) * 300);
+                            })(j)
+                        }
+
+                        // setTimeout(function(){window.location.href="resultDisplay.html";}, QYINFO.length * 90 +1500);
+
+                    }
+                });
+            }
+
+        });
+    </script>
+    <title>行政监督检查工作台</title>
+</head>
+
+<body style="overflow: hidden">
+<div class="page">
+    <div class="header">
+        <div class="left-area"></div>
+        <div class="title">行政监督检查工作台</div>
+        <div class="right-area">
+            <div class="action-area">
+                <div class="agency">湖北省市场监督管理局</div>
+                <div class="dropdown">
+                    <div onclick="dropdown()" class="trigger">
+                        <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="title"></sapn>
+                        <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="title"></sapn>
+                        <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="title"></sapn>
+                        <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" id="title"></sapn>
+                    </div>
+                    <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
+                    <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
+                    <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab">
+        <div class="left-holder"></div>
+        <div class="tab-bar">
+            <a class="tab-item" th:href="@{/entry(taskType=${taskType})}">源数据选择</a>
+            <a class="tab-item" href="javascript:void(0);">随机条件设置</a>
+            <a class="tab-item current" href="javascript:void(0);">随机结果</a>
+        </div>
+        <div class="right-holder"></div>
+    </div>
+    <div class="random-result-viewer">
+        <div class="map-container" id="mapContainer">
+        </div>
+        <div class="panel company">
+            <div class="top"></div>
+            <div class="center"></div>
+            <div class="bottom"></div>
+            <div class="panel-title" id="qyOrzJ1"></div>
+            <div class="list scroll-area" id="qy">
+            </div>
+        </div>
+        <div class="panel expert">
+            <div class="top"></div>
+            <div class="center"></div>
+            <div class="bottom"></div>
+            <div class="panel-title" id="qyOrzJ2"></div>
+            <div class="list scroll-area" id="zj">
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<script src="./js/map.js"></script>
+<script>
+    var isClose = true;
+
+    function dropdown() {
+        if (isClose) {
+            anime({
+                targets: '.dropdown .option',
+                translateY: anime.stagger(42, {
+                    start: 12
+                }),
+                opacity: [0, 1],
+                delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+            });
+        } else {
+            anime({
+                targets: '.dropdown .option',
+                translateY: anime.stagger(-42),
+                opacity: [1, 0],
+                delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+            });
+        }
+        isClose = !isClose;
+    }
+</script>
+<script>
+    //改变任务类型
+    function change(taskType) {
+        window.location.href='entry?taskType='+taskType;
+    }
+</script>
+</body>
+
+</html>

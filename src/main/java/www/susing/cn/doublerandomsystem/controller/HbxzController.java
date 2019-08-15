@@ -80,7 +80,15 @@ public class HbxzController {
         getAndSetParam(request);
         return "/dataConditionSetting";
     }
-
+    /**
+     * 跳转企业或专家（公共）
+     */
+    @RequestMapping("/qyOrZjSjResult")
+    public String qyOrZjSjResult(HttpServletRequest request) {
+        String taskId = request.getParameter("taskId");
+        request.setAttribute("taskId", taskId);
+        return "/qyOrZjSjResult";
+    }
 
     /**
      * 查看所有随机结果
@@ -88,6 +96,15 @@ public class HbxzController {
     @RequestMapping("/allResult")
     public String allResult() {
         return "/allResult";
+    }
+
+
+    /**
+     * 搜索任务
+     */
+    @RequestMapping("/resultDisplay666")
+    public String resultDisplay666() {
+        return "/resultDisplay666";
     }
 
     /**

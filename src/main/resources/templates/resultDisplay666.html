@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" type="text/css" href="style/main.css" />
+    <link rel="stylesheet" type="text/css" href="./js/layui/css/layui.css">
+    <!--<script src="./js/layui/layui.css.js"></script>-->
     <script src="./js/jquery-3.4.0.min.js"></script>
     <script src="./js/echarts.min.js"></script>
     <script src="./js/jquery.nicescroll.min.js"></script>
@@ -36,18 +38,21 @@
             <div class="right-holder"></div>
         </div>
         <div class="result-filter">
+            <form id="form1">
             <div class="label">任务名称：</div>
-            <input type="text" class="input">
+            <input type="text" class="input" id="taskName" name="taskName">
             <div class="label">任务类型：</div>
-            <select class="dropdown">
-                <option>1</option>
-                <option>1</option>
-                <option>1</option>
+            <select class="dropdown" id="taskType" name="taskType">
+                <option selected="selected" disabled="disabled" value="0">请选择</option>
+                <option value="1" >证后监督检查</option>
+                <option value="2" >产品质量监督抽查</option>
+                <option value="3" >检验检测机构资质认定飞行检查</option>
             </select>
             <div class="label">日期</div>
-            <input type="date" class="input">
-            <div class="search button">搜索</div>
+            <input type="date" class="input" id="createDate" name="createDate">
+            <div class="search button" id="seek">搜索</div>
             <div class="reset button">清空条件</div>
+            </form>
         </div>
         <div class="random-result-displayer">
             
@@ -64,7 +69,11 @@
                         <div class="grid-8"></div>
                         <div class="grid-9"></div>
                     </div>
-                    <div class="info-area"><span class="label">任务名称：</span><span class="info">任务名称</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">任务名称：</span><span class="info">任务名称</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">任务名称：</span><span class="info">任务名称</span></div>
+
+                    <div id="content"></div>
+                  <!--  <div class="info-area" >
+                        <span class="label">任务名称：</span><span class="info">任务名称</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">任务名称：</span><span class="info">任务名称</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">任务名称：</span><span class="info">任务名称</span>
+                    </div>
                     <div class="table-container">
                         <div class="table-area triple">
                             <table class="table">
@@ -75,7 +84,7 @@
                                         <th>地址</th>
                                     </tr>
                                 </thead>
-                                <tbody class="table-body">
+                                <tbody  class="table-body" id="qy">
                                     <tr>
                                         <td>湖北天下第一有限公司</td>
                                         <td>92464564212xsdfa</td>
@@ -181,13 +190,208 @@
                                 <div class="next">上一页</div>
                             </div>
                         </div>
-                    </div>
+                    </div>-->
                     
                 </div>
             </div>
         </div>
     </div>
     </div>
+
+<script>
+    $(function() {
+        getAll();
+
+        $("#seek").click(function(e) {
+            document.getElementById("content").innerHTML="";
+            getAll();
+        });
+
+        $("#close").click(function(e) {
+            $("#taskName").val("");
+            $("#taskType").val("0");
+            $("#createDate").val("");
+        });
+    });
+
+
+    function getAll() {
+        $.ajax({
+            url: "SearchController/selectTaskInfo",
+            type:"post",
+            dataType:"json",
+            data:$("#form1").serialize(),
+            success: function (data) {
+                var taskList=data.data.jsonArray;
+
+                for(var i=0;i<taskList.length;i++){
+                    var cont = "";
+                    cont += "<div class=\"info-area\" >";
+                    cont += "<span class=\"label\">任务名称：</span>";
+                    cont += "<span class=\"info\">"+taskList[i].taskName+"</span>";
+                    cont += "<span class=\"label\">任务类型：</span>";
+                    var rwlx = "";
+                    if(taskList[i].taskType==1){
+                        rwlx = "证后监督检查";
+                    }else if(taskList[i].taskType==2){
+                        rwlx = "产品质量监督抽查";
+                    }else if(taskList[i].taskType==3){
+                        rwlx = "检验检测机构资质认定飞行检查";
+                    }
+                    cont += "<span class=\"info\">"+rwlx+"</span>";
+                    cont += "<span class=\"label\">任务时间：</span>";
+                    cont += "<span class=\"info\">"+taskList[i].createDate+"</span>";
+                    cont += "</div>";
+                    cont += "<div class=\"table-container\">";
+                    cont += "<div class=\"table-area triple\">";
+                    cont += "<table class=\"table\">";
+                    cont += "<thead class=\"table-head\">";
+                    cont += "<tr>";
+                    cont += "<th>企业名称</th>";
+                    cont += "<th>统一社会信用代码</th>";
+                    cont += "<th>地址</th>";
+                    cont += "<tr>";
+                    cont += "</thead>";
+                    cont += "<tbody id=\"qy-"+taskList[i].taskId+"\" class=\"table-body\"></tbody>";
+
+                    cont += "</table>";
+                    cont += " <div class=\"pagination\">";
+
+
+                    cont += "<div class=\"prev\">上一页</div>";
+                    cont += "<div class=\"prev\">下一页</div>";
+                    cont += "</div>";
+                    cont += "</div>";
+
+                    cont += "<div class=\"table-area double\">";
+                    cont += "<table class=\"table\">";
+                    cont += "<thead class=\"table-head\">";
+
+                    cont += "<tr>";
+                    cont += "<th>专家名称</th>";
+                    cont += "<th>所属单位</th>";
+                    cont += "<tr>";
+                    cont += "</thead>";
+
+
+                    cont += "<tbody id=\"zj-"+taskList[i].taskId+"\" class=\"table-body\"></tbody>";
+                    cont += "</table>";
+                    cont += "<div class=\"pagination\">";
+                    cont += "<div class=\"prev\">上一页</div>";
+                    cont += "<div class=\"next\">下一页</div>";
+                    cont += "</div>";
+                    cont += "</div>";
+                    cont += "</div>";
+                    $("#content").append(cont);
+                    addQy(taskList[i].taskId);
+                    addZj(taskList[i].taskId);
+                }
+            }
+        });
+    }
+    function addQy(taskId) {
+        $.ajax({
+            url: "SearchController/selectQyOrZjByTaskIdAndType",
+            type: "post",
+            data:{taskId:taskId,type:"1"},
+            success: function (data) {
+                addCont(1,data,taskId);
+                layui.use('laypage',function(){
+                    var laypage = layui.laypage;
+                    var size = 10;
+                    laypage.render({
+                        elem: 'qyPage-'+taskId,
+                        theme: '#508ee5',
+                        count:data.data.jsonArray.length,
+                        curr:1,
+                        limit:size,
+                        layout: ['count', 'prev', 'page', 'next'],
+                        jump: function(obj,first){
+                            if(!first){
+                                $.ajax({
+                                    url: "SearchController/selectQyOrZjByTaskIdAndType",
+                                    type: "post",
+                                    data: {taskId: taskId, type: "1",page:obj.curr,size:size},
+                                    success: function (data) {
+                                        document.getElementById("qy-"+taskId).innerHTML="";
+                                        addCont(1,data,taskId);
+                                    }
+                                });
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    }
+    function addZj(taskId) {
+        $.ajax({
+            url: "SearchController/selectQyOrZjByTaskIdAndType",
+            type: "post",
+            data:{taskId:taskId,type:"2"},
+            success: function (data) {
+                addCont(2,data,taskId);
+                layui.use('laypage',function(){
+                    var laypage = layui.laypage;
+                    var size = 10;
+                    laypage.render({
+                        elem: 'zjPage-'+taskId,
+                        theme: '#508ee5',
+                        count:data.data.jsonArray.length,
+                        curr:1,
+                        limit:size,
+                        layout: ['count', 'prev', 'page', 'next'],
+                        jump: function(obj,first){
+                            if(!first){
+                                $.ajax({
+                                    url: "SearchController/selectQyOrZjByTaskIdAndType",
+                                    type: "post",
+                                    data: {taskId: taskId, type: "2",page:obj.curr,size:size},
+                                    success: function (data) {
+                                        document.getElementById("zj-"+taskId).innerHTML="";
+                                        addCont(2,data,taskId);
+                                    }
+                                });
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+
+
+
+    function addCont(type,data,taskId) {
+        if(type==1){
+            var qyList = data.data.jsonArray;
+            for(var i=0;i<qyList.length&&i<10;i++){
+                var qyCont = "";
+                qyCont += "<tr>";
+                qyCont += "<td>"+(qyList[i].dwmc==null?"":qyList[i].dwmc)+"</td>";
+                qyCont += "<td>"+(qyList[i].xydm==null?"":qyList[i].xydm)+"</td>";
+                qyCont += "<td>"+(qyList[i].dz==null?"":qyList[i].dz)+"</td>";
+                qyCont += "</tr>";
+                $("#qy-"+taskId).append(qyCont);
+            }
+        }else if(type==2){
+            var zjList = data.data.jsonArray;
+            for(var i=0;i<zjList.length&&i<10;i++){
+                var zjCont = "";
+                zjCont += "<tr>";
+                zjCont += "<td>"+(zjList[i].zjName==null?"":zjList[i].zjName)+"</td>";
+                zjCont += "<td>"+(zjList[i].zjUnitname==null?"":zjList[i].zjUnitname)+"</td>";
+                zjCont += "</tr>";
+                $("#zj-"+taskId).append(zjCont);
+            }
+        }
+    }
+
+
+
+
+</script>
 </body>
 
 </html>

@@ -117,13 +117,10 @@
       <if test="usageState!=null">
       AND USAGE_STATE = #{usageState,jdbcType=DECIMAL}
       </if>
-      <if test="ipAddress!=null">
-        AND IP_ADDRESS = #{ipAddress,jdbcType=DECIMAL}
-      </if>
+
     </where>
   </select>
-  <select id="selectByIpAddress"  resultMap="BaseResultMap">
-
+  <select id="selectByIpAddress"  parameterType="java.lang.String" resultMap="BaseResultMap">
     SELECT * FROM TASK_INFO
     <where>
     IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR}

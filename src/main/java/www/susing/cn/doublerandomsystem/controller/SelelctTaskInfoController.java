@@ -2,7 +2,6 @@ package www.susing.cn.doublerandomsystem.controller;
 
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.alibaba.fastjson.JSONObject;
-import org.apache.poi.ss.formula.functions.T;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -53,6 +52,8 @@ public class SelelctTaskInfoController {
     public Object selectTaskInfoByIp(String taskId) {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
+
+        //通过任务Id查询任务
         if(taskId!=null){
             TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
             if(taskInfoBean.getUsageState()==(short)1){
@@ -60,6 +61,7 @@ public class SelelctTaskInfoController {
                 return result.success(data, "查询成功");
             }
         }
+        //通过Ip查询任务
         String ipAddress = IpAddress.getipAddress();
         List<TaskInfoBean> taskInfoBeanList= iTaskInfoService.selectByIpAddress(ipAddress);
         if (taskInfoBeanList == null) {
@@ -76,114 +78,6 @@ public class SelelctTaskInfoController {
         return result.success(data, "查询成功");
     }
 
-    /**
-     * 通过任务ID查询企业或者是专家
-     *
-     * @param taskId 任务id
-     * @date 2019-8-2
-     */
-    @RequestMapping("/selectZjOrQyByTaskInfoId")
-    @ResponseBody
-    public Object selectZjOrQyByTaskInfoId(String taskId) {
-        ResultBean<JSONObject> result = new ResultBean<>();
-        JSONObject data = new JSONObject();
-        TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
-
-        if (taskInfoBean.getTaskType() == (short) 4) {
-            List<EntInfoBean> entInfoBeanList = iEntInfoService.selectByTaskId(taskId);
-            data.put("type","1");
-            data.put("taskId", taskId);
-            data.put("list", entInfoBeanList);
-            data.put("sizesize",entInfoBeanList.size());
-            result.success(data, "查询成功");
-        }
-        if (taskInfoBean.getTaskType() == (short) 5) {
-            List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByTaskId(taskId);
-            data.put("type","2");
-            data.put("taskId", taskId);
-            data.put("list", expertInfoBeanList);
-            data.put("sizesize",expertInfoBeanList.size());
-            result.success(data, "查询成功");
-        }
-
-        return result.success(data, "查询成功");
-    }
-
-    /**
-     * 通过数量随机任务ID随机插入企业或专家
-     *
-     * @param taskId 任务ID
-     * @param count  随机数量
-     * @date 2019-8-6
-     */
-    @RequestMapping("/insertSjQyOrZj")
-    @ResponseBody
-    public Object insertSjQyOrZj(String taskId, int count) {
-        if (count == 0) {
-            count = 1;
-        } else {
-            count = count + 1;
-        }
-
-        ResultBean<JSONObject> result = new ResultBean<>();
-
-        TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
-        if (taskInfoBean == null) {
-            return result.error("查询失败");
-        }
-        taskInfoBean.setUsageState((short) 2);
-        iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
-        if (taskInfoBean.getTaskType() == (short) 4) {
-            List<EntInfoBean> entInfoBeanList = iEntInfoService.selectSjQyByTaskId(taskId, count);
-            iRandomResultsService.insertEntInfoBean(entInfoBeanList, taskId);
-            return result.success(null, "插入成功");
-        }
-        if (taskInfoBean.getTaskType() == (short) 5) {
-            List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectSjZjByTaskId(taskId, count);
-            iRandomResultsService.insertExpertInfoBean(expertInfoBeanList, taskId);
-            return result.success(null, "插入成功");
-        }
-        return result.error("查询失败");
-    }
-
-    /**
-     * 通过任务ID查询企业或专家
-     *
-     * @param taskId 任务ID
-     * @date 2019-8-6
-     */
-    @RequestMapping("/selectSjQyOrZj")
-    @ResponseBody
-    public Object selectSjQyOrZj(String taskId) {
-        ResultBean<JSONObject> result = new ResultBean<>();
-        JSONObject data = new JSONObject();
-        TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
-        if (taskInfoBean == null) {
-            return result.error("查询失败");
-        }
-        List<RandomResultsBean> randomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
-        List<String> entInfoIdList = new ArrayList<>();
-        List<String> expertInfoIdList = new ArrayList<>();
-
-        randomResultsBeanList.forEach(randomResultsBean -> {
-            if (randomResultsBean.getType() == 5) {
-                entInfoIdList.add(randomResultsBean.getRelateId());
-            }
-            if (randomResultsBean.getType() == 6) {
-                expertInfoIdList.add(randomResultsBean.getRelateId());
-            }
-        });
-        if (taskInfoBean.getTaskType() == (short) 4) {
-            List<EntInfoBean> entInfoBeanList = iEntInfoService.selectByEntIdList(entInfoIdList);
-            data.put("list", entInfoBeanList);
-        }
-        if (taskInfoBean.getTaskType() == (short) 5) {
-            List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByExpertIdList(expertInfoIdList);
-            data.put("list", expertInfoBeanList);
-        }
-        return result.success(data, "查询成功");
-    }
-
 
     /**
      * 文件上传导入到数据库
@@ -194,11 +88,11 @@ public class SelelctTaskInfoController {
     @RequestMapping("/excelUtils")
     public Object excelUtils(
             @RequestParam("file") MultipartFile file
-    ,String taskId) {
+            ,String taskId) {
 
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
-
+        //修改任务的状态
         if(taskId!=null&&!"null".equals(taskId.toLowerCase())&&!"undefined".equals(taskId.toLowerCase())){
             TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
             if (taskInfoBean!=null){
@@ -206,6 +100,7 @@ public class SelelctTaskInfoController {
                 iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
             }
         }
+        //上传文件
         try {
             if (file.isEmpty()) {
                 return result.error("文件为空");
@@ -213,6 +108,7 @@ public class SelelctTaskInfoController {
             InputStream inputStream = file.getInputStream();
             List<List<String>> lists = EasyExcelUtil.readExcelWithStringList(inputStream, ExcelTypeEnum.XLSX);
             String type = lists.get(0).get(1);
+            //插入到数据库
             if ("1".equals(type)) {
                 String newTaskId = iTaskInfoService.insertEntInfoBean();
                 data.put("taskId", newTaskId);
@@ -257,6 +153,130 @@ public class SelelctTaskInfoController {
             e.printStackTrace();
         }
         return result.success(data,"查询成功") ;}
+
+    /**
+     * 通过任务ID查询企业或者是专家
+     *
+     * @param taskId 任务id
+     * @date 2019-8-2
+     */
+    @RequestMapping("/selectZjOrQyByTaskInfoId")
+    @ResponseBody
+    public Object selectZjOrQyByTaskInfoId(String taskId) {
+        ResultBean<JSONObject> result = new ResultBean<>();
+        JSONObject data = new JSONObject();
+        TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+
+        if (taskInfoBean.getTaskType() == (short) 4) {
+            List<EntInfoBean> entInfoBeanList = iEntInfoService.selectByTaskId(taskId);
+            data.put("type","1");
+            data.put("taskId", taskId);
+            data.put("list", entInfoBeanList);
+            data.put("listSize",entInfoBeanList.size());
+            result.success(data, "查询成功");
+        }
+        if (taskInfoBean.getTaskType() == (short) 5) {
+            List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByTaskId(taskId);
+            data.put("type","2");
+            data.put("taskId", taskId);
+            data.put("list", expertInfoBeanList);
+            data.put("listSize",expertInfoBeanList.size());
+            result.success(data, "查询成功");
+        }
+
+        return result.success(data, "查询成功");
+    }
+
+    /**
+     * 通过数量随机任务ID随机插入企业或专家
+     *
+     * @param taskId 任务ID
+     * @param count  随机数量
+     * @date 2019-8-6
+     */
+    @RequestMapping("/insertSjQyOrZj")
+    @ResponseBody
+    public Object insertSjQyOrZj(String taskId, int count) {
+        if (count == 0) {
+            count = 1;
+        } else {
+            count = count + 1;
+        }
+        ResultBean<JSONObject> result = new ResultBean<>();
+
+        TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+        if (taskInfoBean == null) {
+            return result.error("查询失败");
+        }
+
+        //修改任务的状态
+        taskInfoBean.setUsageState((short) 2);
+        iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
+        //插入企业到数据库
+        if (taskInfoBean.getTaskType() == (short) 4) {
+            List<EntInfoBean> entInfoBeanList = iEntInfoService.selectSjQyByTaskId(taskId, count);
+            iRandomResultsService.insertEntInfoBean(entInfoBeanList, taskId);
+            return result.success(null, "插入成功");
+        }
+        //插入专家到数据库
+        if (taskInfoBean.getTaskType() == (short) 5) {
+            List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectSjZjByTaskId(taskId, count);
+            iRandomResultsService.insertExpertInfoBean(expertInfoBeanList, taskId);
+            return result.success(null, "插入成功");
+        }
+        return result.error("查询失败");
+    }
+
+    /**
+     * 通过任务ID查询企业或专家
+     *
+     * @param taskId 任务ID
+     * @date 2019-8-6
+     */
+    @RequestMapping("/selectSjQyOrZj")
+    @ResponseBody
+    public Object selectSjQyOrZj(String taskId) {
+        ResultBean<JSONObject> result = new ResultBean<>();
+        JSONObject data = new JSONObject();
+        TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+        if (taskInfoBean == null) {
+            return result.error("查询失败");
+        }
+        List<RandomResultsBean> randomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
+        List<String> entInfoIdList = new ArrayList<>();
+        List<String> expertInfoIdList = new ArrayList<>();
+
+        randomResultsBeanList.forEach(randomResultsBean -> {
+            if (randomResultsBean.getType() == 5) {
+                entInfoIdList.add(randomResultsBean.getRelateId());
+            }
+            if (randomResultsBean.getType() == 6) {
+                expertInfoIdList.add(randomResultsBean.getRelateId());
+            }
+        });
+        //查询企业
+        if (taskInfoBean.getTaskType() == (short) 4) {
+            List<EntInfoBean> entInfoBeanList = iEntInfoService.selectByEntIdList(entInfoIdList);
+            List<String> infoBeanList=new ArrayList<>();
+            entInfoBeanList.forEach(entInfoBean -> {
+                infoBeanList.add(entInfoBean.getEntName());
+
+            });
+            data.put("infoBeanList", infoBeanList);
+            data.put("type","1");
+        }
+        //查询专家
+        if (taskInfoBean.getTaskType() == (short) 5) {
+            List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByExpertIdList(expertInfoIdList);
+            List<String> infoBeanList=new ArrayList<>();
+            expertInfoBeanList.forEach(entInfoBean -> {
+                infoBeanList.add(entInfoBean.getExpertName());
+            });
+            data.put("infoBeanList", infoBeanList);
+            data.put("type","2");
+        }
+        return result.success(data, "查询成功");
+    }
 }
 
 
