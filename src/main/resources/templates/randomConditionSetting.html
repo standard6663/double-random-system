@@ -46,11 +46,13 @@
                             <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="title"></sapn>
                             <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="title"></sapn>
                             <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="title"></sapn>
+                            <sapn th:if="${taskType=='4'}" th:text="公用随机" id="trigger"></sapn>
                             <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" id="title"></sapn>
                         </div>
                         <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
                         <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
                         <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
+                        <div onclick="change('4')" class="option" style="opacity: 0;">公用随机</div>
                     </div>
                 </div>
             </div>
@@ -318,6 +320,7 @@
         function change(taskType) {
             window.location.href='entry?taskType='+taskType;
         }
+
     </script>
 </body>
 
