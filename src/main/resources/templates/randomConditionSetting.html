@@ -286,6 +286,12 @@
     function start() {
         var count1 = $("#entNum").val();
         var count2 = $("#expertNum").val();
+        if(count1==""||count1=="null"){
+            count1=0;
+        }
+        if(count2==""||count2=="null"){
+            count2=0;
+        }
         var taskId = "[[${taskId}]]";
         var taskType = "[[${taskType}]]";
         if(taskId==null || taskId=="" || taskId=="null"){

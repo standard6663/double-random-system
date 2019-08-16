@@ -65,5 +65,5 @@ public interface IJgLaboraInfoService {
      *  2019-07-29
      *  @return List<JgLaboraInfoBean>
      */
-    List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(List<String> jgIdList,Integer page,Integer size);
+    List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(List<String> jgIdList,int page,int size);
 }

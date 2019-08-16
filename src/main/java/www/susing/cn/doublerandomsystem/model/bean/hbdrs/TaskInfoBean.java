@@ -15,6 +15,8 @@ public class TaskInfoBean {
 
     private String ipAddress;
 
+    private Short publicType;
+
     public String getTaskId() {
         return taskId;
     }
@@ -58,4 +60,12 @@ public class TaskInfoBean {
     public String getIpAddress() { return ipAddress; }
 
     public void setIpAddress(String ipAddress) { this.ipAddress = ipAddress; }
+
+    public Short getPublicType() {
+        return publicType;
+    }
+
+    public void setPublicType(Short publicType) {
+        this.publicType = publicType;
+    }
 }

@@ -183,11 +183,23 @@
 
     SELECT * FROM EXPERT_INFO <where>
     <if test="expertInfoIdList !=null and expertInfoIdList.size>0">
-      TASK_ID IN
+      EXPERT_ID IN
       <foreach collection="expertInfoIdList" item="item" index="index" open="(" close=")" separator=",">
         #{item}
       </foreach>
+    </if>
 
+
+  </where>
+  </select>
+  <select id="selectExpertInfoBeanByzjIdListFy" resultMap="BaseResultMap">
+
+    SELECT * FROM EXPERT_INFO <where>
+    <if test="qyZjIdList !=null and qyZjIdList.size>0">
+      EXPERT_ID IN
+      <foreach collection="qyZjIdList" item="item" index="index" open="(" close=")" separator=",">
+        #{item}
+      </foreach>
     </if>
 
 

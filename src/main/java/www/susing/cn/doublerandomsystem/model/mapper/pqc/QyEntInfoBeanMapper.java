@@ -75,5 +75,5 @@ public interface QyEntInfoBeanMapper {
      * @date  2019-07-22
      * @return List<QyEntInfoBean>
      */
-    List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(@Param("qyIdList") List<String> qyIdList,@Param("page") Integer page,@Param("size") Integer size);
+    List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(@Param("qyIdList") List<String> qyIdList,@Param("page") int page,@Param("size") int size);
 }

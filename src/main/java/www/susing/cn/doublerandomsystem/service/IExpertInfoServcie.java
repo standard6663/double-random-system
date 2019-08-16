@@ -61,4 +61,14 @@ public interface IExpertInfoServcie {
      *@date  2019-08-05
      */
     void insertExpertInfoBean(List<ExpertInfoBean> expertInfoBeanList,String taskIdByZj);
+
+    /**
+     * 通过专家集合ID分页
+     *@param qyZjIdList 专家集合
+     *@param page 当前页
+     *@param size  每页大小
+     *@date  2019-08-15
+     *@return List<ExpertInfoBean>
+     */
+    List<ExpertInfoBean> selectExpertInfoBeanByzjIdListFy(List<String> qyZjIdList, int page, int size);
 }

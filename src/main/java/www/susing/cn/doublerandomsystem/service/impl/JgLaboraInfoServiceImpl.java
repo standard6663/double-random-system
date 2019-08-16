@@ -86,7 +86,7 @@ public class JgLaboraInfoServiceImpl implements IJgLaboraInfoService {
      *  @return List<JgLaboraInfoBean>
      */
     @Override
-    public List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(List<String> jgIdList,Integer page,Integer size) {
+    public List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(List<String> jgIdList,int page,int size) {
         return jgLaboraInfoBeanMapper.selectJgLaboraInfoBeanByjgIdListFy(jgIdList,page,size);
     }
 }

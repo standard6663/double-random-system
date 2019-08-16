@@ -70,36 +70,37 @@
                     data:{taskId:taskId},
                     success: function (data) {
 
-                        var QYINFO = data.data.infoBeanList;
+                        var QYZJINFO = data.data.infoBeanList;
                         type=data.data.type;
                         if(type=="1"){
                             document.getElementById("qyOrzJ1").innerText="企业";
                             document.getElementById("qyOrzJ2").innerText="企业";
-                        }else {
+                        }else if(type=="2"){
                             document.getElementById("qyOrzJ1").innerText="专家";
                             document.getElementById("qyOrzJ2").innerText="专家";
                         }
-                        for( var i = 0 ; i < QYINFO.length ; i++ ){
+                        for( var i = 0 ; i < QYZJINFO.length ; i++ ){
                             (function(i) {
-                                var LABORANAME = QYINFO[i];
+                                var LABORANAME = QYZJINFO[i];
                                 setTimeout(function() {
                                     if(i%2==0){ companyRandom(LABORANAME);}
+                                    else {
+                                        expertRandom(LABORANAME);
+                                    }
 
                                 }, (i + 1) * 90);
                             })(i)
                         }
-                        var ZJINFO = data.data.infoBeanList;
-                        for( var j = 0 ; j < ZJINFO.length ; j++ ){
+
+                    /*    for( var j = 0 ; j < QYZJINFO.length ; j++ ){
                             (function(j) {
-                                var ZJ_NAME = ZJINFO[j];
+                                var ZJ_NAME = QYZJINFO[j];
                                 setTimeout(function() {
                                     if(j%2==1){expertRandom(ZJ_NAME);}
-
-
                                 }, (j + 1) * 300);
                             })(j)
                         }
-
+*/
                         // setTimeout(function(){window.location.href="resultDisplay.html";}, QYINFO.length * 90 +1500);
 
                     }

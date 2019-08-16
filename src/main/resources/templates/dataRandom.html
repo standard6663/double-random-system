@@ -72,7 +72,7 @@
                     success: function (data) {
 
                         var QYINFO = data.data.jsonArray;
-
+                        if(null!=QYINFO){
                         for( var i = 0 ; i < QYINFO.length ; i++ ){
                             (function(i) {
                                 var LABORANAME = QYINFO[i].dwmc;
@@ -80,16 +80,20 @@
                                     companyRandom(LABORANAME);
                                 }, (i + 1) * 90);
                             })(i)
+                        }}
+
+                            var ZJINFO = data.data.jsonArray1;
+                        if(null!=ZJINFO) {
+                            for (var j = 0; j < ZJINFO.length; j++) {
+                                (function (j) {
+                                    var ZJ_NAME = ZJINFO[j].zjName;
+                                    setTimeout(function () {
+                                        expertRandom(ZJ_NAME);
+                                    }, (j + 1) * 300);
+                                })(j)
+                            }
                         }
-                        var ZJINFO = data.data.jsonArray1;
-                        for( var j = 0 ; j < ZJINFO.length ; j++ ){
-                            (function(j) {
-                                var ZJ_NAME = ZJINFO[j].zjName;
-                                setTimeout(function() {
-                                    expertRandom(ZJ_NAME);
-                                }, (j + 1) * 300);
-                            })(j)
-                        }
+
 
                         // setTimeout(function(){window.location.href="resultDisplay.html";}, QYINFO.length * 90 +1500);
 

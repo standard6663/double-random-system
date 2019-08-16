@@ -85,7 +85,7 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
      * @return  List<QyEntInfoBean>
      */
     @Override
-    public List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(List<String> qyIdList,Integer page,Integer size) {
+    public List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(List<String> qyIdList,int page,int size) {
         return qyEntInfoBeanMapper.selectQyEntInfoByqyIdListFy(qyIdList,page,size);
     }
 

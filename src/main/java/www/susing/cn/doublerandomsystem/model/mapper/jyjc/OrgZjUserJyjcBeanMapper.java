@@ -59,5 +59,5 @@ public interface OrgZjUserJyjcBeanMapper {
      *  2019-07-29
      *  @return List<JgLaboraInfoBean>
      */
-    List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(@Param("jgZjIdList") List<String> jgZjIdList, @Param("page") Integer page,@Param("size") Integer size);
+    List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(@Param("jgZjIdList") List<String> jgZjIdList, @Param("page") int page,@Param("size") int size);
 }

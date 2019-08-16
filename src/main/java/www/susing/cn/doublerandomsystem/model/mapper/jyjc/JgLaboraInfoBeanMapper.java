@@ -77,5 +77,5 @@ public interface JgLaboraInfoBeanMapper {
      *  2019-07-29
      *  @return List<JgLaboraInfoBean>
      */
-    List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(@Param("jgIdList") List<String> jgIdList, @Param("page") Integer page, @Param("size") Integer size);
+    List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(@Param("jgIdList") List<String> jgIdList, @Param("page") int page, @Param("size") int size);
 }

@@ -63,7 +63,7 @@ public class OrgZjUserJyjcServiceImpl implements IOrgZjUserJyjcService {
      *  @return List<JgLaboraInfoBean>
      */
     @Override
-    public List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(List<String> jgZjIdList, Integer page, Integer size) {
+    public List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(List<String> jgZjIdList, int page, int size) {
         return orgZjUserJyjcBeanMapper.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList,page,size);
     }
 }

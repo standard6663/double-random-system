@@ -517,16 +517,16 @@ public class HomeController {
                         zjIdList.add(randomResultsBean.getRelateId());
                     }
                 });
+                if(qyIdList.size()>0){
                 List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
-
-
                 qyEntInfoBeanList.forEach(qyEntInfoBean -> {
                     JSONObject data2 = new JSONObject();
                     data2.put("id", qyEntInfoBean.getId());
                     data2.put("dwmc", qyEntInfoBean.getDecDwmc());
                     jsonArray.add(data2);
                 });
-                data.put("jsonArray", jsonArray);
+                data.put("jsonArray", jsonArray);}
+                if(zjIdList.size()>0){
                 List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(zjIdList);
                 orgZjUserBeanList.forEach(orgZjUserBean -> {
                     JSONObject data3 = new JSONObject();
@@ -534,7 +534,7 @@ public class HomeController {
                     data3.put("zjName", orgZjUserBean.getZjName());
                     jsonArray1.add(data3);
                 });
-                data.put("jsonArray1", jsonArray1);
+                data.put("jsonArray1", jsonArray1);}
                 break;
             case Three:
                 List<String> jgIdList = new ArrayList<>();
@@ -546,16 +546,16 @@ public class HomeController {
                         zjIdList.add(randomResultsBean.getRelateId());
                     }
                 });
+                if(jgIdList.size()>0){
                 List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
-
                 jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
                     JSONObject data2 = new JSONObject();
                     data2.put("id", jgLaboraInfoBean.getLiid());
                     data2.put("dwmc", jgLaboraInfoBean.getLaboraname());
                     jsonArray.add(data2);
                 });
-                data.put("jsonArray", jsonArray);
-
+                data.put("jsonArray", jsonArray);}
+                if(zjIdList.size()>0){
                 List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(zjIdList);
                 orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
                     JSONObject data3 = new JSONObject();
@@ -563,7 +563,7 @@ public class HomeController {
                     data3.put("zjName", orgZjUserJyjcBean.getZjName());
                     jsonArray1.add(data3);
                 });
-                data.put("jsonArray1", jsonArray1);
+                data.put("jsonArray1", jsonArray1);}
                 break;
             default:
                 break;

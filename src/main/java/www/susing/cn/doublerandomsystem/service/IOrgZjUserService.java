@@ -43,5 +43,5 @@ public interface IOrgZjUserService {
      * @date  2019-07-22
      * @return List<OrgZjUserBean>
      */
-    List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(List<String> qyZjIdList, Integer page, Integer size);
+    List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(List<String> qyZjIdList, int page, int size);
 }

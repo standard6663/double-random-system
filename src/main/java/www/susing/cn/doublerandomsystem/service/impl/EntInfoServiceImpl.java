@@ -108,4 +108,16 @@ public class EntInfoServiceImpl implements IEntInfoService{
                 iEntInfoService.insertSelective(newEntInfoBean);
             });
     }
+    /**
+     * 通过任务ID和企业集合插入数据到数据库
+     *@param qyIdList 企业ID集合
+     *@param page 当前页
+     *@param size 每页条数
+     * @date  2019-08-15
+     *  List<EntInfoBean>
+     */
+    @Override
+    public List<EntInfoBean> selectQyEntInfoBeanByqyIdListFy(List<String> qyIdList, int page, int size) {
+        return entInfoBeanMapper.selectQyEntInfoBeanByqyIdLisFy(qyIdList,page,size);
+    }
 }

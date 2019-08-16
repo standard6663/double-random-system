@@ -68,5 +68,5 @@ public interface IQyEntInfoService {
      * @date  2019-07-22
      * @return List<QyEntInfoBean>
      */
-    List<QyEntInfoBean> selectQyEntInfoByqyIdListFy( List<String> qyIdList,Integer page,Integer size);
+    List<QyEntInfoBean> selectQyEntInfoByqyIdListFy( List<String> qyIdList,int page,int size);
 }

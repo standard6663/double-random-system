@@ -112,6 +112,7 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         taskInfoBean.setTaskType((short)4);
         taskInfoBean.setTaskName("企业"+DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
         taskInfoBean.setIpAddress(IpAddress.getipAddress());
+        taskInfoBean.setPublicType((short)1);
         taskInfoBeanMapper.insertSelective(taskInfoBean);
         return taskInfoBean.getTaskId();
 
@@ -128,9 +129,10 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         taskInfoBean.setUsageState((short)1);
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setCreateDate(new Date());
-        taskInfoBean.setTaskType((short)5);
+        taskInfoBean.setTaskType((short)4);
         taskInfoBean.setTaskName("专家"+DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
         taskInfoBean.setIpAddress(IpAddress.getipAddress());
+        taskInfoBean.setPublicType((short)2);
         taskInfoBeanMapper.insertSelective(taskInfoBean);
         return taskInfoBean.getTaskId();
     }

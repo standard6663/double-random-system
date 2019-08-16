@@ -107,4 +107,16 @@ public class ExpertInfoServcieImpl implements IExpertInfoServcie {
         });
 
     }
+    /**
+     * 通过专家集合ID分页
+     *@param qyZjIdList 专家集合
+     *@param page 当前页
+     *@param size  每页大小
+     *@date  2019-08-15
+     *@return List<ExpertInfoBean>
+     */
+    @Override
+    public List<ExpertInfoBean> selectExpertInfoBeanByzjIdListFy(List<String> qyZjIdList, int page, int size) {
+        return expertInfoBeanMapper.selectExpertInfoBeanByzjIdListFy(qyZjIdList,page,size);
+    }
 }

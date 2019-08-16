@@ -360,7 +360,8 @@
     
     <select id="selectOrgZjUserBeanByzjIdList" resultMap="BaseResultMap">
 
-        SELECT ID, ZJ_Name , ZJ_UNITNAME FROM ORG_ZJ_USER WHERE 1=1
+        SELECT ID, ZJ_Name , ZJ_UNITNAME FROM ORG_ZJ_USER
+        <where>
         <if test="zjIdList!=null and  zjIdList.size>0 ">
             AND
             ID IN <foreach collection="zjIdList" index="index" item="item" open="("
@@ -369,19 +370,20 @@
             <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
         </foreach>
         </if>
-
+        </where>
     </select>
     <select id="selectOrgZjUserBeanByzjIdListFy" resultMap="BaseResultMap">
 
-        SELECT ID, ZJ_Name , ZJ_UNITNAME FROM ORG_ZJ_USER WHERE 1=1
+        SELECT ID, ZJ_Name , ZJ_UNITNAME FROM ORG_ZJ_USER <where>
         <if test="qyZjIdList!=null and  qyZjIdList.size>0 ">
             AND
             ID IN <foreach collection="qyZjIdList" index="index" item="item" open="("
                            separator="," close=")">
 
             <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
+
         </foreach>
         </if>
-
+    </where>
     </select>
 </mapper>

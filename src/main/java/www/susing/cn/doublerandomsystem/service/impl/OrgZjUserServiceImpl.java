@@ -59,7 +59,7 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
      * @return List<OrgZjUserBean>
      */
     @Override
-    public List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(List<String> qyZjIdList, Integer page, Integer size) {
+    public List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(List<String> qyZjIdList, int page, int size) {
         return orgZjUserBeanMapper.selectOrgZjUserBeanByzjIdListFy(qyZjIdList,page,size);
     }
 }

@@ -58,4 +58,14 @@ public interface EntInfoBeanMapper {
      * @return List<EntInfoBean>
      */
     List<EntInfoBean> selectByEntIdList(@Param("entInfoIdList") List<String> entInfoIdList);
+
+    /**
+     * 通过任务ID和企业集合插入数据到数据库
+     *@param qyIdList 企业ID集合
+     *@param page 当前页
+     *@param size 每页条数
+     * @date  2019-08-15
+     * @return  List<EntInfoBean>
+     */
+    List<EntInfoBean> selectQyEntInfoBeanByqyIdLisFy(@Param("qyIdList") List<String> qyIdList, @Param("page") int page, @Param("size") int size);
 }

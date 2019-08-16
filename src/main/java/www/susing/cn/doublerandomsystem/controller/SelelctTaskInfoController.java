@@ -167,7 +167,7 @@ public class SelelctTaskInfoController {
         JSONObject data = new JSONObject();
         TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
 
-        if (taskInfoBean.getTaskType() == (short) 4) {
+        if (taskInfoBean.getPublicType() == (short) 1) {
             List<EntInfoBean> entInfoBeanList = iEntInfoService.selectByTaskId(taskId);
             data.put("type","1");
             data.put("taskId", taskId);
@@ -175,7 +175,7 @@ public class SelelctTaskInfoController {
             data.put("listSize",entInfoBeanList.size());
             result.success(data, "查询成功");
         }
-        if (taskInfoBean.getTaskType() == (short) 5) {
+        if (taskInfoBean.getPublicType() == (short) 2) {
             List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByTaskId(taskId);
             data.put("type","2");
             data.put("taskId", taskId);
@@ -183,7 +183,6 @@ public class SelelctTaskInfoController {
             data.put("listSize",expertInfoBeanList.size());
             result.success(data, "查询成功");
         }
-
         return result.success(data, "查询成功");
     }
 
@@ -213,13 +212,13 @@ public class SelelctTaskInfoController {
         taskInfoBean.setUsageState((short) 2);
         iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
         //插入企业到数据库
-        if (taskInfoBean.getTaskType() == (short) 4) {
+        if (taskInfoBean.getPublicType() == (short) 1) {
             List<EntInfoBean> entInfoBeanList = iEntInfoService.selectSjQyByTaskId(taskId, count);
             iRandomResultsService.insertEntInfoBean(entInfoBeanList, taskId);
             return result.success(null, "插入成功");
         }
         //插入专家到数据库
-        if (taskInfoBean.getTaskType() == (short) 5) {
+        if (taskInfoBean.getPublicType() == (short) 2) {
             List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectSjZjByTaskId(taskId, count);
             iRandomResultsService.insertExpertInfoBean(expertInfoBeanList, taskId);
             return result.success(null, "插入成功");
@@ -255,22 +254,21 @@ public class SelelctTaskInfoController {
             }
         });
         //查询企业
-        if (taskInfoBean.getTaskType() == (short) 4) {
+        if (taskInfoBean.getPublicType() == (short) 1) {
             List<EntInfoBean> entInfoBeanList = iEntInfoService.selectByEntIdList(entInfoIdList);
             List<String> infoBeanList=new ArrayList<>();
             entInfoBeanList.forEach(entInfoBean -> {
                 infoBeanList.add(entInfoBean.getEntName());
-
             });
             data.put("infoBeanList", infoBeanList);
             data.put("type","1");
         }
         //查询专家
-        if (taskInfoBean.getTaskType() == (short) 5) {
+        if (taskInfoBean.getPublicType() == (short) 2) {
             List<ExpertInfoBean> expertInfoBeanList = iExpertInfoServcie.selectByExpertIdList(expertInfoIdList);
             List<String> infoBeanList=new ArrayList<>();
-            expertInfoBeanList.forEach(entInfoBean -> {
-                infoBeanList.add(entInfoBean.getExpertName());
+            expertInfoBeanList.forEach(expertInfoBean -> {
+                infoBeanList.add(expertInfoBean.getExpertName());
             });
             data.put("infoBeanList", infoBeanList);
             data.put("type","2");

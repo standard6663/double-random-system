@@ -967,11 +967,11 @@ FROM
 		FROM
 			D_XZQH
 		WHERE
-			XZQH_DM <foreach collection="xzqhIdList" index="index" item="item" open="("
+			XZQH_DM IN <foreach collection="xzqhIdList" index="index" item="item" open="("
                              separator="," close=")">
     #{item,jdbcType=VARCHAR}
   </foreach>
-		OR XZQH_FDM <foreach collection="xzqhIdList" index="index" item="item" open="("
+		OR XZQH_FDM IN<foreach collection="xzqhIdList" index="index" item="item" open="("
                              separator="," close=")">
     #{item,jdbcType=VARCHAR}
   </foreach>
@@ -1001,11 +1001,11 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
       FROM
       D_XZQH
       WHERE
-      XZQH_DM <foreach collection="xzqhIdList" index="index" item="item" open="("
+      XZQH_DM IN  <foreach collection="xzqhIdList" index="index" item="item" open="("
                        separator="," close=")">
       #{item,jdbcType=VARCHAR}
     </foreach>
-      OR XZQH_FDM <foreach collection="xzqhIdList" index="index" item="item" open="("
+      OR XZQH_FDM IN <foreach collection="xzqhIdList" index="index" item="item" open="("
                            separator="," close=")">
       #{item,jdbcType=VARCHAR}
     </foreach>
