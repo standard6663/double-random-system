@@ -8,6 +8,17 @@
   flex-direction: column;
   overflow: hidden;
 }
+@keyframes flash {
+  0% {
+    background-position: center 0px;
+  }
+  50% {
+    background-position: center 6px;
+  }
+  100% {
+    background-position: center 12px;
+  }
+}
 .page .video-bg {
   position: absolute;
   top: 0;
@@ -28,12 +39,28 @@
   position: relative;
   z-index: 2;
 }
-.page .header .left-area,
+.page .header .left-area{
+  color: #2cd5ff;
+  flex: 1;
+  height: 92px;
+  background-image: url(../images/header-bg.png);
+  background-repeat: repeat no-repeat;
+}
 .page .header .right-area {
   flex: 1;
   height: 92px;
   background-image: url(../images/header-bg.png);
   background-repeat: repeat no-repeat;
+  color: #2cd5ff;
+}
+.page .header .left-area .agency {
+  font-size: 18px;
+  line-height: 34px;
+}
+.page .header .left-area .dropdown {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 32px;
 }
 .page .header .title {
   width: 840px;
@@ -47,6 +74,12 @@
   letter-spacing: 2px;
   line-height: 72px;
   text-shadow: 0px 2px 12px #071740;
+}
+.page .header .left-area .dropdown .trigger {
+  padding-left: 60px;
+  position: relative;
+  color: rgba(44, 213, 255, 0.7);
+  z-index: 200;
 }
 .page .tab {
   margin: 2px 50px 0 50px;
@@ -1086,6 +1119,7 @@ table {
   border-collapse: collapse;
   border-spacing: 0px;
 }
+
 table td {
   padding: 0;
 }
@@ -1097,3 +1131,54 @@ body {
   width: 100%;
   height: 100%;
 }
+.page .header .right-area .agency {
+  font-size: 18px;
+  line-height: 34px;
+}
+.page .header .right-area .dropdown .trigger {
+  padding-right: 22px;
+  position: relative;
+  color: rgba(44, 213, 255, 0.7);
+  z-index: 200;
+}
+.page .header .right-area .dropdown .trigger:before {
+  content: '';
+  width: 16px;
+  height: 24px;
+  position: absolute;
+  background-position: center center;
+  background-repeat: no-repeat;
+  top: 4px;
+  right: 0;
+  background-image: url(../images/dropdown.png);
+  display: block;
+  animation: flash .6s linear infinite;
+}
+.page .header .right-area .dropdown .option {
+  display: block;
+  color: #2cd5ff;
+  width: 190px;
+  z-index: 199;
+  height: 32px;
+  text-align: center;
+  line-height: 32px;
+  font-size: 16px;
+  position: absolute;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-image: url(../images/expert-min.png);
+}
+.page .header .right-area .action-area {
+  text-align: right;
+  float: right;
+  padding-right: 30px;
+}
+.page .header .right-area .dropdown {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 32px;
+}
+
+
+

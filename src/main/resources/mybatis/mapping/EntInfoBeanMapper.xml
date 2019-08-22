@@ -192,9 +192,9 @@ SELECT * FROM ENT_INFO
   <select id="selectQyEntInfoBeanByqyIdLisFy" resultMap="BaseResultMap">
     SELECT * FROM ENT_INFO
     <where>
-      <if test="qyIdList !=null and qyIdList.size>0">
+      <if test="newqyIdList !=null and newqyIdList.size>0">
         ENT_ID IN
-        <foreach collection="qyIdList" item="item" index="index" open="(" close=")" separator=",">
+        <foreach collection="newqyIdList" item="item" index="index" open="(" close=")" separator=",">
           #{item}
         </foreach>
       </if>

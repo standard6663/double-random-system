@@ -36,7 +36,14 @@
             <video src="./video/dataFlowInto.mp4" class="video" autoplay="autoplay"></video>
         </div>
         <div class="header">
-            <div class="left-area"></div>
+            <div class="left-area">
+                <div class="agency">&nbsp;&nbsp;&nbsp;</div>
+                <div class="dropdown">
+                    <div class="trigger" onclick="sjjg()">
+                        <sapn>随机结果</sapn>
+                    </div>
+                </div>
+            </div>
             <div class="title">行政监督检查工作台</div>
             <div class="right-area">
                 <div class="action-area">
@@ -46,7 +53,7 @@
                             <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" id="title"></sapn>
                             <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" id="title"></sapn>
                             <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" id="title"></sapn>
-                            <sapn th:if="${taskType=='4'}" th:text="公用随机" id="trigger"></sapn>
+                            <sapn th:if="${taskType=='4'}" th:text="公用随机" id="title"></sapn>
                             <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" id="title"></sapn>
                         </div>
                         <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
@@ -62,7 +69,7 @@
             <div class="left-holder"></div>
             <div class="tab-bar">
                 <a class="tab-item" th:href="@{/entry(taskId=${taskId},taskType=${taskType})}">源数据选择</a>
-                <a class="tab-item current" href="javascript:void(0);">随机条件设置</a>
+                <a class="tab-item current" th:href="@{/randomConditionSetting(taskId=${taskId},taskType=${taskType})}">随机条件设置</a>
                 <a class="tab-item" href="javascript:void(0);">随机结果</a>
             </div>
             <div class="right-holder"></div>
@@ -216,7 +223,6 @@
                 timedCount();
             }, time)
         }
-
     }
 
     var index2 = 0;
@@ -320,7 +326,12 @@
         function change(taskType) {
             window.location.href='entry?taskType='+taskType;
         }
-
+    </script>
+    <script>
+        //随机结果
+        function sjjg() {
+            window.location.href='resultDisplay666'
+        }
     </script>
 </body>
 

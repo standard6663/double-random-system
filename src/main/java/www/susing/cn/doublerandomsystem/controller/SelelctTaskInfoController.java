@@ -19,6 +19,7 @@ import www.susing.cn.doublerandomsystem.util.EasyExcelUtil;
 import www.susing.cn.doublerandomsystem.util.IpAddress;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.io.InputStream;
 import java.util.*;
 
@@ -49,20 +50,21 @@ public class SelelctTaskInfoController {
      */
     @RequestMapping("/selectTaskInfoByIp")
     @ResponseBody
-    public Object selectTaskInfoByIp(String taskId) {
+    public Object selectTaskInfoByIp(String taskId,HttpServletRequest request) {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
 
         //通过任务Id查询任务
         if(taskId!=null){
             TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+            if(taskInfoBean.getTaskType()==(short)4){
             if(taskInfoBean.getUsageState()==(short)1){
                 data.put("taskInfoBeanId", taskInfoBean.getTaskId());
                 return result.success(data, "查询成功");
-            }
+            }}
         }
         //通过Ip查询任务
-        String ipAddress = IpAddress.getipAddress();
+        String ipAddress = IpAddress.getIpAddr(request);
         List<TaskInfoBean> taskInfoBeanList= iTaskInfoService.selectByIpAddress(ipAddress);
         if (taskInfoBeanList == null) {
             data.put("taskInfoBeanId",null);
@@ -70,9 +72,10 @@ public class SelelctTaskInfoController {
         }
         if(taskInfoBeanList.size()!=0){
             taskInfoBeanList.forEach(taskInfoBean -> {
+                if(taskInfoBean.getTaskType()==(short)4){
                 if(taskInfoBean.getUsageState()==(short)1){
                     data.put("taskInfoBeanId", taskInfoBean.getTaskId());
-                }
+                }}
             });
         }
         return result.success(data, "查询成功");
@@ -88,7 +91,7 @@ public class SelelctTaskInfoController {
     @RequestMapping("/excelUtils")
     public Object excelUtils(
             @RequestParam("file") MultipartFile file
-            ,String taskId) {
+            ,String taskId,HttpServletRequest request) {
 
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
@@ -110,7 +113,7 @@ public class SelelctTaskInfoController {
             String type = lists.get(0).get(1);
             //插入到数据库
             if ("1".equals(type)) {
-                String newTaskId = iTaskInfoService.insertEntInfoBean();
+                String newTaskId = iTaskInfoService.insertEntInfoBean(request);
                 data.put("taskId", newTaskId);
                 for (int i = 2; i < lists.size(); i++) {
                     EntInfoBean entInfoBean = new EntInfoBean();
@@ -130,7 +133,7 @@ public class SelelctTaskInfoController {
                 }
             }
             if ("2".equals(type)) {
-                String newTaskId = iTaskInfoService.insertExpertInfoBean();
+                String newTaskId = iTaskInfoService.insertExpertInfoBean(request);
                 data.put("taskId", newTaskId);
                 for (int i = 2; i < lists.size(); i++) {
                     ExpertInfoBean expertInfoBean = new ExpertInfoBean();

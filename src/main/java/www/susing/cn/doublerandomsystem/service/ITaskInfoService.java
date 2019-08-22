@@ -1,7 +1,8 @@
 package www.susing.cn.doublerandomsystem.service;
-import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
+
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
 import java.util.List;
 /**
@@ -19,7 +20,7 @@ public interface ITaskInfoService {
      * @date  2019-07-23
      * @return String 任务Id
      */
-    String insert();
+    String insert(HttpServletRequest request);
 
 
     /**
@@ -35,7 +36,7 @@ public interface ITaskInfoService {
      * @return String 任务Id
      */
 
-    String insertJyjc();
+    String insertJyjc(HttpServletRequest request);
 
     /**
      * 通过任务时间或者任务名称或者任务类型查询任务
@@ -69,12 +70,12 @@ public interface ITaskInfoService {
      * @date  2019-8-6
      * @return String
      */
-    String insertEntInfoBean();
+    String insertEntInfoBean(HttpServletRequest request);
     /**
      * 插入专家任务
      * @date  2019-8-6
      * @return String
      */
-    String insertExpertInfoBean();
+    String insertExpertInfoBean(HttpServletRequest request);
 
 }

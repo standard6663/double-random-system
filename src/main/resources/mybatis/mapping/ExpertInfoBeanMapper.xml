@@ -195,14 +195,12 @@
   <select id="selectExpertInfoBeanByzjIdListFy" resultMap="BaseResultMap">
 
     SELECT * FROM EXPERT_INFO <where>
-    <if test="qyZjIdList !=null and qyZjIdList.size>0">
+    <if test="zjIdList !=null and zjIdList.size>0">
       EXPERT_ID IN
-      <foreach collection="qyZjIdList" item="item" index="index" open="(" close=")" separator=",">
+      <foreach collection="zjIdList" item="item" index="index" open="(" close=")" separator=",">
         #{item}
       </foreach>
     </if>
-
-
   </where>
   </select>
 </mapper>

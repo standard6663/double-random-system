@@ -77,7 +77,10 @@ public class HbxzController {
      */
     @RequestMapping("/dataConditionSetting")
     public String dataConditionSetting(HttpServletRequest request) {
-        getAndSetParam(request);
+        String taskId = request.getParameter("taskId");
+        request.setAttribute("taskId", taskId);
+        String taskType = request.getParameter("taskType");
+        request.setAttribute("taskType", taskType);
         return "/dataConditionSetting";
     }
     /**
@@ -85,8 +88,7 @@ public class HbxzController {
      */
     @RequestMapping("/qyOrZjSjResult")
     public String qyOrZjSjResult(HttpServletRequest request) {
-        String taskId = request.getParameter("taskId");
-        request.setAttribute("taskId", taskId);
+        getAndSetParam(request);
         return "/qyOrZjSjResult";
     }
 
@@ -100,12 +102,13 @@ public class HbxzController {
 
 
     /**
-     * 搜索任务
+     * 随机结果
      */
     @RequestMapping("/resultDisplay666")
     public String resultDisplay666() {
         return "/resultDisplay666";
     }
+
 
     /**
      * 传入参数并返回

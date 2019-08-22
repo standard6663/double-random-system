@@ -8,6 +8,7 @@ import www.susing.cn.doublerandomsystem.util.DateUtil;
 import www.susing.cn.doublerandomsystem.util.IpAddress;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -29,13 +30,14 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
      * @return String 任务Id
      */
     @Override
-    public String insert() {
+    public String insert(HttpServletRequest request) {
         TaskInfoBean taskInfoBean=new TaskInfoBean();
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setTaskName("证后监督检查"+ DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
         taskInfoBean.setTaskType((short)1);
         taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setUsageState((short)1);
+        taskInfoBean.setIpAddress(IpAddress.getIpAddr(request));
         taskInfoBeanMapper.insertSelective(taskInfoBean);
         return taskInfoBean.getTaskId();
     }
@@ -52,13 +54,14 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
     }
 
     @Override
-    public String insertJyjc() {
+    public String insertJyjc(HttpServletRequest request) {
         TaskInfoBean taskInfoBean=new TaskInfoBean();
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setTaskName("检验检测机构资质认定飞行检查"+ DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
         taskInfoBean.setTaskType((short)3);
         taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setUsageState((short)1);
+        taskInfoBean.setIpAddress(IpAddress.getIpAddr(request));
         taskInfoBeanMapper.insertSelective(taskInfoBean);
         return taskInfoBean.getTaskId();
 
@@ -104,14 +107,14 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
      * @date  2019-8-6
      */
     @Override
-    public String insertEntInfoBean() {
+    public String insertEntInfoBean(HttpServletRequest request) {
         TaskInfoBean taskInfoBean=new TaskInfoBean();
         taskInfoBean.setUsageState((short)1);
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setTaskType((short)4);
         taskInfoBean.setTaskName("企业"+DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
-        taskInfoBean.setIpAddress(IpAddress.getipAddress());
+        taskInfoBean.setIpAddress(IpAddress.getIpAddr(request));
         taskInfoBean.setPublicType((short)1);
         taskInfoBeanMapper.insertSelective(taskInfoBean);
         return taskInfoBean.getTaskId();
@@ -124,14 +127,14 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
      * @return String
      */
     @Override
-    public String insertExpertInfoBean() {
+    public String insertExpertInfoBean(HttpServletRequest request) {
         TaskInfoBean taskInfoBean=new TaskInfoBean();
         taskInfoBean.setUsageState((short)1);
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setTaskType((short)4);
         taskInfoBean.setTaskName("专家"+DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
-        taskInfoBean.setIpAddress(IpAddress.getipAddress());
+        taskInfoBean.setIpAddress(IpAddress.getIpAddr(request));
         taskInfoBean.setPublicType((short)2);
         taskInfoBeanMapper.insertSelective(taskInfoBean);
         return taskInfoBean.getTaskId();

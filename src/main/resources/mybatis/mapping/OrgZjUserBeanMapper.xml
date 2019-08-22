@@ -374,7 +374,8 @@
     </select>
     <select id="selectOrgZjUserBeanByzjIdListFy" resultMap="BaseResultMap">
 
-        SELECT ID, ZJ_Name , ZJ_UNITNAME FROM ORG_ZJ_USER <where>
+        SELECT ID, ZJ_Name , ZJ_UNITNAME FROM ORG_ZJ_USER
+        <where>
         <if test="qyZjIdList!=null and  qyZjIdList.size>0 ">
             AND
             ID IN <foreach collection="qyZjIdList" index="index" item="item" open="("

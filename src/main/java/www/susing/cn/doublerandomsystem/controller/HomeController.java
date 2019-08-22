@@ -246,7 +246,7 @@ public class HomeController {
         switch (type) {
             case One:
                 if (StringUtil.isEmpty(taskId)) {
-                    String taskInfoId = iTaskInfoService.insert();
+                    String taskInfoId = iTaskInfoService.insert(request);
                     iFilterConditionService.insert(filterConditionBeans, taskInfoId);
                     data.put("taskInfoId", taskInfoId);
                 } else {
@@ -261,7 +261,7 @@ public class HomeController {
                 break;
             case Three:
                 if (StringUtil.isEmpty(taskId)) {
-                    String taskInfoId = iTaskInfoService.insertJyjc();
+                    String taskInfoId = iTaskInfoService.insertJyjc(request);
                     iFilterConditionService.insert(filterConditionBeans, taskInfoId);
                     data.put("taskInfoId", taskInfoId);
                 } else {

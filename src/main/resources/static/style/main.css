@@ -28,7 +28,13 @@
   position: relative;
   z-index: 200;
 }
-.page .header .left-area,
+.page .header .left-area{
+  color: #2cd5ff;
+  flex: 1;
+  height: 92px;
+  background-image: url(../images/header-bg.png);
+  background-repeat: repeat no-repeat;
+}
 .page .header .right-area {
   flex: 1;
   height: 92px;
@@ -60,13 +66,30 @@
   font-size: 18px;
   line-height: 34px;
 }
+
+.page .header .left-area .agency {
+  font-size: 18px;
+  line-height: 34px;
+}
+
 .page .header .right-area .dropdown {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 32px;
+}
+.page .header .left-area .dropdown {
   margin-top: 12px;
   font-size: 16px;
   line-height: 32px;
 }
 .page .header .right-area .dropdown .trigger {
   padding-right: 22px;
+  position: relative;
+  color: rgba(44, 213, 255, 0.7);
+  z-index: 200;
+}
+.page .header .left-area .dropdown .trigger {
+  padding-left: 60px;
   position: relative;
   color: rgba(44, 213, 255, 0.7);
   z-index: 200;

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,54 +10,121 @@
     <link rel="stylesheet" type="text/css" href="./js/layui/css/layui.css">
     <script src="./js/layui/layui.js"></script>
     <script src="./js/jquery-3.4.0.min.js"></script>
+    <script src="./js/anime.min.js"></script>
     <script src="./js/echarts.min.js"></script>
     <script src="./js/jquery.nicescroll.min.js"></script>
     <script>
         $(document).ready(function () {
             $('.random-result-displayer').niceScroll({
-                horizrailenabled: false,
+                autohidemode: "leave",
+                cursorcolor: "#2cd5ff",
+                cursoropacitymax: .7,
+                zindex: "100",
             });
         });
     </script>
+
+    <style type="text/css">
+        .dropdown1{
+            font-size: 16px;
+            transition: background-image 0.2s;
+            background-image: url(../images/input.png);
+            border: none;
+            background-color: rgba(0, 0, 0, 0);
+            width: 284px;
+            height: 45px;
+            margin-right: 24px;
+            box-sizing: border-box;
+            color: #2cd5ff;
+        }
+        .option1{
+            display: block;
+            color: #2cd5ff;
+            width: 270px;
+            z-index: 199;
+            height: 32px;
+            text-align: center;
+            line-height: 32px;
+            font-size: 16px;
+            position: absolute;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background-image: url(../images/expert.png);
+            margin-left: 8px;
+        }
+        .trigger1{
+            padding-right: 22px;
+            position: relative;
+            color: rgba(44, 213, 255, 0.7);
+            z-index: 200;
+        }
+    </style>
     <title>entry</title>
 </head>
 
 <body>
 <div class="page">
     <div class="header">
-        <div class="left-area"></div>
+        <div class="left-area">
+            <div class="agency">&nbsp;&nbsp;&nbsp;  </div>
+            <div class="dropdown">
+                <div class="trigger" onclick="sjjg()">
+                    <sapn>随机结果</sapn>
+                </div>
+            </div>
+        </div>
         <div class="title">行政监督检查工作台</div>
-        <div class="right-area"></div>
+        <div class="right-area">
+
+            <div class="action-area">
+                <div class="agency">湖北省市场监督管理局</div>
+                <div class="dropdown">
+                    <div onclick="dropdown()" class="trigger">
+                        <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" ></sapn>
+                        <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" ></sapn>
+                        <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" ></sapn>
+                        <sapn th:if="${taskType=='4'}" th:text="公用随机" ></sapn>
+                        <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="证后监督检查双随机" ></sapn>
+                    </div>
+                    <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
+                    <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
+                    <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
+                    <div onclick="change('4')" class="option" style="opacity: 0;">公用随机</div>
+                </div>
+            </div>
+
+        </div>
     </div>
 
-    <!--<div class="tab">
-        <div class="left-holder"></div>
-        <div class="tab-bar">
-            <a href="entry.html" class="tab-item">源数据选择</a>
-            <a href="dataRandom.html" class="tab-item current">随机结果</a>
-        </div>
-        <div class="right-holder"></div>
-    </div>-->
+
     <form id="form1">
-    <div class="result-filter">
+        <div class="result-filter">
 
             <div class="label">任务名称：</div>
             <input type="text" class="input" id="taskName" name="taskName">
             <div class="label">任务类型：</div>
-            <select class="dropdown" id="taskType" name="taskType">
-                <option selected="selected" disabled="disabled" value="0">&nbsp;&nbsp;&nbsp;请选择</option>
-                <option value="1" >&nbsp;&nbsp;&nbsp;证后监督检查</option>
-                <option value="2" >&nbsp;&nbsp;&nbsp;产品质量监督抽查</option>
-                <option value="3" >&nbsp;&nbsp;&nbsp;检验检测机构资质认定飞行检查</option>
-                <option value="4" >&nbsp;&nbsp;&nbsp;公共部分</option>
 
-            </select>
+
+            <div class="dropdown1">
+                <div onclick="dropdown1()" class="trigger1" >
+                    <input type="hidden" id="taskType1" name="taskType"  />
+                    <div style="color: #2cd5ff;">
+                    <sapn  id="title" >&nbsp;&nbsp;&nbsp;</sapn>
+                    </div>
+                </div>
+                <div  class="option1" style="opacity: 0;"  onclick="rwlx('1')">证后监督检查双随机</div>
+                <div  class="option1" style="opacity: 0;"  onclick="rwlx('2')">产品质量监督抽查</div>
+                <div  class="option1" style="opacity: 0;"  onclick="rwlx('3')">检验检测机构资质认定飞行检查</div>
+                <div  class="option1" style="opacity: 0;"  onclick="rwlx('4')">公共部分</div>
+            </div>
+
             <div class="label">日期</div>
-            <input type="date" class="input" id="createDate" name="createDate">
+            <input type="text" class="input" id="createDate" name="createDate">
             <div class="search button" id="seek">搜索</div>
             <div class="reset button" id="close">清空条件</div>
 
-    </div>
+        </div>
     </form>
     <div class="random-result-displayer">
 
@@ -75,126 +143,7 @@
                 </div>
 
                 <div id="content"></div>
-                <!--  <div class="info-area" >
-                      <span class="label">任务名称：</span><span class="info">任务名称</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">任务名称：</span><span class="info">任务名称</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">任务名称：</span><span class="info">任务名称</span>
-                  </div>
-                  <div class="table-container">
-                      <div class="table-area triple">
-                          <table class="table">
-                              <thead class="table-head">
-                                  <tr>
-                                      <th>企业名称</th>
-                                      <th>统一社会信用代码</th>
-                                      <th>地址</th>
-                                  </tr>
-                              </thead>
-                              <tbody  class="table-body" id="qy">
-                                  <tr>
-                                      <td>湖北天下第一有限公司</td>
-                                      <td>92464564212xsdfa</td>
-                                      <td>洪山路珞喻路光谷银座</td>
-                                  </tr>
-                                  <tr>
-                                      <td>湖北天下第十一电器有限公司</td>
-                                      <td>92464564212xsd324fa</td>
-                                      <td>洪山路珞喻路光谷银座1栋3022</td>
-                                  </tr>
-                                  <tr>
-                                      <td>湖北天下第一有限公司</td>
-                                      <td>92464564212xsdfa</td>
-                                      <td>洪山路珞喻路光谷银座</td>
-                                  </tr>
-                                  <tr>
-                                      <td>湖北天下第十一电器有限公司</td>
-                                      <td>92464564212xsd324fa</td>
-                                      <td>洪山路珞喻路光谷银座1栋3022</td>
-                                  </tr>
-                                  <tr>
-                                      <td>湖北天下第一有限公司</td>
-                                      <td>92464564212xsdfa</td>
-                                      <td>洪山路珞喻路光谷银座</td>
-                                  </tr>
-                                  <tr>
-                                      <td>湖北天下第十一电器有限公司</td>
-                                      <td>92464564212xsd324fa</td>
-                                      <td>洪山路珞喻路光谷银座1栋3022</td>
-                                  </tr>
-                                  <tr>
-                                      <td>湖北天下第一有限公司</td>
-                                      <td>92464564212xsdfa</td>
-                                      <td>洪山路珞喻路光谷银座</td>
-                                  </tr>
-                                  <tr>
-                                      <td>湖北天下第十一电器有限公司</td>
-                                      <td>92464564212xsd324fa</td>
-                                      <td>洪山路珞喻路光谷银座1栋3022</td>
-                                  </tr>
-                                  <tr>
-                                      <td>湖北天下第一有限公司</td>
-                                      <td>92464564212xsdfa</td>
-                                      <td>洪山路珞喻路光谷银座</td>
-                                  </tr>
-                                  <tr>
-                                      <td>湖北天下第十一电器有限公司</td>
-                                      <td>92464564212xsd324fa</td>
-                                      <td>洪山路珞喻路光谷银座1栋3022</td>
-                                  </tr>
-                              </tbody>
-                          </table>
-                          <div class="pagination">
-                              <div class="prev">上一页</div>
-                              <div class="next">上一页</div>
-                          </div>
-                      </div>
-                      <div class="table-area double">
-                          <table class="table">
-                              <thead class="table-head">
-                                  <tr>
-                                      <th>专家名称</th>
-                                      <th>所属单位</th>
-                                  </tr>
-                              </thead>
-                              <tbody class="table-body">
-                                  <tr>
-                                      <td>名名字</td>
-                                      <td>湖北天下第一有限公司</td>
-                                  </tr>
-                                  <tr>
-                                      <td>名名字</td>
-                                      <td>湖北天下第十一电器有限公司</td>
-                                  </tr>
-                                  <tr>
-                                      <td>名名字</td>
-                                      <td>湖北天下第一有限公司</td>
-                                  </tr>
-                                  <tr>
-                                      <td>名名字</td>
-                                      <td>湖北天下第十一电器有限公司</td>
-                                  </tr>
-                                  <tr>
-                                      <td>名名字</td>
-                                      <td>湖北天下第一有限公司</td>
-                                  </tr>
-                                  <tr>
-                                      <td>名名字</td>
-                                      <td>湖北天下第十一电器有限公司</td>
-                                  </tr>
-                                  <tr>
-                                      <td>名名字</td>
-                                      <td>湖北天下第一有限公司</td>
-                                  </tr>
-                                  <tr>
-                                      <td>名名字</td>
-                                      <td>湖北天下第十一电器有限公司</td>
-                                  </tr>
-                              </tbody>
-                          </table>
-                          <div class="pagination">
-                              <div class="prev">上一页</div>
-                              <div class="next">上一页</div>
-                          </div>
-                      </div>
-                  </div>-->
+
 
             </div>
         </div>
@@ -202,7 +151,69 @@
 </div>
 </div>
 
+<!--
+<script src="./js/map.js"></script>-->
 <script>
+    var isClose = true;
+    function dropdown() {
+        if (isClose) {
+            anime({
+                targets: '.dropdown .option',
+                translateY: anime.stagger(42, {
+                    start: 12
+                }),
+                opacity: [0, 1],
+                delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+            });
+        } else {
+            anime({
+                targets: '.dropdown .option',
+                translateY: anime.stagger(-42),
+                opacity: [1, 0],
+                delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+            });
+        }
+        isClose = !isClose;
+    }
+</script>
+
+<script>
+    var isClose = true;
+    function dropdown1() {
+        if (isClose) {
+            anime({
+                targets: '.dropdown1 .option1',
+                translateY: anime.stagger(42, {
+                    start: 12
+                }),
+                opacity: [0, 1],
+                delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+            });
+        } else {
+            anime({
+                targets: '.dropdown1 .option1',
+                translateY: anime.stagger(-42),
+                opacity: [1, 0],
+                delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+            });
+        }
+        isClose = !isClose;
+    }
+</script>
+
+
+
+
+<script>
+    //改变任务类型
+    function change(taskType) {
+        window.location.href='entry?taskType='+taskType;
+    }
+</script>
+
+<script>
+
+
     $(function() {
         getAll();
 
@@ -213,7 +224,8 @@
 
         $("#close").click(function(e) {
             $("#taskName").val("");
-            $("#taskType").val("0");
+            document.getElementById("title").innerHTML="";
+            $("#taskType1").val("");
             $("#createDate").val("");
         });
     });
@@ -227,10 +239,9 @@
             data:$("#form1").serialize(),
             success: function (data) {
                 var taskList=data.data.jsonArray;
-
                 for(var i=0;i<taskList.length;i++){
-                    var cont = "";
 
+                    var cont = "";
                     cont += "<div class=\"info-area\">";
                     cont += "<span class=\"infp\">任务名称：</span>";
                     cont += "<span class=\"label\">"+taskList[i].taskName+"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
@@ -250,45 +261,105 @@
                     cont += "<span class=\"label\">"+taskList[i].createDate+"</span>";
                     cont += "</div>";
                     cont += "<div class=\"table-container\">";
-                    cont += "<div class=\"table-area triple\">";
-                    cont += "<table class=\"table\">";
-                    cont += "<thead class=\"table-head\">";
-                    cont += "<tr>";
-                    cont += "<th>企业名称</th>";
-                    cont += "<th>统一社会信用代码</th>";
-                    cont += "<th>地址</th>";
-                    cont += "<tr>";
-                    cont += "</thead>";
-                    cont += "<tbody id=\"qy-"+taskList[i].taskId+"\" class=\"table-body\"></tbody>";
-                    cont += "</table>";
+
+                        if(taskList[i].publicType==1){
+                           /* cont += "<div class=\"table-area triple\">";
+                            cont += "<table class=\"table\">";
+                            cont += "<thead class=\"table-head\">";
+                            cont += "<tr>";
+                            cont += "<th>企业名称</th>";
+                            cont += "<th>统一社会信用代码</th>";
+                            cont += "<th>地址</th>";
+                            cont += "<tr>";
+                            cont += "</thead>";
+                            cont += "<tbody id=\"qy-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
+                            cont += "</table>";
 
 
-                    /*cont += "<div  id=\"qyPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
-                    cont += " <div class=\"pagination\" >";
-                    cont += "<div class=\"prev\">上一页</div>";
-                    cont += "<div class=\"prev\">下一页</div>";
-                    cont += "</div>";
-                    cont += "</div>";
+                            /!*cont += "<div  id=\"qyPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*!/
+                            cont += " <div class=\"pagination\" >";
+                            cont += "<div class=\"prev\">上一页</div>";
+                            cont += "<div class=\"prev\">下一页</div>";
+                            cont += "</div>";
+                            cont += "</div>";*/
+                            cont += "<div class=\"table-area double\">";
+                            cont += "<table class=\"table\">";
+                            cont += "<thead class=\"table-head\">";
+                            cont += "<tr>";
+                            cont += "<th >企业名称</th>";
+                            cont += "<th >统一社会信用代码</th>";
+                            cont += "<th >地址</th>";
+                            cont += "<tr>";
+                            cont += "</thead>";
+                            cont += "<tbody id=\"qy-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
+                            cont += "</table>";
+                            /*cont += "<div  id=\"qyPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
+                            cont += "<div class=\"pagination\" >";
+                            cont += "<div class=\"prev\">上一页</div>";
+                            cont += "<div class=\"next\">下一页</div>";
+                            cont += "</div>";
+                            cont += "</div>";
+                        }
+                        else if(taskList[i].publicType==null){
+                            cont += "<div class=\"table-area triple\">";
+                            cont += "<table class=\"table\">";
+                            cont += "<thead class=\"table-head\">";
+                            cont += "<tr>";
+                            cont += "<th>企业名称</th>";
+                            cont += "<th>统一社会信用代码</th>";
+                            cont += "<th>地址</th>";
+                            cont += "<tr>";
+                            cont += "</thead>";
+                            cont += "<tbody id=\"qy-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
+                            cont += "</table>";
 
-                    cont += "<div class=\"table-area double\">";
-                    cont += "<table class=\"table\">";
-                    cont += "<thead class=\"table-head\">";
-                    cont += "<tr>";
-                    cont += "<th>专家名称</th>";
-                    cont += "<th>所属单位</th>";
-                    cont += "<tr>";
-                    cont += "</thead>";
+                            /*cont += "<div  id=\"qyPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
+                            cont += " <div class=\"pagination\" >";
+                            cont += "<div class=\"prev\">上一页</div>";
+                            cont += "<div class=\"prev\">下一页</div>";
+                            cont += "</div>";
+                            cont += "</div>";
+                        }
 
 
-                    cont += "<tbody id=\"zj-"+taskList[i].taskId+"\" class=\"table-body\"></tbody>";
-                    cont += "</table>";
 
-                    /*cont += "<div  id=\"zjPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
-                    cont += "<div class=\"pagination\" >";
-                    cont += "<div class=\"prev\">上一页</div>";
-                    cont += "<div class=\"next\">下一页</div>";
-                    cont += "</div>";
-                    cont += "</div>";
+                    if(taskList[i].publicType==2){
+                        cont += "<div class=\"table-area double\">";
+                        cont += "<table class=\"table\">";
+                        cont += "<thead class=\"table-head\">";
+                        cont += "<tr>";
+                        cont += "<th>专家名称</th>";
+                        cont += "<th>所属单位</th>";
+                        cont += "<th>所属领域</th>";
+                        cont += "<tr>";
+                        cont += "</thead>";
+                        cont += "<tbody id=\"zj-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
+                        cont += "</table>";
+                        /*cont += "<div  id=\"zjPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
+                        cont += "<div class=\"pagination\" >";
+                        cont += "<div class=\"prev\">上一页</div>";
+                        cont += "<div class=\"next\">下一页</div>";
+                        cont += "</div>";
+                        cont += "</div>";
+                    }
+                    else if(taskList[i].publicType==null){
+                        cont += "<div class=\"table-area double\">";
+                        cont += "<table class=\"table\">";
+                        cont += "<thead class=\"table-head\">";
+                        cont += "<tr>";
+                        cont += "<th>专家名称</th>";
+                        cont += "<th>所属单位</th>";
+                        cont += "<tr>";
+                        cont += "</thead>";
+                        cont += "<tbody id=\"zj-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
+                        cont += "</table>";
+                        /*cont += "<div  id=\"zjPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
+                        cont += "<div class=\"pagination\" >";
+                        cont += "<div class=\"prev\">上一页</div>";
+                        cont += "<div class=\"next\">下一页</div>";
+                        cont += "</div>";
+                        cont += "</div>";
+                    }
                     cont += "</div>";
                     cont += "<p></p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
                     $("#content").append(cont);
@@ -298,6 +369,9 @@
 
         });
     }
+
+
+
     function addQy(taskId) {
         $.ajax({
             url: "SearchController/selectQyOrZjByTaskIdAndType",
@@ -391,12 +465,55 @@
                 zjCont += "<tr>";
                 zjCont += "<td>" + (zjList[index].zjName == null ? "" : zjList[index].zjName) + "</td>";
                 zjCont += "<td>" + (zjList[index].zjUnitname == null ? "" : zjList[index].zjUnitname) + "</td>";
+                zjCont += "<td>" + (zjList[index].expertType == null ? "" : zjList[index].expertType) + "</td>";
                 zjCont += "</tr>";
                 $("#zj-" + taskId).append(zjCont);
             })
         }
     }
 </script>
-</body>
+<script>
+    layui.use('laydate', function(){
+        var laydate = layui.laydate;
 
+        //常规用法
+        laydate.render({
+            elem: '#createDate'
+        });
+    });
+</script>
+<script>
+    //随机结果
+    function sjjg() {
+        window.location.href='resultDisplay666'
+    }
+</script>
+<script>
+    function  rwlx(type){
+
+        if(type==1){
+            document.getElementById("title").innerHTML='&nbsp&nbsp&nbsp证后监督检查双随机';
+            $("#taskType1").val("1");
+            dropdown1()
+
+        }
+        if(type==2){
+            document.getElementById("title").innerHTML='&nbsp&nbsp&nbsp产品质量监督抽查';
+            $("#taskType1").val("2");
+            dropdown1()
+        }
+        if(type==3){
+            document.getElementById("title").innerHTML='&nbsp&nbsp&nbsp检验检测机构资质认定飞行检查';
+            $("#taskType1").val("3");
+            dropdown1();
+        }
+        if(type==4){
+            document.getElementById("title").innerHTML='&nbsp&nbsp&nbsp公共部分';
+            $("#taskType1").val("4");
+            dropdown1();
+        }
+    }
+</script>
+
+</body>
 </html>

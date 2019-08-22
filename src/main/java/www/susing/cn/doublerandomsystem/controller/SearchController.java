@@ -86,6 +86,7 @@ public class SearchController {
             data2.put("taskId", taskInfoBean.getTaskId());
             data2.put("taskName", taskInfoBean.getTaskName());
             data2.put("taskType", taskInfoBean.getTaskType());
+            data2.put("publicType",taskInfoBean.getPublicType());
             data2.put("createDate", DateUtil.toStringInYearMonthDayHourMinSszPattern(taskInfoBean.getCreateDate()));
             jsonArray.add(data2);
         });
@@ -110,6 +111,8 @@ public class SearchController {
         List<String> qyZjIdList = new ArrayList<>();
         List<String> jgIdList = new ArrayList<>();
         List<String> jgZjIdList = new ArrayList<>();
+        List<String> newqyIdList = new ArrayList<>();
+        List<String> zjIdList = new ArrayList<>();
         randomResultsBeanList.forEach(randomResultsBean -> {
             if (randomResultsBean.getType() == (short) 1) {
                 qyIdList.add(randomResultsBean.getRelateId());
@@ -125,56 +128,58 @@ public class SearchController {
                 jgZjIdList.add(randomResultsBean.getRelateId());
             }
             if(randomResultsBean.getType() == (short) 5){
-                qyZjIdList.add(randomResultsBean.getRelateId());
+                newqyIdList.add(randomResultsBean.getRelateId());
             }
             if (randomResultsBean.getType() == (short) 6) {
-                jgZjIdList.add(randomResultsBean.getRelateId());
+                zjIdList.add(randomResultsBean.getRelateId());
             }
         });
 
         if ("1".equals(type)) {
             JSONArray jsonArray = new JSONArray();
             if (taskInfoBean.getTaskType() == (short) 1) {
-                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListFy(qyIdList, page, size);
-                data.put("listSize",qyEntInfoBeanList.size());
-                if (qyEntInfoBeanList.size()>0) {
-                    qyEntInfoBeanList.forEach(qyEntInfoBean -> {
-                        JSONObject data2 = new JSONObject();
-                        data2.put("id", qyEntInfoBean.getId());
-                        data2.put("dwmc", qyEntInfoBean.getDecDwmc());
-                        data2.put("dz", qyEntInfoBean.getDecJycs());
-                        data2.put("xydm", qyEntInfoBean.getDecTyshxydm());
-                        jsonArray.add(data2);
-                    });
-                    data.put("jsonArray", jsonArray);
-                } }
+                if(qyIdList.size()!=0){List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListFy(qyIdList, page, size);
+                    data.put("listSize",qyEntInfoBeanList.size());
+                    if (qyEntInfoBeanList.size()>0) {
+                        qyEntInfoBeanList.forEach(qyEntInfoBean -> {
+                            JSONObject data2 = new JSONObject();
+                            data2.put("id", qyEntInfoBean.getId());
+                            data2.put("dwmc", qyEntInfoBean.getDecDwmc());
+                            data2.put("xydm", qyEntInfoBean.getDecTyshxydm());
+                            data2.put("dz", qyEntInfoBean.getDecJycs());
+
+                            jsonArray.add(data2);
+                        });
+                        data.put("jsonArray", jsonArray);
+                    }} }
             if (taskInfoBean.getTaskType() == (short) 3) {
-                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdListFy(jgIdList, page, size);
-                data.put("listSize",jgLaboraInfoBeanList.size());
-                if (jgLaboraInfoBeanList.size()>0) {
-                    jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
-                        JSONObject data2 = new JSONObject();
-                        data2.put("id", jgLaboraInfoBean.getLiid());
-                        data2.put("dwmc", jgLaboraInfoBean.getLaboraname());
-                        data2.put("xydm", jgLaboraInfoBean.getDecTyshxydm());
-                        data2.put("dz", jgLaboraInfoBean.getLaboraaddress());
-                        jsonArray.add(data2);
-                    });
-                    data.put("jsonArray", jsonArray);
-                }
+                if(jgIdList.size()!=0){ List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdListFy(jgIdList, page, size);
+                    data.put("listSize",jgLaboraInfoBeanList.size());
+                    if (jgLaboraInfoBeanList.size()>0) {
+                        jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
+                            JSONObject data2 = new JSONObject();
+                            data2.put("id", jgLaboraInfoBean.getLiid());
+                            data2.put("dwmc", jgLaboraInfoBean.getLaboraname());
+                            data2.put("xydm", jgLaboraInfoBean.getDecTyshxydm());
+                            data2.put("dz", jgLaboraInfoBean.getLaboraaddress());
+                            jsonArray.add(data2);
+                        });
+                        data.put("jsonArray", jsonArray);
+                    }}
+
             }
 
             if(taskInfoBean.getTaskType()==(short)4){
             if (taskInfoBean.getPublicType() == (short) 1) {
-                List<EntInfoBean> entInfoBeanList=iEntInfoService.selectQyEntInfoBeanByqyIdListFy(qyIdList,page,size);
+                List<EntInfoBean> entInfoBeanList=iEntInfoService.selectQyEntInfoBeanByqyIdListFy(newqyIdList,page,size);
                 data.put("listSize",entInfoBeanList.size());
                 if (entInfoBeanList.size()>0) {
                     entInfoBeanList.forEach(qyEntInfoBean -> {
                         JSONObject data2 = new JSONObject();
                         data2.put("id", qyEntInfoBean.getEntId());
                         data2.put("dwmc", qyEntInfoBean.getEntName());
-                        data2.put("dz", qyEntInfoBean.getEntAddress());
                         data2.put("xydm", qyEntInfoBean.getTyshxydm());
+                        data2.put("dz", qyEntInfoBean.getEntAddress());
                         jsonArray.add(data2);
                     });
                     data.put("jsonArray", jsonArray);
@@ -184,38 +189,43 @@ public class SearchController {
         if ("2".equals(type)) {
             JSONArray jsonArray = new JSONArray();
             if (taskInfoBean.getTaskType() == (short) 1) {
-                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdListFy(qyZjIdList, page, size);
-                data.put("listSize",orgZjUserBeanList.size());
-                if (orgZjUserBeanList.size()>0) {
-                    orgZjUserBeanList.forEach(orgZjUserBean -> {
-                        JSONObject data2 = new JSONObject();
-                        data2.put("id", orgZjUserBean.getId());
-                        data2.put("zjName", orgZjUserBean.getZjName());
-                        data2.put("zjUnitname", orgZjUserBean.getZjUnitname());
-                        data2.put("zjPszyxl", orgZjUserBean.getZjPszyxl());
-                        jsonArray.add(data2);
-                    });
-                    data.put("jsonArray", jsonArray);
-                }
+                if(qyZjIdList.size()!=0){
+                    List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdListFy(qyZjIdList, page, size);
+                    data.put("listSize",orgZjUserBeanList.size());
+                    if (orgZjUserBeanList.size()>0) {
+                        orgZjUserBeanList.forEach(orgZjUserBean -> {
+                            JSONObject data2 = new JSONObject();
+                            data2.put("id", orgZjUserBean.getId());
+                            data2.put("zjName", orgZjUserBean.getZjName());
+                            data2.put("zjUnitname", orgZjUserBean.getZjUnitname());
+                            data2.put("expertType", orgZjUserBean.getZjPszyxl());
+                            jsonArray.add(data2);
+                        });
+                        data.put("jsonArray", jsonArray);
+                    }}
+
             }
             if (taskInfoBean.getTaskType() == (short) 3) {
-                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList, page, size);
-                data.put("listSize",orgZjUserJyjcBeanList.size());
-                if (orgZjUserJyjcBeanList.size()>0) {
-                    orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
-                        JSONObject data2 = new JSONObject();
-                        data2.put("id", orgZjUserJyjcBean.getId());
-                        data2.put("zjName", orgZjUserJyjcBean.getZjName());
-                        data2.put("zjUnitname", orgZjUserJyjcBean.getZjUnitname());
-                        data2.put("zjPszyxl", orgZjUserJyjcBean.getZjZy());
-                        jsonArray.add(data2);
-                    });
-                    data.put("jsonArray", jsonArray);
+                if(jgZjIdList.size()!=0){
+                    List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList, page, size);
+                    data.put("listSize",orgZjUserJyjcBeanList.size());
+                    if (orgZjUserJyjcBeanList.size()>0) {
+                        orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
+                            JSONObject data2 = new JSONObject();
+                            data2.put("id", orgZjUserJyjcBean.getId());
+                            data2.put("zjName", orgZjUserJyjcBean.getZjName());
+                            data2.put("zjUnitname", orgZjUserJyjcBean.getZjUnitname());
+                            data2.put("expertType", orgZjUserJyjcBean.getZjZy());
+                            jsonArray.add(data2);
+                        });
+                        data.put("jsonArray", jsonArray);
+                    }
                 }
+
             }
             if(taskInfoBean.getTaskType() == (short)4){
             if (taskInfoBean.getPublicType() == (short) 2) {
-                List<ExpertInfoBean> expertInfoBeanList= iExpertInfoServcie.selectExpertInfoBeanByzjIdListFy(qyZjIdList, page, size);
+                List<ExpertInfoBean> expertInfoBeanList= iExpertInfoServcie.selectExpertInfoBeanByzjIdListFy(zjIdList, page, size);
                 data.put("listSize",expertInfoBeanList.size());
                 if (expertInfoBeanList.size()>0) {
                     expertInfoBeanList.forEach(orgZjUserBean -> {
@@ -223,7 +233,7 @@ public class SearchController {
                         data2.put("id", orgZjUserBean.getExpertId());
                         data2.put("zjName", orgZjUserBean.getExpertName());
                         data2.put("zjUnitname", orgZjUserBean.getExpertUnitname());
-                        data2.put("zjPszyxl", orgZjUserBean.getExpertType());
+                        data2.put("expertType", orgZjUserBean.getExpertType());
                         jsonArray.add(data2);
                     });
                     data.put("jsonArray", jsonArray);

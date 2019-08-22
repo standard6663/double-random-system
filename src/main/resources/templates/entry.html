@@ -13,6 +13,7 @@
     <script src="./js/echarts.min.js"></script>
     <script src="./js/anime.min.js"></script>
     <script src="./js/jquery.nicescroll.min.js"></script>
+    
     <script>
         $(document).ready(function () {
             $('.scroll-area').niceScroll({
@@ -36,7 +37,14 @@
 <body>
     <div class="page">
         <div class="header">
-            <div class="left-area"></div>
+            <div class="left-area">
+                <div class="agency">&nbsp;&nbsp;&nbsp;</div>
+                    <div class="dropdown">
+                        <div class="trigger" onclick="sjjg()">
+                            <sapn>随机结果</sapn>
+                        </div>
+                </div>
+            </div>
             <div class="title">行政监督检查工作台</div>
             <div class="right-area">
                 <div class="action-area">
@@ -99,6 +107,7 @@
                     <sapn th:if="${taskType=='1'}" th:text="工业产品分类" id="title"></sapn>
                     <sapn th:if="${taskType=='2'}" th:text="国抽分类" id="title"></sapn>
                     <sapn th:if="${taskType=='3'}" th:text="检验检测机构分类" id="title"></sapn>
+                    <sapn th:if="${taskType=='4'}" th:text="公用随机" id="title"></sapn>
                     <sapn th:if="${taskType=='' || taskType==null || taskType=='null'}" th:text="工业产品分类" id="title"></sapn>
                 </div>
                 <div class="initial-list" id="letterArea">
@@ -145,6 +154,48 @@
         var xzqhCountList;
         var taskType = "[[${taskType}]]";
         var ggtaskId ;
+
+
+    if(taskType==4){
+        document.getElementById("trigger").innerText="公共随机";
+        $("#leftPanel").hide();
+        $("#rightPanel").hide();
+        $("#export").show();
+        $("#start").hide();
+        $.ajax({
+            url: "SelelctTaskInfoController/selectTaskInfoByIp",
+            type:"post",
+            data:{taskId:ggtaskId},
+            success: function (data) {
+                if(data.data.taskInfoBeanId!=null){
+                    $("#start").show();
+                    ggtaskId=data.data.taskInfoBeanId;
+                }else {
+                    ggtaskId=null;
+                }
+                layui.use('upload', function(){
+                    var $ = layui.jquery
+                        ,upload = layui.upload;
+                    var tempTaskId = ggtaskId===undefined||ggtaskId==='undefined'?null:ggtaskId;
+                    upload.render({
+                        elem: '#export'
+                        ,url: 'SelelctTaskInfoController/excelUtils?taskId='+tempTaskId
+                        ,accept: 'file' //普通文件
+                        ,done: function(res){
+                            $("#start").show();
+                            console.log(res)
+                            // TODO:
+                            ggtaskId=res.data.taskId
+
+                        }
+                    });
+                    $(".file").hide();
+                });
+            }
+        });
+    }
+else {
+
         $(function() {
             $.ajax({
                 url: "SelelctTaskInfoController/selectXzqhByType",
@@ -227,7 +278,7 @@
 
                 numberAnime.push(animation);
                 numberAnime[i].restart();
-        }
+        } }
     </script>
     <script type="text/javascript" src="./js/pinyin_dict_firstletter.js"></script>
     <script type="text/javascript" src="./js/pinyinUtil.js"></script>
@@ -502,7 +553,8 @@
     // <![CDATA[
         function start() {
             if(taskType==4){
-                window.location.href="dataConditionSetting?taskId="+ggtaskId+"&taskType='"+taskType;
+
+                window.location.href="dataConditionSetting?taskId="+ggtaskId+"&taskType="+taskType;
             }else{
                 var m = 0;
                 var filter = new Array();
@@ -731,6 +783,13 @@
             }
         }
     </script>
+    <script>
+        //随机结果
+        function sjjg() {
+            window.location.href='resultDisplay666'
+        }
+    </script>
+
 </body>
 
 </html>
