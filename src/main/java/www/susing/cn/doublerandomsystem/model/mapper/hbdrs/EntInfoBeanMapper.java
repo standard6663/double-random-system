@@ -4,6 +4,7 @@ package www.susing.cn.doublerandomsystem.model.mapper.hbdrs;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
+import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import java.util.List;
 
@@ -62,10 +63,11 @@ public interface EntInfoBeanMapper {
     /**
      * 通过任务ID和企业集合插入数据到数据库
      *@param newqyIdList 企业ID集合
-     *@param page 当前页
-     *@param size 每页条数
+     *@param pageBean 分页
      * @date  2019-08-15
      * @return  List<EntInfoBean>
      */
-    List<EntInfoBean> selectQyEntInfoBeanByqyIdLisFy(@Param("newqyIdList") List<String> newqyIdList, @Param("page") int page, @Param("size") int size);
+    List<EntInfoBean> selectQyEntInfoBeanByqyIdLisFy(@Param("newqyIdList") List<String> newqyIdList, @Param("pageBean")PageBean pageBean);
+
+    int selectCountQyEntInfoBeanByqyIdLisFy(@Param("newqyIdList") List<String> newqyIdList);
 }

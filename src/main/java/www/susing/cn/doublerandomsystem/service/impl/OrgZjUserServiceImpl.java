@@ -3,6 +3,8 @@ import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 import www.susing.cn.doublerandomsystem.model.mapper.pqc.OrgZjUserBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IOrgZjUserService;
+import www.susing.cn.doublerandomsystem.util.PageBean;
+
 import javax.annotation.Resource;
 import java.util.List;
 /**
@@ -59,7 +61,13 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
      * @return List<OrgZjUserBean>
      */
     @Override
-    public List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(List<String> qyZjIdList, int page, int size) {
-        return orgZjUserBeanMapper.selectOrgZjUserBeanByzjIdListFy(qyZjIdList,page,size);
+    public List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(List<String> qyZjIdList, int page, int size,int total) {
+        PageBean pageBean = new PageBean(page,size,total);
+        return orgZjUserBeanMapper.selectOrgZjUserBeanByzjIdListFy(qyZjIdList,pageBean);
+    }
+
+    @Override
+    public int selectCountOrgZjUserBeanByzjIdListFy(List<String> qyZjIdList) {
+        return orgZjUserBeanMapper.selectCountOrgZjUserBeanByzjIdListFy(qyZjIdList);
     }
 }

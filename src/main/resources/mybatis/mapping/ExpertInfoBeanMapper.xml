@@ -203,4 +203,16 @@
     </if>
   </where>
   </select>
+
+  <select id="selectCountExpertInfoBeanByzjIdListFy" resultType="java.lang.Integer">
+
+    SELECT count(*) FROM EXPERT_INFO <where>
+    <if test="zjIdList !=null and zjIdList.size>0">
+      EXPERT_ID IN
+      <foreach collection="zjIdList" item="item" index="index" open="(" close=")" separator=",">
+        #{item}
+      </foreach>
+    </if>
+  </where>
+  </select>
 </mapper>

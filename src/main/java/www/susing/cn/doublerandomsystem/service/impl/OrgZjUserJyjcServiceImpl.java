@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.OrgZjUserJyjcBean;
 import www.susing.cn.doublerandomsystem.model.mapper.jyjc.OrgZjUserJyjcBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IOrgZjUserJyjcService;
+import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -63,7 +64,13 @@ public class OrgZjUserJyjcServiceImpl implements IOrgZjUserJyjcService {
      *  @return List<JgLaboraInfoBean>
      */
     @Override
-    public List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(List<String> jgZjIdList, int page, int size) {
-        return orgZjUserJyjcBeanMapper.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList,page,size);
+    public List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(List<String> jgZjIdList, int page, int size,int total) {
+        PageBean pageBean = new PageBean(page,size,total);
+        return orgZjUserJyjcBeanMapper.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList,pageBean);
+    }
+
+    @Override
+    public int selectCountOrgZjUserJyjcBeanByzjIdListFy(List<String> jgZjIdList) {
+        return orgZjUserJyjcBeanMapper.selectCountOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList);
     }
 }

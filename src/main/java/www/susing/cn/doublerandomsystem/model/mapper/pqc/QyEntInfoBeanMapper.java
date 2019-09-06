@@ -3,6 +3,7 @@ package www.susing.cn.doublerandomsystem.model.mapper.pqc;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
+import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import java.util.List;
 /**
@@ -70,10 +71,16 @@ public interface QyEntInfoBeanMapper {
     /**
      *通过企业Id集合查询企业
      * @param qyIdList 任务ID
-     * @param  page 当前页
-     * @param  size 每页大小
+     * @param  pageBean 分页
      * @date  2019-07-22
      * @return List<QyEntInfoBean>
      */
-    List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(@Param("qyIdList") List<String> qyIdList,@Param("page") int page,@Param("size") int size);
+    List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(@Param("qyIdList") List<String> qyIdList, @Param("page")PageBean pageBean);
+    /**
+     *通过企业Id集合查询企业总数
+     * @param qyIdList 任务ID
+     * @date  2019-07-22
+     * @return List<QyEntInfoBean>
+     */
+    int selectCountQyEntInfoByqyIdListFy(@Param("qyIdList") List<String> qyIdList);
 }

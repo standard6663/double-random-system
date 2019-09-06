@@ -1052,4 +1052,15 @@ AND INDUSTRY IN <foreach collection="hyflIdList" index="index" item="item" open=
   </if>
   </where>
   </select>
+  <select id="selectCountJgLaboraInfoBeanByjgIdListFy" resultType="java.lang.Integer">
+    SELECT  count(*) from JG_LABORA_INFO <where> <if test="jgIdList!=null and  jgIdList.size>0 ">
+    AND
+    LIID IN <foreach collection="jgIdList" index="index" item="item" open="("
+                     separator="," close=")">
+
+    <if test="(index % 999) == 998"> NULL ) OR LIID IN (</if>#{item}
+  </foreach>
+  </if>
+  </where>
+  </select>
 </mapper>

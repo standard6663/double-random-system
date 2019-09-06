@@ -59,8 +59,12 @@
             color: rgba(44, 213, 255, 0.7);
             z-index: 200;
         }
+        .layui-laypage .layui-laypage-count{
+            background: rgba(0,0,0,0);
+            color: white;
+        }
     </style>
-    <title>entry</title>
+    <title>随机结果</title>
 </head>
 
 <body>
@@ -68,11 +72,11 @@
     <div class="header">
         <div class="left-area">
             <div class="agency">&nbsp;&nbsp;&nbsp;  </div>
-            <div class="dropdown">
+            <!--<div class="dropdown">
                 <div class="trigger" onclick="sjjg()">
                     <sapn>随机结果</sapn>
                 </div>
-            </div>
+            </div>-->
         </div>
         <div class="title">行政监督检查工作台</div>
         <div class="right-area">
@@ -178,9 +182,9 @@
 </script>
 
 <script>
-    var isClose = true;
+    var isClose1 = true;
     function dropdown1() {
-        if (isClose) {
+        if (isClose1) {
             anime({
                 targets: '.dropdown1 .option1',
                 translateY: anime.stagger(42, {
@@ -197,8 +201,9 @@
                 delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
             });
         }
-        isClose = !isClose;
+        isClose1 = !isClose1;
     }
+
 </script>
 
 
@@ -220,6 +225,15 @@
         $("#seek").click(function(e) {
             document.getElementById("content").innerHTML="";
             getAll();
+            if(!isClose1){
+                anime({
+                    targets: '.dropdown1 .option1',
+                    translateY: anime.stagger(-42),
+                    opacity: [1, 0],
+                    delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+                });
+                isClose1 = !isClose1;
+            }
         });
 
         $("#close").click(function(e) {
@@ -227,7 +241,17 @@
             document.getElementById("title").innerHTML="";
             $("#taskType1").val("");
             $("#createDate").val("");
+            if(!isClose1){
+                anime({
+                    targets: '.dropdown1 .option1',
+                    translateY: anime.stagger(-42),
+                    opacity: [1, 0],
+                    delay: anime.stagger(100) // 每个元素的延迟增加100毫秒。
+                });
+                isClose1 = !isClose1;
+            }
         });
+
     });
 
 
@@ -257,8 +281,8 @@
                         rwlx = "公共部分";
                     }
                     cont += "<span class=\"label\">"+rwlx+"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
-                    cont += "<span class=\"info\">任务时间：</span>";
-                    cont += "<span class=\"label\">"+taskList[i].createDate+"</span>";
+                    cont += "<span class=\"info\">随机时间：</span>";
+                    cont += "<span class=\"label\">"+taskList[i].createDate.substr(0,16)+"</span>";
                     cont += "</div>";
                     cont += "<div class=\"table-container\">";
 
@@ -294,13 +318,12 @@
                             cont += "<tbody id=\"qy-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
                             cont += "</table>";
                             /*cont += "<div  id=\"qyPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
-                            cont += "<div class=\"pagination\" >";
-                            cont += "<div class=\"prev\">上一页</div>";
-                            cont += "<div class=\"next\">下一页</div>";
+                            cont += "<div class=\"pagination\" id=\"qyPage-"+taskList[i].taskId+"\">";
+                            /*cont += "<div class=\"prev\">上一页</div>";
+                            cont += "<div class=\"next\">下一页</div>";*/
                             cont += "</div>";
                             cont += "</div>";
-                        }
-                        else if(taskList[i].publicType==null){
+                        }else if(taskList[i].publicType==null){
                             cont += "<div class=\"table-area triple\">";
                             cont += "<table class=\"table\">";
                             cont += "<thead class=\"table-head\">";
@@ -314,7 +337,7 @@
                             cont += "</table>";
 
                             /*cont += "<div  id=\"qyPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
-                            cont += " <div class=\"pagination\" >";
+                            cont += " <div class=\"pagination\" id=\"qyPage-"+taskList[i].taskId+"\">";
                             cont += "<div class=\"prev\">上一页</div>";
                             cont += "<div class=\"prev\">下一页</div>";
                             cont += "</div>";
@@ -336,13 +359,12 @@
                         cont += "<tbody id=\"zj-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
                         cont += "</table>";
                         /*cont += "<div  id=\"zjPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
-                        cont += "<div class=\"pagination\" >";
-                        cont += "<div class=\"prev\">上一页</div>";
-                        cont += "<div class=\"next\">下一页</div>";
+                        cont += "<div class=\"pagination\" id=\"zjPage-"+taskList[i].taskId+"\">";
+                        /*cont += "<div class=\"prev\">上一页</div>";
+                        cont += "<div class=\"next\">下一页</div>";*/
                         cont += "</div>";
                         cont += "</div>";
-                    }
-                    else if(taskList[i].publicType==null){
+                    }else if(taskList[i].publicType==null){
                         cont += "<div class=\"table-area double\">";
                         cont += "<table class=\"table\">";
                         cont += "<thead class=\"table-head\">";
@@ -354,17 +376,17 @@
                         cont += "<tbody id=\"zj-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
                         cont += "</table>";
                         /*cont += "<div  id=\"zjPage-"+taskList[i].taskId+"\" align=\"right\"></div>";*/
-                        cont += "<div class=\"pagination\" >";
-                        cont += "<div class=\"prev\">上一页</div>";
-                        cont += "<div class=\"next\">下一页</div>";
+                        cont += "<div class=\"pagination\" id=\"zjPage-"+taskList[i].taskId+"\">";
+                        /*cont += "<div class=\"prev\">上一页</div>";
+                        cont += "<div class=\"next\">下一页</div>";*/
                         cont += "</div>";
                         cont += "</div>";
                     }
                     cont += "</div>";
                     cont += "<p></p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
                     $("#content").append(cont);
-                    addQy(taskList[i].taskId);
-                    addZj(taskList[i].taskId);
+                    addQy(taskList[i].taskId,taskList[i].publicType);
+                    addZj(taskList[i].taskId,taskList[i].publicType);
                 }}
 
         });
@@ -372,19 +394,19 @@
 
 
 
-    function addQy(taskId) {
+    function addQy(taskId,publicType) {
         $.ajax({
             url: "SearchController/selectQyOrZjByTaskIdAndType",
             type: "post",
             data:{taskId:taskId,type:"1"},
             success: function (data) {
-                addCont(1,data,taskId);
+                addCont(1,data,taskId,publicType);
                 layui.use('laypage',function(){
                     var laypage = layui.laypage;
                     var size = 10;
                     laypage.render({
                         elem: 'qyPage-'+taskId,
-                        theme: '#508ee5',
+                        theme: '#16252d',
                         count:data.data.listSize,
                         curr:1,
                         limit:size,
@@ -397,7 +419,7 @@
                                     data: {taskId: taskId, type: "1",page:obj.curr,size:size},
                                     success: function (data) {
                                         document.getElementById("qy-"+taskId).innerHTML="";
-                                        addCont(1,data,taskId);
+                                        addCont(1,data,taskId,publicType);
                                     }
                                 });
                             }
@@ -407,19 +429,19 @@
             }
         });
     }
-    function addZj(taskId) {
+    function addZj(taskId,publicType) {
         $.ajax({
             url: "SearchController/selectQyOrZjByTaskIdAndType",
             type: "post",
             data:{taskId:taskId,type:"2"},
             success: function (data) {
-                addCont(2,data,taskId);
+                addCont(2,data,taskId,publicType);
                 layui.use('laypage',function(){
                     var laypage = layui.laypage;
                     var size = 10;
                     laypage.render({
                         elem: 'zjPage-'+taskId,
-                        theme: '#508ee5',
+                        theme: '#16252d',
                         count:data.data.listSize,
                         curr:1,
                         limit:size,
@@ -432,7 +454,7 @@
                                     data: {taskId: taskId, type: "2",page:obj.curr,size:size},
                                     success: function (data) {
                                         document.getElementById("zj-"+taskId).innerHTML="";
-                                        addCont(2,data,taskId);
+                                        addCont(2,data,taskId,publicType);
                                     }
                                 });
                             }
@@ -446,7 +468,7 @@
 
 
 
-    function addCont(type,data,taskId) {
+    function addCont(type,data,taskId,publicType) {
         if(type==1){
             var qyList = data.data.jsonArray;
             $.each(qyList, function (index, n) {
@@ -465,7 +487,9 @@
                 zjCont += "<tr>";
                 zjCont += "<td>" + (zjList[index].zjName == null ? "" : zjList[index].zjName) + "</td>";
                 zjCont += "<td>" + (zjList[index].zjUnitname == null ? "" : zjList[index].zjUnitname) + "</td>";
-                zjCont += "<td>" + (zjList[index].expertType == null ? "" : zjList[index].expertType) + "</td>";
+                if(publicType!=null){
+                    zjCont += "<td>" + (zjList[index].expertType == null ? "" : zjList[index].expertType) + "</td>";
+                }
                 zjCont += "</tr>";
                 $("#zj-" + taskId).append(zjCont);
             })

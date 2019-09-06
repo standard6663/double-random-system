@@ -46,5 +46,7 @@ public interface IOrgZjUserJyjcService {
      *  2019-07-29
      *  @return List<JgLaboraInfoBean>
      */
-    List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(List<String> jgZjIdList, int page, int size);
+    List<OrgZjUserJyjcBean> selectOrgZjUserJyjcBeanByzjIdListFy(List<String> jgZjIdList, int page, int size,int total);
+
+    int selectCountOrgZjUserJyjcBeanByzjIdListFy(List<String> jgZjIdList);
 }

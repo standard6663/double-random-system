@@ -1,5 +1,8 @@
 package www.susing.cn.doublerandomsystem.controller;
 
+import com.alibaba.excel.ExcelWriter;
+import com.alibaba.excel.metadata.Sheet;
+import com.alibaba.excel.support.ExcelTypeEnum;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.stereotype.Controller;
@@ -21,6 +24,10 @@ import www.susing.cn.doublerandomsystem.util.ResultBean;
 import www.susing.cn.doublerandomsystem.util.StringUtil;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -138,8 +145,10 @@ public class SearchController {
         if ("1".equals(type)) {
             JSONArray jsonArray = new JSONArray();
             if (taskInfoBean.getTaskType() == (short) 1) {
-                if(qyIdList.size()!=0){List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListFy(qyIdList, page, size);
-                    data.put("listSize",qyEntInfoBeanList.size());
+                if(qyIdList.size()!=0){
+                    int total = iQyEntInfoService.selectCountQyEntInfoByqyIdListFy(qyIdList);
+                    List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListFy(qyIdList, page, size,total);
+                    data.put("listSize",total);
                     if (qyEntInfoBeanList.size()>0) {
                         qyEntInfoBeanList.forEach(qyEntInfoBean -> {
                             JSONObject data2 = new JSONObject();
@@ -151,10 +160,14 @@ public class SearchController {
                             jsonArray.add(data2);
                         });
                         data.put("jsonArray", jsonArray);
-                    }} }
+                    }
+                }
+            }
             if (taskInfoBean.getTaskType() == (short) 3) {
-                if(jgIdList.size()!=0){ List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdListFy(jgIdList, page, size);
-                    data.put("listSize",jgLaboraInfoBeanList.size());
+                if(jgIdList.size()!=0){
+                    int total = iJgLaboraInfoService.selectCountJgLaboraInfoBeanByjgIdListFy(jgIdList);
+                    List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdListFy(jgIdList, page, size,total);
+                    data.put("listSize",total);
                     if (jgLaboraInfoBeanList.size()>0) {
                         jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
                             JSONObject data2 = new JSONObject();
@@ -165,14 +178,16 @@ public class SearchController {
                             jsonArray.add(data2);
                         });
                         data.put("jsonArray", jsonArray);
-                    }}
+                    }
+                }
 
             }
 
             if(taskInfoBean.getTaskType()==(short)4){
             if (taskInfoBean.getPublicType() == (short) 1) {
-                List<EntInfoBean> entInfoBeanList=iEntInfoService.selectQyEntInfoBeanByqyIdListFy(newqyIdList,page,size);
-                data.put("listSize",entInfoBeanList.size());
+                int total = iEntInfoService.selectCountQyEntInfoBeanByqyIdListFy(newqyIdList);
+                List<EntInfoBean> entInfoBeanList=iEntInfoService.selectQyEntInfoBeanByqyIdListFy(newqyIdList,page,size,total);
+                data.put("listSize",total);
                 if (entInfoBeanList.size()>0) {
                     entInfoBeanList.forEach(qyEntInfoBean -> {
                         JSONObject data2 = new JSONObject();
@@ -190,8 +205,9 @@ public class SearchController {
             JSONArray jsonArray = new JSONArray();
             if (taskInfoBean.getTaskType() == (short) 1) {
                 if(qyZjIdList.size()!=0){
-                    List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdListFy(qyZjIdList, page, size);
-                    data.put("listSize",orgZjUserBeanList.size());
+                    int total = iOrgZjUserService.selectCountOrgZjUserBeanByzjIdListFy(qyZjIdList);
+                    List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdListFy(qyZjIdList, page, size,total);
+                    data.put("listSize",total);
                     if (orgZjUserBeanList.size()>0) {
                         orgZjUserBeanList.forEach(orgZjUserBean -> {
                             JSONObject data2 = new JSONObject();
@@ -207,8 +223,9 @@ public class SearchController {
             }
             if (taskInfoBean.getTaskType() == (short) 3) {
                 if(jgZjIdList.size()!=0){
-                    List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList, page, size);
-                    data.put("listSize",orgZjUserJyjcBeanList.size());
+                    int total = iOrgZjUserJyjcService.selectCountOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList);
+                    List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdListFy(jgZjIdList, page, size,total);
+                    data.put("listSize",total);
                     if (orgZjUserJyjcBeanList.size()>0) {
                         orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
                             JSONObject data2 = new JSONObject();
@@ -225,8 +242,9 @@ public class SearchController {
             }
             if(taskInfoBean.getTaskType() == (short)4){
             if (taskInfoBean.getPublicType() == (short) 2) {
-                List<ExpertInfoBean> expertInfoBeanList= iExpertInfoServcie.selectExpertInfoBeanByzjIdListFy(zjIdList, page, size);
-                data.put("listSize",expertInfoBeanList.size());
+                int total = iExpertInfoServcie.selectCountExpertInfoBeanByzjIdListFy(zjIdList);
+                List<ExpertInfoBean> expertInfoBeanList= iExpertInfoServcie.selectExpertInfoBeanByzjIdListFy(zjIdList, page, size,total);
+                data.put("listSize",total);
                 if (expertInfoBeanList.size()>0) {
                     expertInfoBeanList.forEach(orgZjUserBean -> {
                         JSONObject data2 = new JSONObject();
@@ -241,5 +259,193 @@ public class SearchController {
             }
         }}
         return result.success(data, "查询成功");
+    }
+
+    /**
+     * 导出随机结果
+     */
+    @RequestMapping(value = "/exportResultExcel")
+    public void exportResultExcel(String taskId,HttpServletRequest request, HttpServletResponse response, ExcelTypeEnum excelTypeEnum) throws IOException {
+        OutputStream out = response.getOutputStream();
+        try {
+            TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
+            List<RandomResultsBean> randomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
+            List<String> qyIdList = new ArrayList<>();
+            List<String> qyZjIdList = new ArrayList<>();
+            List<String> jgIdList = new ArrayList<>();
+            List<String> jgZjIdList = new ArrayList<>();
+            List<String> newqyIdList = new ArrayList<>();
+            List<String> zjIdList = new ArrayList<>();
+            randomResultsBeanList.forEach(randomResultsBean -> {
+                if (randomResultsBean.getType() == (short) 1) {
+                    qyIdList.add(randomResultsBean.getRelateId());
+                }
+                if (randomResultsBean.getType() == (short) 3) {
+                    jgIdList.add(randomResultsBean.getRelateId());
+                }
+
+                if (randomResultsBean.getType() == (short) 2) {
+                    qyZjIdList.add(randomResultsBean.getRelateId());
+                }
+                if (randomResultsBean.getType() == (short) 4) {
+                    jgZjIdList.add(randomResultsBean.getRelateId());
+                }
+                if(randomResultsBean.getType() == (short) 5){
+                    newqyIdList.add(randomResultsBean.getRelateId());
+                }
+                if (randomResultsBean.getType() == (short) 6) {
+                    zjIdList.add(randomResultsBean.getRelateId());
+                }
+            });
+
+                List<List<String>> qyList = new ArrayList<>();
+                if (taskInfoBean.getTaskType() == (short) 1) {
+                    if(qyIdList.size()!=0){
+                        List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
+                        List<String> toplist = new ArrayList<>();
+                        toplist.add("企业编号");
+                        toplist.add("企业名称");
+                        toplist.add("统一社会性用代码");
+                        toplist.add("地址");
+                        qyList.add(toplist);
+                        if (qyEntInfoBeanList.size()>0) {
+                            qyEntInfoBeanList.forEach(qyEntInfoBean -> {
+                                List<String> qList = new ArrayList<>();
+                                qList.add(qyEntInfoBean.getId());
+                                qList.add(qyEntInfoBean.getDecDwmc());
+                                qList.add(qyEntInfoBean.getDecTyshxydm());
+                                qList.add(qyEntInfoBean.getDecJycs());
+                                qyList.add(qList);
+                            });
+                        }
+                    }
+                }else if (taskInfoBean.getTaskType() == (short) 3) {
+                    if(jgIdList.size()!=0){
+                        List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
+                        List<String> toplist = new ArrayList<>();
+                        toplist.add("企业编号");
+                        toplist.add("企业名称");
+                        toplist.add("统一社会性用代码");
+                        toplist.add("地址");
+                        qyList.add(toplist);
+                        if (jgLaboraInfoBeanList.size()>0) {
+                            jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
+                                List<String> qList = new ArrayList<>();
+                                qList.add(jgLaboraInfoBean.getLiid());
+                                qList.add(jgLaboraInfoBean.getLaboraname());
+                                qList.add(jgLaboraInfoBean.getDecTyshxydm());
+                                qList.add(jgLaboraInfoBean.getLaboraaddress());
+                                qyList.add(qList);
+                            });
+                        }
+                    }
+                }else if(taskInfoBean.getTaskType()==(short)4){
+                    if (taskInfoBean.getPublicType() == (short) 1) {
+                        List<EntInfoBean> entInfoBeanList=iEntInfoService.selectByEntIdList(newqyIdList);
+                        List<String> toplist = new ArrayList<>();
+                        toplist.add("企业编号");
+                        toplist.add("原系统编号");
+                        toplist.add("企业名称");
+                        toplist.add("统一社会性用代码");
+                        toplist.add("地址");
+                        qyList.add(toplist);
+                        if (entInfoBeanList.size()>0) {
+                            entInfoBeanList.forEach(qyEntInfoBean -> {
+                                List<String> qList = new ArrayList<>();
+                                qList.add(qyEntInfoBean.getEntId());
+                                qList.add(qyEntInfoBean.getOldEntId());
+                                qList.add(qyEntInfoBean.getEntName());
+                                qList.add(qyEntInfoBean.getTyshxydm());
+                                qList.add(qyEntInfoBean.getEntAddress());
+                                qyList.add(qList);
+                            });
+                        }
+                    }
+                }
+
+                List<List<String>> zjList = new ArrayList<>();
+                if (taskInfoBean.getTaskType() == (short) 1) {
+                    if(qyZjIdList.size()!=0){
+                        List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
+                        List<String> toplist = new ArrayList<>();
+                        toplist.add("专家编号");
+                        toplist.add("专家名称");
+                        toplist.add("所属单位");
+                        toplist.add("所属领域");
+                        zjList.add(toplist);
+                        if (orgZjUserBeanList.size()>0) {
+                            orgZjUserBeanList.forEach(orgZjUserBean -> {
+                                List<String> zList = new ArrayList<>();
+                                zList.add(orgZjUserBean.getId());
+                                zList.add(orgZjUserBean.getZjName());
+                                zList.add(orgZjUserBean.getZjUnitname());
+                                zList.add(orgZjUserBean.getZjPszyxl());
+                                qyList.add(zList);
+                            });
+                        }}
+
+                }else if (taskInfoBean.getTaskType() == (short) 3) {
+                    if(jgZjIdList.size()!=0){
+                        List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
+                        List<String> toplist = new ArrayList<>();
+                        toplist.add("专家编号");
+                        toplist.add("专家名称");
+                        toplist.add("所属单位");
+                        toplist.add("所属领域");
+                        zjList.add(toplist);
+                        if (orgZjUserJyjcBeanList.size()>0) {
+                            orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
+                                List<String> zList = new ArrayList<>();
+                                zList.add(orgZjUserJyjcBean.getId());
+                                zList.add(orgZjUserJyjcBean.getZjName());
+                                zList.add(orgZjUserJyjcBean.getZjUnitname());
+                                zList.add(orgZjUserJyjcBean.getZjZy());
+                                qyList.add(zList);
+                            });
+                        }
+                    }
+
+                }else if(taskInfoBean.getTaskType() == (short)4){
+                    if (taskInfoBean.getPublicType() == (short) 2) {
+                        List<ExpertInfoBean> expertInfoBeanList= iExpertInfoServcie.selectByExpertIdList(zjIdList);
+                        List<String> toplist = new ArrayList<>();
+                        toplist.add("专家编号");
+                        toplist.add("原系统编号");
+                        toplist.add("专家名称");
+                        toplist.add("所属单位");
+                        toplist.add("所属领域");
+                        zjList.add(toplist);
+                        if (expertInfoBeanList.size()>0) {
+                            expertInfoBeanList.forEach(orgZjUserBean -> {
+                                List<String> zList = new ArrayList<>();
+                                zList.add(orgZjUserBean.getExpertId());
+                                zList.add(orgZjUserBean.getOldExpertId());
+                                zList.add(orgZjUserBean.getExpertName());
+                                zList.add(orgZjUserBean.getExpertUnitname());
+                                zList.add(orgZjUserBean.getExpertType());
+                                qyList.add(zList);
+                            });
+                        }
+                    }
+                }
+
+
+            //这里指定不需要表头，因为String通常表头已被包含在data里
+            ExcelWriter writer = new ExcelWriter(out, excelTypeEnum,false);
+            //写第一个sheet, sheet1  数据全是List<String> 无模型映射关系
+            Sheet sheet1 = new Sheet(1, 0);
+            sheet1.setSheetName("企业");
+            //设置自适应宽度
+            sheet1.setAutoWidth(Boolean.TRUE);
+            writer.write0(qyList,sheet1);
+
+
+
+            //关闭资源
+            writer.finish();
+            out.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

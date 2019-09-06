@@ -68,5 +68,10 @@ public interface IQyEntInfoService {
      * @date  2019-07-22
      * @return List<QyEntInfoBean>
      */
-    List<QyEntInfoBean> selectQyEntInfoByqyIdListFy( List<String> qyIdList,int page,int size);
+    List<QyEntInfoBean> selectQyEntInfoByqyIdListFy( List<String> qyIdList,int page,int size,int total);
+    /**
+     *通过企业Id集合查询企业总数
+     * @param qyIdList 任务ID
+     */
+    int selectCountQyEntInfoByqyIdListFy(List<String> qyIdList);
 }

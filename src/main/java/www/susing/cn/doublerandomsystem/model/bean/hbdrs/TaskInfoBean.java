@@ -1,5 +1,7 @@
 package www.susing.cn.doublerandomsystem.model.bean.hbdrs;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.util.Date;
 
 public class TaskInfoBean {

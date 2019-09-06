@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.jyjc.JgLaboraInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IJgLaboraInfoService;
+import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -86,7 +87,13 @@ public class JgLaboraInfoServiceImpl implements IJgLaboraInfoService {
      *  @return List<JgLaboraInfoBean>
      */
     @Override
-    public List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(List<String> jgIdList,int page,int size) {
-        return jgLaboraInfoBeanMapper.selectJgLaboraInfoBeanByjgIdListFy(jgIdList,page,size);
+    public List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(List<String> jgIdList,int page,int size,int total) {
+        PageBean pageBean = new PageBean(page,size,total);
+        return jgLaboraInfoBeanMapper.selectJgLaboraInfoBeanByjgIdListFy(jgIdList,pageBean);
+    }
+
+    @Override
+    public int selectCountJgLaboraInfoBeanByjgIdListFy(List<String> jgIdList) {
+        return jgLaboraInfoBeanMapper.selectCountJgLaboraInfoBeanByjgIdListFy(jgIdList);
     }
 }

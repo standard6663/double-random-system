@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.pqc.QyEntInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IQyEntInfoService;
+import www.susing.cn.doublerandomsystem.util.PageBean;
+import www.susing.cn.doublerandomsystem.util.PageInfo;
 
 import javax.annotation.Resource;
 
@@ -85,8 +87,13 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
      * @return  List<QyEntInfoBean>
      */
     @Override
-    public List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(List<String> qyIdList,int page,int size) {
-        return qyEntInfoBeanMapper.selectQyEntInfoByqyIdListFy(qyIdList,page,size);
+    public List<QyEntInfoBean> selectQyEntInfoByqyIdListFy(List<String> qyIdList,int page,int size,int total) {
+        PageBean pageBean = new PageBean(page,size,total);
+        return qyEntInfoBeanMapper.selectQyEntInfoByqyIdListFy(qyIdList,pageBean);
     }
 
+    @Override
+    public int selectCountQyEntInfoByqyIdListFy(List<String> qyIdList) {
+        return qyEntInfoBeanMapper.selectCountQyEntInfoByqyIdListFy(qyIdList);
+    }
 }

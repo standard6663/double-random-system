@@ -3,6 +3,7 @@ package www.susing.cn.doublerandomsystem.model.mapper.jyjc;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
+import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import java.util.List;
 
@@ -72,10 +73,11 @@ public interface JgLaboraInfoBeanMapper {
     /**
      *通过检验检测机构Id集合查询检验检测机构
      * @param jgIdList 行政企划Id集合
-     * @param  page 当前页
-     * @param  size 每页大小
+     * @param  pageBean 分页
      *  2019-07-29
      *  @return List<JgLaboraInfoBean>
      */
-    List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(@Param("jgIdList") List<String> jgIdList, @Param("page") int page, @Param("size") int size);
+    List<JgLaboraInfoBean> selectJgLaboraInfoBeanByjgIdListFy(@Param("jgIdList") List<String> jgIdList, @Param("page")PageBean pageBean);
+
+    int selectCountJgLaboraInfoBeanByjgIdListFy(@Param("jgIdList") List<String> jgIdList);
 }

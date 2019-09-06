@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.ExpertInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IExpertInfoServcie;
+import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import javax.annotation.Resource;
 import java.util.Date;
@@ -116,7 +117,13 @@ public class ExpertInfoServcieImpl implements IExpertInfoServcie {
      *@return List<ExpertInfoBean>
      */
     @Override
-    public List<ExpertInfoBean> selectExpertInfoBeanByzjIdListFy(List<String> zjIdList, int page, int size) {
-        return expertInfoBeanMapper.selectExpertInfoBeanByzjIdListFy(zjIdList,page,size);
+    public List<ExpertInfoBean> selectExpertInfoBeanByzjIdListFy(List<String> zjIdList, int page, int size,int total) {
+        PageBean pageBean = new PageBean(page,size,total);
+        return expertInfoBeanMapper.selectExpertInfoBeanByzjIdListFy(zjIdList,pageBean);
+    }
+
+    @Override
+    public int selectCountExpertInfoBeanByzjIdListFy(List<String> zjIdList) {
+        return expertInfoBeanMapper.selectCountExpertInfoBeanByzjIdListFy(zjIdList);
     }
 }

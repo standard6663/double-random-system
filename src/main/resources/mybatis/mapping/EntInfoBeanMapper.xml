@@ -201,4 +201,16 @@ SELECT * FROM ENT_INFO
     </where>
 
   </select>
+  <select id="selectCountQyEntInfoBeanByqyIdLisFy" resultType="java.lang.Integer">
+    SELECT count(*) FROM ENT_INFO
+    <where>
+      <if test="newqyIdList !=null and newqyIdList.size>0">
+        ENT_ID IN
+        <foreach collection="newqyIdList" item="item" index="index" open="(" close=")" separator=",">
+          #{item}
+        </foreach>
+      </if>
+    </where>
+
+  </select>
 </mapper>

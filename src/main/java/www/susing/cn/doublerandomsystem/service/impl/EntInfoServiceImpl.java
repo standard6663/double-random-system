@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
 import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.EntInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.IEntInfoService;
+import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import javax.annotation.Resource;
 import java.util.Date;
@@ -117,7 +118,13 @@ public class EntInfoServiceImpl implements IEntInfoService{
      *  List<EntInfoBean>
      */
     @Override
-    public List<EntInfoBean> selectQyEntInfoBeanByqyIdListFy(List<String> newqyIdList, int page, int size) {
-        return entInfoBeanMapper.selectQyEntInfoBeanByqyIdLisFy(newqyIdList,page,size);
+    public List<EntInfoBean> selectQyEntInfoBeanByqyIdListFy(List<String> newqyIdList, int page, int size,int total) {
+        PageBean pageBean = new PageBean(page,size,total);
+        return entInfoBeanMapper.selectQyEntInfoBeanByqyIdLisFy(newqyIdList,pageBean);
+    }
+
+    @Override
+    public int selectCountQyEntInfoBeanByqyIdListFy(List<String> newqyIdList) {
+        return entInfoBeanMapper.selectCountQyEntInfoBeanByqyIdLisFy(newqyIdList);
     }
 }

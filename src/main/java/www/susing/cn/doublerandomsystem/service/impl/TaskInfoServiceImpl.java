@@ -9,6 +9,7 @@ import www.susing.cn.doublerandomsystem.util.IpAddress;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -33,7 +34,9 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
     public String insert(HttpServletRequest request) {
         TaskInfoBean taskInfoBean=new TaskInfoBean();
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
-        taskInfoBean.setTaskName("证后监督检查"+ DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
+        Date date = new Date();
+        SimpleDateFormat fmt = new SimpleDateFormat("yyyyMMddHHmmss");
+        taskInfoBean.setTaskName("证后监督检查"+fmt.format(date));
         taskInfoBean.setTaskType((short)1);
         taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setUsageState((short)1);
@@ -57,7 +60,9 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
     public String insertJyjc(HttpServletRequest request) {
         TaskInfoBean taskInfoBean=new TaskInfoBean();
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
-        taskInfoBean.setTaskName("检验检测机构资质认定飞行检查"+ DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
+        Date date = new Date();
+        SimpleDateFormat fmt = new SimpleDateFormat("yyyyMMddHHmmss");
+        taskInfoBean.setTaskName("检验检测机构资质认定飞行检查"+ fmt.format(date));
         taskInfoBean.setTaskType((short)3);
         taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setUsageState((short)1);
@@ -113,7 +118,9 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setTaskType((short)4);
-        taskInfoBean.setTaskName("企业"+DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
+        Date date = new Date();
+        SimpleDateFormat fmt = new SimpleDateFormat("yyyyMMddHHmmss");
+        taskInfoBean.setTaskName("企业"+fmt.format(date));
         taskInfoBean.setIpAddress(IpAddress.getIpAddr(request));
         taskInfoBean.setPublicType((short)1);
         taskInfoBeanMapper.insertSelective(taskInfoBean);
@@ -133,7 +140,9 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
         taskInfoBean.setCreateDate(new Date());
         taskInfoBean.setTaskType((short)4);
-        taskInfoBean.setTaskName("专家"+DateUtil.toStringInYearMonthDayHourMinSszPattern(new Date()));
+        Date date = new Date();
+        SimpleDateFormat fmt = new SimpleDateFormat("yyyyMMddHHmmss");
+        taskInfoBean.setTaskName("专家"+fmt.format(date));
         taskInfoBean.setIpAddress(IpAddress.getIpAddr(request));
         taskInfoBean.setPublicType((short)2);
         taskInfoBeanMapper.insertSelective(taskInfoBean);

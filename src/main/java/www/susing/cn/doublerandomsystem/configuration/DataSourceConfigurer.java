@@ -1,5 +1,6 @@
 package www.susing.cn.doublerandomsystem.configuration;
 
+import org.apache.ibatis.plugin.Interceptor;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.jdbc.DataSourceBuilder;
@@ -9,6 +10,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.PlatformTransactionManager;
+import www.susing.cn.doublerandomsystem.PageInterceptor;
 import www.susing.cn.doublerandomsystem.common.DataSourceKey;
 
 import javax.sql.DataSource;
@@ -105,6 +107,9 @@ public class DataSourceConfigurer {
         // Here is very important, if don't config this, will can't switch datasource
         // put all datasource into SqlSessionFactoryBean, then will autoconfig SqlSessionFactory
         sqlSessionFactoryBean.setDataSource(dynamicDataSource());
+        PageInterceptor pageInterceptor = new PageInterceptor();
+        pageInterceptor.setDialect("oracle");
+        sqlSessionFactoryBean.setPlugins(new Interceptor[]{pageInterceptor});
         return sqlSessionFactoryBean;
     }
 

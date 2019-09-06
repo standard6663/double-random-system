@@ -3,6 +3,7 @@ package www.susing.cn.doublerandomsystem.model.mapper.pqc;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
+import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import java.util.List;
 
@@ -54,10 +55,11 @@ public interface OrgZjUserBeanMapper {
     /**
      *通过专家Id集合查询企业
      * @param qyZjIdList 专家Id集合
-     * @param page 当前页
-     *  @param size 每页大小
+     * @param pageBean 分页
      * @date 2019-07-22
      * @return List<OrgZjUserBean>
      */
-    List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(@Param("qyZjIdList") List<String> qyZjIdList,@Param("page") int page, @Param("size") int size);
+    List<OrgZjUserBean> selectOrgZjUserBeanByzjIdListFy(@Param("qyZjIdList") List<String> qyZjIdList, @Param("pageBean")PageBean pageBean);
+
+    int selectCountOrgZjUserBeanByzjIdListFy(@Param("qyZjIdList") List<String> qyZjIdList);
 }

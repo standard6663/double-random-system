@@ -67,5 +67,7 @@ public interface IEntInfoService {
      *@param size 每页条数
      * @date  2019-08-15
      */
-    List<EntInfoBean> selectQyEntInfoBeanByqyIdListFy(List<String> newqyIdList, int page, int size);
+    List<EntInfoBean> selectQyEntInfoBeanByqyIdListFy(List<String> newqyIdList, int page, int size,int total);
+
+    int selectCountQyEntInfoBeanByqyIdListFy(List<String> newqyIdList);
 }

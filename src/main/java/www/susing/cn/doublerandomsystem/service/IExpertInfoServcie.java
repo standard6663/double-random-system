@@ -70,5 +70,7 @@ public interface IExpertInfoServcie {
      *@date  2019-08-15
      *@return List<ExpertInfoBean>
      */
-    List<ExpertInfoBean> selectExpertInfoBeanByzjIdListFy(List<String> zjIdList, int page, int size);
+    List<ExpertInfoBean> selectExpertInfoBeanByzjIdListFy(List<String> zjIdList, int page, int size,int total);
+
+    int selectCountExpertInfoBeanByzjIdListFy(List<String> zjIdList);
 }

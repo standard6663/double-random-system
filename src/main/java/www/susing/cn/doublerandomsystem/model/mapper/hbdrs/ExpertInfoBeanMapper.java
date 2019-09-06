@@ -4,6 +4,7 @@ package www.susing.cn.doublerandomsystem.model.mapper.hbdrs;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean;
+import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import java.util.List;
 /**
@@ -64,10 +65,11 @@ public interface ExpertInfoBeanMapper {
     /**
      * 通过专家集合ID分页
      *@param zjIdList 专家集合
-     *@param page 当前页
-     *@param size  每页大小
+     *@param pageBean 分页
      *@date  2019-08-15
      *@return List<ExpertInfoBean>
      */
-    List<ExpertInfoBean> selectExpertInfoBeanByzjIdListFy(@Param("zjIdList") List<String> zjIdList, @Param("page") int page, @Param("size") int size);
+    List<ExpertInfoBean> selectExpertInfoBeanByzjIdListFy(@Param("zjIdList") List<String> zjIdList, @Param("pageBean")PageBean pageBean);
+
+    int selectCountExpertInfoBeanByzjIdListFy(@Param("zjIdList") List<String> zjIdList);
 }

@@ -14,9 +14,9 @@
         <!-- 开启全局缓存 -->
         <setting name="cacheEnabled" value="true"/>
     </settings>
-    <!--<plugins>
-        <plugin interceptor="com.susing.cn.interceptor.PageInterceptor">
+    <plugins>
+        <plugin interceptor="www.susing.cn.doublerandomsystem.PageInterceptor">
             <property name="dialect" value="oracle" />
         </plugin>
-    </plugins>-->
+    </plugins>
 </configuration>

@@ -433,5 +433,17 @@ SELECT  *  FROM (
   </if>
   </where>
   </select>
+  <select id="selectCountOrgZjUserJyjcBeanByzjIdListFy" resultType="java.lang.Integer">
 
+    SELECT  count(*) FROM ORG_ZJ_USER <where>
+    <if test="jgZjIdList!=null and  jgZjIdList.size>0 ">
+      AND
+      ID IN <foreach collection="jgZjIdList" index="index" item="item" open="("
+                     separator="," close=")">
+
+      <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
+    </foreach>
+    </if>
+  </where>
+  </select>
 </mapper>
