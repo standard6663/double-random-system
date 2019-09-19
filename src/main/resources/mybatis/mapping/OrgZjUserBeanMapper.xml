@@ -360,7 +360,7 @@
     
     <select id="selectOrgZjUserBeanByzjIdList" resultMap="BaseResultMap">
 
-        SELECT ID, ZJ_Name , ZJ_UNITNAME FROM ORG_ZJ_USER
+        SELECT ID, ZJ_Name , ZJ_UNITNAME,ZJ_PSZYXL FROM ORG_ZJ_USER
         <where>
         <if test="zjIdList!=null and  zjIdList.size>0 ">
             AND

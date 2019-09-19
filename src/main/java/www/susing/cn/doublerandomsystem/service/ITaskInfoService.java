@@ -78,4 +78,6 @@ public interface ITaskInfoService {
      */
     String insertExpertInfoBean(HttpServletRequest request);
 
+    String insertTaskInfoBean(HttpServletRequest request);
+
 }

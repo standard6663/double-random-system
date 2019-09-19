@@ -1056,7 +1056,7 @@
   </select>
 
   <select id="selectQyEntInfoByqyIdList" resultMap="BaseResultMap">
-    SELECT DEC_DWMC  , ID FROM QY_ENT_INFO <where>
+    SELECT DEC_DWMC  , ID ,  DEC_TYSHXYDM ,  DEC_JYCS FROM QY_ENT_INFO <where>
     <if test="qyIdList!=null and  qyIdList.size>0 ">
       AND
       ID IN <foreach collection="qyIdList" index="index" item="item" open="("

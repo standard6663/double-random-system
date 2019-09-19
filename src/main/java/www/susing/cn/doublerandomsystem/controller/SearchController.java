@@ -28,6 +28,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -262,12 +263,10 @@ public class SearchController {
     }
 
     /**
-     * 导出随机结果
+     * 查询导出随机结果数据
      */
-    @RequestMapping(value = "/exportResultExcel")
-    public void exportResultExcel(String taskId,HttpServletRequest request, HttpServletResponse response, ExcelTypeEnum excelTypeEnum) throws IOException {
-        OutputStream out = response.getOutputStream();
-        try {
+    @RequestMapping(value = "/searchExportResult")
+    public void searchExportResult(String taskId,HttpServletRequest request, HttpServletResponse response) throws IOException {
             TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
             List<RandomResultsBean> randomResultsBeanList = iRandomResultsService.selectByTaskId(taskId);
             List<String> qyIdList = new ArrayList<>();
@@ -298,154 +297,179 @@ public class SearchController {
                 }
             });
 
-                List<List<String>> qyList = new ArrayList<>();
-                if (taskInfoBean.getTaskType() == (short) 1) {
-                    if(qyIdList.size()!=0){
-                        List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
-                        List<String> toplist = new ArrayList<>();
-                        toplist.add("企业编号");
-                        toplist.add("企业名称");
-                        toplist.add("统一社会性用代码");
-                        toplist.add("地址");
-                        qyList.add(toplist);
-                        if (qyEntInfoBeanList.size()>0) {
-                            qyEntInfoBeanList.forEach(qyEntInfoBean -> {
-                                List<String> qList = new ArrayList<>();
-                                qList.add(qyEntInfoBean.getId());
-                                qList.add(qyEntInfoBean.getDecDwmc());
-                                qList.add(qyEntInfoBean.getDecTyshxydm());
-                                qList.add(qyEntInfoBean.getDecJycs());
-                                qyList.add(qList);
-                            });
-                        }
+            List<List<String>> qyList = new ArrayList<>();
+            if (taskInfoBean.getTaskType() == (short) 1) {
+                if(qyIdList.size()!=0){
+                    List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
+                    List<String> toplist = new ArrayList<>();
+                    toplist.add("企业编号");
+                    toplist.add("企业名称");
+                    toplist.add("统一社会性用代码");
+                    toplist.add("地址");
+                    qyList.add(toplist);
+                    if (qyEntInfoBeanList.size()>0) {
+                        qyEntInfoBeanList.forEach(qyEntInfoBean -> {
+                            List<String> qList = new ArrayList<>();
+                            qList.add(qyEntInfoBean.getId());
+                            qList.add(qyEntInfoBean.getDecDwmc());
+                            qList.add(qyEntInfoBean.getDecTyshxydm());
+                            qList.add(qyEntInfoBean.getDecJycs());
+                            qyList.add(qList);
+                        });
                     }
-                }else if (taskInfoBean.getTaskType() == (short) 3) {
-                    if(jgIdList.size()!=0){
-                        List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
-                        List<String> toplist = new ArrayList<>();
-                        toplist.add("企业编号");
-                        toplist.add("企业名称");
-                        toplist.add("统一社会性用代码");
-                        toplist.add("地址");
-                        qyList.add(toplist);
-                        if (jgLaboraInfoBeanList.size()>0) {
-                            jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
-                                List<String> qList = new ArrayList<>();
-                                qList.add(jgLaboraInfoBean.getLiid());
-                                qList.add(jgLaboraInfoBean.getLaboraname());
-                                qList.add(jgLaboraInfoBean.getDecTyshxydm());
-                                qList.add(jgLaboraInfoBean.getLaboraaddress());
-                                qyList.add(qList);
-                            });
-                        }
+                }
+            }else if (taskInfoBean.getTaskType() == (short) 3) {
+                if(jgIdList.size()!=0){
+                    List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
+                    List<String> toplist = new ArrayList<>();
+                    toplist.add("企业编号");
+                    toplist.add("企业名称");
+                    toplist.add("统一社会性用代码");
+                    toplist.add("地址");
+                    qyList.add(toplist);
+                    if (jgLaboraInfoBeanList.size()>0) {
+                        jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
+                            List<String> qList = new ArrayList<>();
+                            qList.add(jgLaboraInfoBean.getLiid());
+                            qList.add(jgLaboraInfoBean.getLaboraname());
+                            qList.add(jgLaboraInfoBean.getDecTyshxydm());
+                            qList.add(jgLaboraInfoBean.getLaboraaddress());
+                            qyList.add(qList);
+                        });
                     }
-                }else if(taskInfoBean.getTaskType()==(short)4){
-                    if (taskInfoBean.getPublicType() == (short) 1) {
-                        List<EntInfoBean> entInfoBeanList=iEntInfoService.selectByEntIdList(newqyIdList);
-                        List<String> toplist = new ArrayList<>();
-                        toplist.add("企业编号");
-                        toplist.add("原系统编号");
-                        toplist.add("企业名称");
-                        toplist.add("统一社会性用代码");
-                        toplist.add("地址");
-                        qyList.add(toplist);
-                        if (entInfoBeanList.size()>0) {
-                            entInfoBeanList.forEach(qyEntInfoBean -> {
-                                List<String> qList = new ArrayList<>();
-                                qList.add(qyEntInfoBean.getEntId());
-                                qList.add(qyEntInfoBean.getOldEntId());
-                                qList.add(qyEntInfoBean.getEntName());
-                                qList.add(qyEntInfoBean.getTyshxydm());
-                                qList.add(qyEntInfoBean.getEntAddress());
-                                qyList.add(qList);
-                            });
-                        }
+                }
+            }else if(taskInfoBean.getTaskType()==(short)4){
+                if (taskInfoBean.getPublicType() == (short) 1) {
+                    List<EntInfoBean> entInfoBeanList=iEntInfoService.selectByEntIdList(newqyIdList);
+                    List<String> toplist = new ArrayList<>();
+                    toplist.add("企业编号");
+                    toplist.add("原系统编号");
+                    toplist.add("企业名称");
+                    toplist.add("统一社会性用代码");
+                    toplist.add("地址");
+                    qyList.add(toplist);
+                    if (entInfoBeanList.size()>0) {
+                        entInfoBeanList.forEach(qyEntInfoBean -> {
+                            List<String> qList = new ArrayList<>();
+                            qList.add(qyEntInfoBean.getEntId());
+                            qList.add(qyEntInfoBean.getOldEntId());
+                            qList.add(qyEntInfoBean.getEntName());
+                            qList.add(qyEntInfoBean.getTyshxydm());
+                            qList.add(qyEntInfoBean.getEntAddress());
+                            qyList.add(qList);
+                        });
+                    }
+                }
+            }
+
+            List<List<String>> zjList = new ArrayList<>();
+            if (taskInfoBean.getTaskType() == (short) 1) {
+                if(qyZjIdList.size()!=0){
+                    List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
+                    List<String> toplist = new ArrayList<>();
+                    toplist.add("专家编号");
+                    toplist.add("专家名称");
+                    toplist.add("所属单位");
+                    toplist.add("所属领域");
+                    zjList.add(toplist);
+                    if (orgZjUserBeanList.size()>0) {
+                        orgZjUserBeanList.forEach(orgZjUserBean -> {
+                            List<String> zList = new ArrayList<>();
+                            zList.add(orgZjUserBean.getId());
+                            zList.add(orgZjUserBean.getZjName());
+                            zList.add(orgZjUserBean.getZjUnitname());
+                            zList.add(orgZjUserBean.getZjPszyxl());
+                            zjList.add(zList);
+                        });
+                    }}
+
+            }else if (taskInfoBean.getTaskType() == (short) 3) {
+                if(jgZjIdList.size()!=0){
+                    List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
+                    List<String> toplist = new ArrayList<>();
+                    toplist.add("专家编号");
+                    toplist.add("专家名称");
+                    toplist.add("所属单位");
+                    toplist.add("所属领域");
+                    zjList.add(toplist);
+                    if (orgZjUserJyjcBeanList.size()>0) {
+                        orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
+                            List<String> zList = new ArrayList<>();
+                            zList.add(orgZjUserJyjcBean.getId());
+                            zList.add(orgZjUserJyjcBean.getZjName());
+                            zList.add(orgZjUserJyjcBean.getZjUnitname());
+                            zList.add(orgZjUserJyjcBean.getZjZy());
+                            zjList.add(zList);
+                        });
                     }
                 }
 
-                List<List<String>> zjList = new ArrayList<>();
-                if (taskInfoBean.getTaskType() == (short) 1) {
-                    if(qyZjIdList.size()!=0){
-                        List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(qyZjIdList);
-                        List<String> toplist = new ArrayList<>();
-                        toplist.add("专家编号");
-                        toplist.add("专家名称");
-                        toplist.add("所属单位");
-                        toplist.add("所属领域");
-                        zjList.add(toplist);
-                        if (orgZjUserBeanList.size()>0) {
-                            orgZjUserBeanList.forEach(orgZjUserBean -> {
-                                List<String> zList = new ArrayList<>();
-                                zList.add(orgZjUserBean.getId());
-                                zList.add(orgZjUserBean.getZjName());
-                                zList.add(orgZjUserBean.getZjUnitname());
-                                zList.add(orgZjUserBean.getZjPszyxl());
-                                qyList.add(zList);
-                            });
-                        }}
-
-                }else if (taskInfoBean.getTaskType() == (short) 3) {
-                    if(jgZjIdList.size()!=0){
-                        List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(jgZjIdList);
-                        List<String> toplist = new ArrayList<>();
-                        toplist.add("专家编号");
-                        toplist.add("专家名称");
-                        toplist.add("所属单位");
-                        toplist.add("所属领域");
-                        zjList.add(toplist);
-                        if (orgZjUserJyjcBeanList.size()>0) {
-                            orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
-                                List<String> zList = new ArrayList<>();
-                                zList.add(orgZjUserJyjcBean.getId());
-                                zList.add(orgZjUserJyjcBean.getZjName());
-                                zList.add(orgZjUserJyjcBean.getZjUnitname());
-                                zList.add(orgZjUserJyjcBean.getZjZy());
-                                qyList.add(zList);
-                            });
-                        }
-                    }
-
-                }else if(taskInfoBean.getTaskType() == (short)4){
-                    if (taskInfoBean.getPublicType() == (short) 2) {
-                        List<ExpertInfoBean> expertInfoBeanList= iExpertInfoServcie.selectByExpertIdList(zjIdList);
-                        List<String> toplist = new ArrayList<>();
-                        toplist.add("专家编号");
-                        toplist.add("原系统编号");
-                        toplist.add("专家名称");
-                        toplist.add("所属单位");
-                        toplist.add("所属领域");
-                        zjList.add(toplist);
-                        if (expertInfoBeanList.size()>0) {
-                            expertInfoBeanList.forEach(orgZjUserBean -> {
-                                List<String> zList = new ArrayList<>();
-                                zList.add(orgZjUserBean.getExpertId());
-                                zList.add(orgZjUserBean.getOldExpertId());
-                                zList.add(orgZjUserBean.getExpertName());
-                                zList.add(orgZjUserBean.getExpertUnitname());
-                                zList.add(orgZjUserBean.getExpertType());
-                                qyList.add(zList);
-                            });
-                        }
+            }else if(taskInfoBean.getTaskType() == (short)4){
+                if (taskInfoBean.getPublicType() == (short) 2) {
+                    List<ExpertInfoBean> expertInfoBeanList= iExpertInfoServcie.selectByExpertIdList(zjIdList);
+                    List<String> toplist = new ArrayList<>();
+                    toplist.add("专家编号");
+                    toplist.add("原系统编号");
+                    toplist.add("专家名称");
+                    toplist.add("所属单位");
+                    toplist.add("所属领域");
+                    zjList.add(toplist);
+                    if (expertInfoBeanList.size()>0) {
+                        expertInfoBeanList.forEach(orgZjUserBean -> {
+                            List<String> zList = new ArrayList<>();
+                            zList.add(orgZjUserBean.getExpertId());
+                            zList.add(orgZjUserBean.getOldExpertId());
+                            zList.add(orgZjUserBean.getExpertName());
+                            zList.add(orgZjUserBean.getExpertUnitname());
+                            zList.add(orgZjUserBean.getExpertType());
+                            zjList.add(zList);
+                        });
                     }
                 }
+            }
+        exportResultExcel(response,qyList,zjList,taskInfoBean.getTaskName());
+    }
 
-
-            //这里指定不需要表头，因为String通常表头已被包含在data里
-            ExcelWriter writer = new ExcelWriter(out, excelTypeEnum,false);
-            //写第一个sheet, sheet1  数据全是List<String> 无模型映射关系
-            Sheet sheet1 = new Sheet(1, 0);
-            sheet1.setSheetName("企业");
-            //设置自适应宽度
-            sheet1.setAutoWidth(Boolean.TRUE);
-            writer.write0(qyList,sheet1);
-
-
-
-            //关闭资源
+    /**
+     * 导出随机结果
+     */
+    @RequestMapping(value = "/exportResultExcel")
+    public void exportResultExcel(HttpServletResponse res,List<List<String>> qyList,List<List<String>> zjList,String taskName) throws IOException {
+        OutputStream out = res.getOutputStream();
+        try {
+            ExcelWriter writer = new ExcelWriter(out, ExcelTypeEnum.XLSX);
+            if(qyList.size()!=0){
+                //写第一个sheet, sheet1  数据全是List<String> 无模型映射关系
+                Sheet sheet1 = new Sheet(1);
+                sheet1.setSheetName("企业信息");
+                //设置自适应宽度
+                sheet1.setAutoWidth(Boolean.TRUE);
+                writer.write0(qyList, sheet1);
+            }
+            if(zjList.size()!=0){
+                //写第一个sheet, sheet1  数据全是List<String> 无模型映射关系
+                Sheet sheet2 = new Sheet(2);
+                sheet2.setSheetName("专家信息");
+                //设置自适应宽度
+                sheet2.setAutoWidth(Boolean.TRUE);
+                writer.write0(zjList, sheet2);
+            }
+            //设置返回头
+            res.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(taskName + ".xlsx", "UTF-8"));
+            //设置返回头
+            res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            //先关闭writer的输出流
             writer.finish();
-            out.close();
-        } catch (IOException e) {
+            //再写入缓存
+            out.flush();
+        } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            try {
+                out.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 }

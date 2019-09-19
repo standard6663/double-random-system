@@ -130,6 +130,7 @@
       </if>
 
     </where>
+    order by CREATE_DATE desc
   </select>
   <select id="selectByIpAddress"  parameterType="java.lang.String" resultMap="BaseResultMap">
     SELECT  *  FROM TASK_INFO

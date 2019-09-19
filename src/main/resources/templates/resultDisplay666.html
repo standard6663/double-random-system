@@ -84,7 +84,7 @@
             <div class="action-area">
                 <div class="agency">湖北省市场监督管理局</div>
                 <div class="dropdown">
-                    <div onclick="dropdown()" class="trigger">
+                    <!--<div onclick="dropdown()" class="trigger">
                         <sapn th:if="${taskType=='1'}" th:text="证后监督检查双随机" ></sapn>
                         <sapn th:if="${taskType=='2'}" th:text="产品质量监督抽查" ></sapn>
                         <sapn th:if="${taskType=='3'}" th:text="检验检测机构资质认定飞行检查" ></sapn>
@@ -94,7 +94,7 @@
                     <div onclick="change('1')" class="option" style="opacity: 0;">证后监督检查双随机</div>
                     <div onclick="change('2')" class="option" style="opacity: 0;">产品质量监督抽查</div>
                     <div onclick="change('3')" class="option" style="opacity: 0;">检验检测机构资质认定飞行检查</div>
-                    <div onclick="change('4')" class="option" style="opacity: 0;">公用随机</div>
+                    <div onclick="change('4')" class="option" style="opacity: 0;">公用随机</div>-->
                 </div>
             </div>
 
@@ -131,7 +131,7 @@
         </div>
     </form>
     <div class="random-result-displayer">
-
+        <div style="float: right"></div>
         <div class="result-group">
             <div class="result-card">
                 <div class="bg">
@@ -267,7 +267,7 @@
 
                     var cont = "";
                     cont += "<div class=\"info-area\">";
-                    cont += "<span class=\"infp\">任务名称：</span>";
+                    cont += "<span class=\"info\">任务名称：</span>";
                     cont += "<span class=\"label\">"+taskList[i].taskName+"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
                     cont += "<span class=\"info\">任务类型：</span>";
                     var rwlx = "";
@@ -283,6 +283,7 @@
                     cont += "<span class=\"label\">"+rwlx+"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
                     cont += "<span class=\"info\">随机时间：</span>";
                     cont += "<span class=\"label\">"+taskList[i].createDate.substr(0,16)+"</span>";
+                    cont += "<span class=\"info\" onclick=\"exportResultExcel('"+taskList[i].taskId+"')\" style=\"float:right;\">导出结果</span>&nbsp;&nbsp;";
                     cont += "</div>";
                     cont += "<div class=\"table-container\">";
 
@@ -509,7 +510,10 @@
 <script>
     //随机结果
     function sjjg() {
-        window.location.href='resultDisplay666'
+        window.location.href='resultDisplay666';
+    }
+    function exportResultExcel(taskId) {
+        window.location.href='SearchController/searchExportResult?taskId='+taskId;
     }
 </script>
 <script>
@@ -518,13 +522,13 @@
         if(type==1){
             document.getElementById("title").innerHTML='&nbsp&nbsp&nbsp证后监督检查双随机';
             $("#taskType1").val("1");
-            dropdown1()
+            dropdown1();
 
         }
         if(type==2){
             document.getElementById("title").innerHTML='&nbsp&nbsp&nbsp产品质量监督抽查';
             $("#taskType1").val("2");
-            dropdown1()
+            dropdown1();
         }
         if(type==3){
             document.getElementById("title").innerHTML='&nbsp&nbsp&nbsp检验检测机构资质认定飞行检查';

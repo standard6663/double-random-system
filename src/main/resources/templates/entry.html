@@ -180,12 +180,14 @@
                     upload.render({
                         elem: '#export'
                         ,url: 'SelelctTaskInfoController/excelUtils?taskId='+tempTaskId
-                        ,accept: 'file' //普通文件
+                        ,accept: 'file'
+                        ,exts:'xlsx' //限制后缀名
                         ,done: function(res){
-                            $("#start").show();
+                            window.location.href="dataConditionSetting?taskId="+res.data.taskId+"&taskType=4";
+                            /*$("#start").show();
                             console.log(res)
                             // TODO:
-                            ggtaskId=res.data.taskId
+                            ggtaskId=res.data.taskId;*/
 
                         }
                     });
@@ -639,12 +641,14 @@ else {
                             upload.render({
                                 elem: '#export'
                                 ,url: 'SelelctTaskInfoController/excelUtils?taskId='+tempTaskId
-                                ,accept: 'file' //普通文件
+                                ,accept: 'file'
+                                ,exts:'xlsx' //限制后缀名
                                 ,done: function(res){
-                                    $("#start").show();
+                                    window.location.href="dataConditionSetting?taskId="+res.data.taskId+"&taskType=4";
+                                    /*$("#start").show();
                                     console.log(res)
                                     // TODO:
-                                    ggtaskId=res.data.taskId
+                                    ggtaskId=res.data.taskId*/
 
                                 }
                             });

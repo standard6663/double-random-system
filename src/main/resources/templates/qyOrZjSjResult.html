@@ -115,7 +115,14 @@
 <body style="overflow: hidden">
 <div class="page">
     <div class="header">
-        <div class="left-area"></div>
+        <div class="left-area">
+            <div class="agency">&nbsp;&nbsp;&nbsp; </div>
+            <div class="dropdown">
+                <div class="trigger" onclick="sjjg()">
+                    <sapn>随机结果</sapn>
+                </div>
+            </div>
+        </div>
         <div class="title">行政监督检查工作台</div>
         <div class="right-area">
             <div class="action-area">
@@ -141,7 +148,7 @@
         <div class="left-holder"></div>
         <div class="tab-bar">
             <a class="tab-item" th:href="@{/entry(taskType=${taskType})}">源数据选择</a>
-            <a class="tab-item" th:href="@{/dataConditionSetting(taskId=${taskId},taskType=${taskType})}">随机条件设置</a>
+            <a class="tab-item">随机条件设置</a>
             <a class="tab-item current" th:href="@{/qyOrZjSjResult(taskId=${taskId},taskType=${taskType})}">随机结果</a>
         </div>
         <div class="right-holder"></div>
@@ -197,6 +204,10 @@
     //改变任务类型
     function change(taskType) {
         window.location.href='entry?taskType='+taskType;
+    }
+    //随机结果
+    function sjjg() {
+        window.open('resultDisplay666');
     }
 </script>
 </body>

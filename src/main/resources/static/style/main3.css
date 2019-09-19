@@ -8,6 +8,30 @@
   flex-direction: column;
   overflow: hidden;
 }
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+    z-index: 100;
+  }
+}
+@keyframes fadeOut {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    z-index: 1;
+  }
+}
 @keyframes flash {
   0% {
     background-position: center 0px;
@@ -27,6 +51,8 @@
   bottom: 0;
   overflow: hidden;
   z-index: 1;
+  animation: fadeOut 3.2s ease-in;
+  animation-fill-mode: forwards;
 }
 .page .video-bg .video {
   object-fit: cover;
@@ -229,6 +255,7 @@
   line-height: 47px;
   padding-top: 11px;
   margin-bottom: 16px;
+  height: 47px;
 }
 .data-source-viewer .panel.region-selection {
   width: 284px;
@@ -438,6 +465,7 @@
   }
   100% {
     opacity: 1;
+    z-index: 100;
   }
 }
 .data-flow-viewer .start {
@@ -463,13 +491,22 @@
 .data-flow-viewer .start.clicked {
   background-image: url(../images/max-button-active.png);
 }
-
+.condition-setting-viewer {
+  display: flex;
+  flex: 1;
+  padding: 0 20px 30px 20px;
+  position: relative;
+  z-index: 10;
+}
 .condition-setting-viewer .setting-panel {
+  animation: fadeIn 0.2s ease-in 2.9s;
+  animation-fill-mode: forwards;
   position: absolute;
   top: 0;
   right: 20px;
   bottom: 30px;
   left: 20px;
+  opacity: 0;
 }
 .condition-setting-viewer .setting-panel .bg-left {
   position: absolute;
@@ -570,7 +607,7 @@
   flex: 1;
   padding: 0 20px 30px 20px;
   position: relative;
-  z-index: 0;
+  z-index: 10;
 }
 .condition-setting-viewer .panel .panel-title {
   position: relative;
@@ -582,6 +619,7 @@
   line-height: 46px;
   color: #2cd5ff;
   text-align: center;
+  height: 46px;
 }
 .condition-setting-viewer .panel .setting-bar {
   position: relative;
@@ -742,6 +780,9 @@
   bottom: 30px;
   left: 50%;
   margin-left: -142px;
+  opacity: 0;
+  animation: fadeIn 0.2s ease-in 3.3s;
+  animation-fill-mode: forwards;
 }
 .condition-setting-viewer .start:hover {
   background-image: url(../images/button-hover.png);
@@ -1067,6 +1108,7 @@
   font-weight: bold;
   line-height: 46px;
   margin-bottom: 20px;
+  height: 46px;
 }
 .random-result-viewer .panel .list {
   position: relative;

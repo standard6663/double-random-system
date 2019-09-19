@@ -30,6 +30,9 @@
 
 <body>
 <div class="page">
+    <div class="video-bg">
+        <video src="./video/dataFlowInto.mp4" class="video" autoplay="autoplay"></video>
+    </div>
     <div class="header">
         <div class="left-area">
             <div class="agency">&nbsp;&nbsp;&nbsp; </div>
@@ -94,7 +97,8 @@
             <div class="panel-title" id="qyOrZj"></div>
             <div class="setting-bar">
                 <div class="label">随机数量</div>
-                <input type="text" class="input" id="sjNum"/>
+                <input type="text" class="input" id="sjNum" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+                       onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
                 <div class="count" id="sjCount"></div>
             </div>
             <div class="list" id="companyList">
@@ -108,9 +112,6 @@
     </div>
 </div>
 
-
-</div>
-</div>
 
 <script>
 
@@ -141,8 +142,8 @@
                     timedCount();
                 }, 3000);
             }
-        });});
-
+        });
+    });
 
     var index = 0;
     function timedCount() {//加载企业

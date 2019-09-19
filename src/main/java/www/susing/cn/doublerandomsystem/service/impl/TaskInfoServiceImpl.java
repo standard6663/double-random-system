@@ -149,5 +149,21 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         return taskInfoBean.getTaskId();
     }
 
+    /**
+     * 插入任务
+     * @date  2019-8-6
+     * @return String
+     */
+    @Override
+    public String insertTaskInfoBean(HttpServletRequest request) {
+        TaskInfoBean taskInfoBean=new TaskInfoBean();
+        taskInfoBean.setUsageState((short)1);
+        taskInfoBean.setTaskId(UUID.randomUUID().toString());
+        taskInfoBean.setCreateDate(new Date());
+        taskInfoBean.setTaskType((short)4);
+        taskInfoBean.setIpAddress(IpAddress.getIpAddr(request));
+        taskInfoBeanMapper.insertSelective(taskInfoBean);
+        return taskInfoBean.getTaskId();
+    }
 
 }
