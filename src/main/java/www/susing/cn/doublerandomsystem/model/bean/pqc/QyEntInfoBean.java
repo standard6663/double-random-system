@@ -146,6 +146,10 @@ public class QyEntInfoBean {
     private String updateOrg;
 
     private String updateUser;
+    /**
+     * 双随机状态： 0.可选 1.必选 2.不选
+     */
+    private int doubleRandomState;
 
     public String getId() {
         return id;
@@ -721,5 +725,13 @@ public class QyEntInfoBean {
 
     public void setUpdateUser(String updateUser) {
         this.updateUser = updateUser;
+    }
+
+    public int getDoubleRandomState() {
+        return doubleRandomState;
+    }
+
+    public void setDoubleRandomState(int doubleRandomState) {
+        this.doubleRandomState = doubleRandomState;
     }
 }

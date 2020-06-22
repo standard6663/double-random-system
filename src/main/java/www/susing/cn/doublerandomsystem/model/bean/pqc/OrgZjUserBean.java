@@ -50,6 +50,14 @@ public class OrgZjUserBean {
     private String zjPszz;
 
     private String zjPszyxl;
+    /**
+     * 双随机专业小类
+     */
+    private String doubleRandomType;
+    /**
+     * 双随机状态：1.必选 0.可选
+     */
+    private int doubleRandomState;
 
     public String getZjPszyxl() {
         return zjPszyxl;
@@ -243,4 +251,19 @@ public class OrgZjUserBean {
         this.zjPszz = zjPszz;
     }
 
+    public String getDoubleRandomType() {
+        return doubleRandomType;
+    }
+
+    public void setDoubleRandomType(String doubleRandomType) {
+        this.doubleRandomType = doubleRandomType;
+    }
+
+    public int getDoubleRandomState() {
+        return doubleRandomState;
+    }
+
+    public void setDoubleRandomState(int doubleRandomState) {
+        this.doubleRandomState = doubleRandomState;
+    }
 }

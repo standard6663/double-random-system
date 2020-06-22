@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
-import static org.apache.tomcat.util.file.ConfigFileLoader.getInputStream;
+//import static org.apache.tomcat.util.file.ConfigFileLoader.getInputStream;
 
 /**
  * describe:
@@ -114,17 +114,17 @@ public class TestController {
     }
 
 
-    @ResponseBody
-    @RequestMapping("/test001")
-    public Object test001(){
-        try {
-            InputStream inputStream = getInputStream("D:\\aa.xlsx");
-            List<Object> read = EasyExcelFactory.read(inputStream, new Sheet(1, 0));
-            System.out.print(read);
-            return read;
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return "0";
-    }
+//    @ResponseBody
+//    @RequestMapping("/test001")
+//    public Object test001(){
+//        try {
+//            InputStream inputStream = getInputStream("D:\\aa.xlsx");
+//            List<Object> read = EasyExcelFactory.read(inputStream, new Sheet(1, 0));
+//            System.out.print(read);
+//            return read;
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//        return "0";
+//    }
 }

@@ -74,6 +74,7 @@
     <result column="LAST_TIME" property="lastTime" jdbcType="DATE" />
     <result column="UPDATE_ORG" property="updateOrg" jdbcType="VARCHAR" />
     <result column="UPDATE_USER" property="updateUser" jdbcType="VARCHAR" />
+    <result column="DOUBLE_RANDOM_STATE" jdbcType="DECIMAL" property="doubleRandomState" />
   </resultMap>
   <sql id="Base_Column_List" >
     ID, DEC_TYSHXYDM, DEC_ZZJGDM, DEC_DWMC, DEC_GB, DEC_CLRQ, DEC_GXQY, DEC_SCJYDSZXZQH,
@@ -85,7 +86,7 @@
     DEC_JGXZQH, DEC_ZHXGSJ, DEC_JD, DEC_WD, ATT_ID, STATE, INFO, JUSER, GSID, SEX, JOB, 
     APTITUDE, NUM, DEC_ONE_JYCD, DEC_TWO_JYCD, DEC_THREE_JYCD, DEC_ONE_ZCDZ, DEC_TWO_ZCDZ, 
     DEC_THREE_ZCDZ, PRO_TID, TYPEINFO_ID, LOCK_ENT, FIELD_TYPE_ID, LAST_TIME, UPDATE_ORG, 
-    UPDATE_USER
+    UPDATE_USER,DOUBLE_RANDOM_STATE
   </sql>
   <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
     select 
@@ -121,7 +122,7 @@
       DEC_THREE_JYCD, DEC_ONE_ZCDZ, DEC_TWO_ZCDZ, 
       DEC_THREE_ZCDZ, PRO_TID, TYPEINFO_ID, 
       LOCK_ENT, FIELD_TYPE_ID, LAST_TIME, 
-      UPDATE_ORG, UPDATE_USER)
+      UPDATE_ORG, UPDATE_USER,DOUBLE_RANDOM_STATE)
     values (#{id,jdbcType=VARCHAR}, #{decTyshxydm,jdbcType=VARCHAR}, #{decZzjgdm,jdbcType=VARCHAR}, 
       #{decDwmc,jdbcType=VARCHAR}, #{decGb,jdbcType=VARCHAR}, #{decClrq,jdbcType=VARCHAR}, 
       #{decGxqy,jdbcType=VARCHAR}, #{decScjydszxzqh,jdbcType=VARCHAR}, #{decJycs,jdbcType=VARCHAR}, 
@@ -145,7 +146,7 @@
       #{decThreeJycd,jdbcType=VARCHAR}, #{decOneZcdz,jdbcType=VARCHAR}, #{decTwoZcdz,jdbcType=VARCHAR}, 
       #{decThreeZcdz,jdbcType=VARCHAR}, #{proTid,jdbcType=VARCHAR}, #{typeinfoId,jdbcType=VARCHAR}, 
       #{lockEnt,jdbcType=DECIMAL}, #{fieldTypeId,jdbcType=VARCHAR}, #{lastTime,jdbcType=DATE}, 
-      #{updateOrg,jdbcType=VARCHAR}, #{updateUser,jdbcType=VARCHAR})
+      #{updateOrg,jdbcType=VARCHAR}, #{updateUser,jdbcType=VARCHAR}, #{doubleRandomState,jdbcType=DECIMAL})
   </insert>
   <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean" >
     insert into QY_ENT_INFO
@@ -366,6 +367,9 @@
       <if test="updateUser != null" >
         UPDATE_USER,
       </if>
+      <if test="doubleRandomState != null" >
+        DOUBLE_RANDOM_STATE,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides="," >
       <if test="id != null" >
@@ -583,6 +587,9 @@
       </if>
       <if test="updateUser != null" >
         #{updateUser,jdbcType=VARCHAR},
+      </if>
+      <if test="doubleRandomState != null" >
+        #{doubleRandomState,jdbcType=DECIMAL},
       </if>
     </trim>
   </insert>
@@ -802,6 +809,9 @@
       <if test="updateUser != null" >
         UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
       </if>
+      <if test="doubleRandomState != null" >
+        DOUBLE_RANDOM_STATE = #{updateUser,jdbcType=DECIMAL},
+      </if>
     </set>
     where ID = #{id,jdbcType=VARCHAR}
   </update>
@@ -877,7 +887,8 @@
       FIELD_TYPE_ID = #{fieldTypeId,jdbcType=VARCHAR},
       LAST_TIME = #{lastTime,jdbcType=DATE},
       UPDATE_ORG = #{updateOrg,jdbcType=VARCHAR},
-      UPDATE_USER = #{updateUser,jdbcType=VARCHAR}
+      UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+      DOUBLE_RANDOM_STATE = #{doubleRandomState,jdbcType=DECIMAL}
     where ID = #{id,jdbcType=VARCHAR}
   </update>
 
@@ -994,60 +1005,63 @@
   <select id="selectQySjByQyEntInfoBeanList" resultMap="BaseResultMap">
 
     SELECT * FROM (
-    SELECT
-    DEC_DWMC  , ID
-    FROM
-    QY_ENT_INFO
-    <where>
-    <if test="xzqhIdList!=null and  xzqhIdList.size>0  ">
-      AND
-      DEC_GXQY IN (
-      SELECT
-      ID
-      FROM
-      D_XZQH
-      WHERE
-      XZQH_FDM IN
-      <foreach collection="xzqhIdList" index="index" item="item" open="(" separator="," close=")">
-        #{item}
-      </foreach>
-      OR ID IN
-      <foreach collection="xzqhIdList" index="index" item="item" open="("
-               separator="," close=")">
-        #{item}
-      </foreach>
-      )
+        SELECT
+        DEC_DWMC  , ID
+        FROM
+        QY_ENT_INFO
+        <where>
+        <!--双随机状态： 0.可选 1.必选 2.不选-->
+          DOUBLE_RANDOM_STATE in (0,1)
+        <if test="xzqhIdList!=null and  xzqhIdList.size>0  ">
+          AND
+          DEC_GXQY IN (
+          SELECT
+          ID
+          FROM
+          D_XZQH
+          WHERE
+          XZQH_FDM IN
+          <foreach collection="xzqhIdList" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+          </foreach>
+          OR ID IN
+          <foreach collection="xzqhIdList" index="index" item="item" open="("
+                   separator="," close=")">
+            #{item}
+          </foreach>
+          )
 
-    </if>
-    <if test="protypeIdList !=null and protypeIdList.size>0">
-      AND
-      DEC_ZZJGDM IN (
-      SELECT
-      DEC_ZZJGDM
-      FROM
-      RES_DEC_QYSJGYCP
-      WHERE
-      DEC_GYCPFL IN (
-      SELECT
-      PRO_TYPECATEGORY
-      FROM
-      PRO_TYPE_INFO
-      WHERE
-      ID IN
-      <foreach collection="protypeIdList" index="index" item="item" open="("
-               separator="," close=")">
-        #{item}
-      </foreach>
-      )
-      )
-    </if>
-    </where>
-    <if test="count!=1">
-      ORDER BY
-      SYS_GUID ()
-    </if>
+        </if>
+        <if test="protypeIdList !=null and protypeIdList.size>0">
+          AND
+          DEC_ZZJGDM IN (
+          SELECT
+          DEC_ZZJGDM
+          FROM
+          RES_DEC_QYSJGYCP
+          WHERE
+          DEC_GYCPFL IN (
+          SELECT
+          PRO_TYPECATEGORY
+          FROM
+          PRO_TYPE_INFO
+          WHERE
+          ID IN
+          <foreach collection="protypeIdList" index="index" item="item" open="("
+                   separator="," close=")">
+            #{item}
+          </foreach>
+          )
+          )
+        </if>
+        </where>
+        <if test="count!=1">
+          ORDER BY  DOUBLE_RANDOM_STATE desc ,
+          SYS_GUID ()
+        </if>
+        )
 
-    )
+      )
     <if test="count!=1">
       WHERE
       ROWNUM &lt; #{count,jdbcType=DECIMAL}

@@ -26,11 +26,13 @@
         <result column="ZJ_SXLX" jdbcType="VARCHAR" property="zjSxlx"/>
         <result column="ZJ_CSNY" jdbcType="VARCHAR" property="zjCsny"/>
         <result column="ZJ_PSZZ" jdbcType="VARCHAR" property="zjPszz"/>
+    	<result column="DOUBLE_RANDOM_TYPE" jdbcType="VARCHAR" property="doubleRandomType" />
+    	<result column="DOUBLE_RANDOM_STATE" jdbcType="DECIMAL" property="doubleRandomState" />
     </resultMap>
     <sql id="Base_Column_List">
         ID, ZJ_NAME, ZJ_SEX, ZJ_UNITNAME, ZJ_SJHM, SJ_GDDH, SJ_YX, ZJ_XL, ZJ_ZY, ZJ_LY, ZJ_QY,
     ZJ_SSHYXT, ZJ_GZZT, ZJ_CZ, ZJ_LXDZ, ZJ_YB, ZJ_ZC, ZJ_KPZSH, ZJ_YXQ, ZJ_PSZW, ZJ_PSZYXL,
-    ZJ_SXLX, ZJ_CSNY, ZJ_PSZZ
+    ZJ_SXLX, ZJ_CSNY, ZJ_PSZZ, DOUBLE_RANDOM_TYPE, DOUBLE_RANDOM_STATE
     </sql>
     <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
         select
@@ -51,7 +53,7 @@
                                  ZJ_CZ, ZJ_LXDZ, ZJ_YB,
                                  ZJ_ZC, ZJ_KPZSH, ZJ_YXQ,
                                  ZJ_PSZW, ZJ_PSZYXL, ZJ_SXLX,
-                                 ZJ_CSNY, ZJ_PSZZ)
+                                 ZJ_CSNY, ZJ_PSZZ, DOUBLE_RANDOM_TYPE, DOUBLE_RANDOM_STATE)
         values (#{id,jdbcType=VARCHAR}, #{zjName,jdbcType=VARCHAR}, #{zjSex,jdbcType=VARCHAR},
                 #{zjUnitname,jdbcType=VARCHAR}, #{zjSjhm,jdbcType=VARCHAR}, #{sjGddh,jdbcType=VARCHAR},
                 #{sjYx,jdbcType=VARCHAR}, #{zjXl,jdbcType=VARCHAR}, #{zjZy,jdbcType=VARCHAR}, #{zjLy,jdbcType=VARCHAR},
@@ -59,7 +61,7 @@
                 #{zjCz,jdbcType=VARCHAR}, #{zjLxdz,jdbcType=VARCHAR}, #{zjYb,jdbcType=VARCHAR},
                 #{zjZc,jdbcType=VARCHAR}, #{zjKpzsh,jdbcType=VARCHAR}, #{zjYxq,jdbcType=DATE},
                 #{zjPszw,jdbcType=VARCHAR}, #{zjPszyxl,jdbcType=VARCHAR}, #{zjSxlx,jdbcType=VARCHAR},
-                #{zjCsny,jdbcType=VARCHAR}, #{zjPszz,jdbcType=VARCHAR})
+                #{zjCsny,jdbcType=VARCHAR}, #{zjPszz,jdbcType=VARCHAR}, #{doubleRandomType,jdbcType=VARCHAR}, #{doubleRandomState,jdbcType=DECIMAL})
     </insert>
     <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean">
         insert into ORG_ZJ_USER
@@ -136,6 +138,12 @@
             <if test="zjPszz != null">
                 ZJ_PSZZ,
             </if>
+            <if test="doubleRandomType != null">
+                DOUBLE_RANDOM_TYPE,
+            </if>
+            <if test="doubleRandomState != null">
+                DOUBLE_RANDOM_STATE,
+            </if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -209,6 +217,12 @@
             </if>
             <if test="zjPszz != null">
                 #{zjPszz,jdbcType=VARCHAR},
+            </if>
+            <if test="doubleRandomType != null">
+                #{doubleRandomType,jdbcType=VARCHAR},
+            </if>
+            <if test="doubleRandomState != null">
+                #{doubleRandomState,jdbcType=DECIMAL},
             </if>
         </trim>
     </insert>
@@ -285,6 +299,12 @@
             <if test="zjPszz != null">
                 ZJ_PSZZ = #{zjPszz,jdbcType=VARCHAR},
             </if>
+            <if test="doubleRandomType != null">
+                DOUBLE_RANDOM_TYPE = #{doubleRandomType,jdbcType=VARCHAR},
+            </if>
+            <if test="doubleRandomState != null">
+                DOUBLE_RANDOM_STATE = #{doubleRandomState,jdbcType=DECIMAL},
+            </if>
         </set>
         where ID = #{id,jdbcType=VARCHAR}
     </update>
@@ -312,7 +332,9 @@
             ZJ_PSZYXL   = #{zjPszyxl,jdbcType=VARCHAR},
             ZJ_SXLX     = #{zjSxlx,jdbcType=VARCHAR},
             ZJ_CSNY     = #{zjCsny,jdbcType=VARCHAR},
-            ZJ_PSZZ     = #{zjPszz,jdbcType=VARCHAR}
+            ZJ_PSZZ     = #{zjPszz,jdbcType=VARCHAR},
+            DOUBLE_RANDOM_TYPE     = #{doubleRandomType,jdbcType=VARCHAR},
+            DOUBLE_RANDOM_STATE     = #{doubleRandomState,jdbcType=DECIMAL}
         where ID = #{id,jdbcType=VARCHAR}
     </update>
     <select id="selectOrgZjUserBeanOrderByAndProTypeInfoIdList" resultMap="BaseResultMap">
@@ -324,7 +346,8 @@
         <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList.size>0">
           AND (
             <foreach collection="proTypeInfoBeanIdList" item="item" index="index"  separator="or">
-                 ZJ_PSZYXL LIKE  '%' ||  #{item} || '%'
+                 <!--ZJ_PSZYXL LIKE  '%' ||  #{item} || '%'-->
+                DOUBLE_RANDOM_TYPE LIKE  '%' ||  #{item} || '%'
             </foreach>
             )
         </if>
@@ -341,13 +364,15 @@
         <if test="protypeIdList !=null and protypeIdList.size>0">
             AND (
             <foreach collection="protypeIdList" item="item" index="index"  separator="or">
-                ZJ_PSZYXL LIKE  '%' ||  #{item} || '%'
+                <!--ZJ_PSZYXL LIKE  '%' ||  #{item} || '%'-->
+                DOUBLE_RANDOM_TYPE LIKE  '%' ||  #{item} || '%'
             </foreach>
             )
         </if>
        </where>
+        <!--双随机状态： 0.可选 1.必选 2.不选-->
         <if test="count!=1">
-            ORDER BY
+            ORDER BY DOUBLE_RANDOM_STATE desc ,
             SYS_GUID ()
         </if>
        )
