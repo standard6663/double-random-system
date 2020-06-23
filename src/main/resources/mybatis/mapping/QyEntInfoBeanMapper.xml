@@ -1061,7 +1061,6 @@
         </if>
         )
 
-      )
     <if test="count!=1">
       WHERE
       ROWNUM &lt; #{count,jdbcType=DECIMAL}

@@ -450,6 +450,7 @@ public class HomeController {
             case One:
                 List<String> protypeIdList = new ArrayList<>();
                 List<String> protypeIdList1 = new ArrayList<>();
+                List<String> ranTypeList = new ArrayList<>();
                 filterConditionBeanList.forEach(filterConditionBean -> {
                     if (filterConditionBean.getType() == (short) 1) {
                         xzqhIdList.add(filterConditionBean.getRelateId());
@@ -458,12 +459,29 @@ public class HomeController {
                         ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
                         protypeIdList.add(proTypeInfoBean.getProTypecategory());
                         protypeIdList1.add(filterConditionBean.getRelateId());
+                        if(proTypeInfoBean.getProTypecategory().equals("钢筋混凝土用热轧钢筋")||proTypeInfoBean.getProTypecategory().equals("冷轧带肋钢筋")){
+                            ranTypeList.add("01");
+                        }else if(proTypeInfoBean.getProTypecategory().equals("危险化学品包装物、容器")){
+                            ranTypeList.add("02");
+                        }else if(proTypeInfoBean.getProTypecategory().equals("水泥")){
+                            ranTypeList.add("03");
+                        }else if(proTypeInfoBean.getProTypecategory().equals("电线电缆")){
+                            ranTypeList.add("04");
+                        }else if(proTypeInfoBean.getProTypecategory().equals("广播电视传输设备")){
+                            ranTypeList.add("05");
+                        }else if(proTypeInfoBean.getProTypecategory().equals(" 危险化学品")){
+                            ranTypeList.add("06");
+                        }else if(proTypeInfoBean.getProTypecategory().equals("化肥")){
+                            ranTypeList.add("07");
+                        }else if(proTypeInfoBean.getProTypecategory().equals("食品用包装、容器、工具等制品")){
+                            ranTypeList.add("08");
+                        }
                     }
                 });
 
                 List<QyEntInfoBean> qyEntInfoBeanSjList = iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList, protypeIdList1, count1);
                 iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList, taskId);
-                List<OrgZjUserBean> orgZjSjUserBeanList = iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList, count2);
+                List<OrgZjUserBean> orgZjSjUserBeanList = iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList,ranTypeList, count2);
                 iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList, taskId);
                 break;
             case Three:

@@ -42,7 +42,7 @@ public interface OrgZjUserBeanMapper {
      * @date  2019-07-22
      * @return  List 查询专家
      */
-    List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(@Param("protypeIdList") List<String> protypeIdList,@Param("count") Integer count);
+    List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(@Param("protypeIdList") List<String> protypeIdList,@Param("ranTypeList") List<String> ranTypeList,@Param("count") Integer count);
 
     /**
      *通过专家Id集合查询企业

@@ -36,9 +36,8 @@ public class OrgZjUserServiceImpl implements IOrgZjUserService {
      * @return  List<OrgZjUserBean>
      */
     @Override
-    public List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(List<String> protypeIdList, int count) {
-
-        return orgZjUserBeanMapper.selectZjSjByorgZjUserBeanList(protypeIdList,count);
+    public List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(List<String> protypeIdList,List<String> ranTypeList, int count) {
+        return orgZjUserBeanMapper.selectZjSjByorgZjUserBeanList(protypeIdList,ranTypeList,count);
     }
 
     /**

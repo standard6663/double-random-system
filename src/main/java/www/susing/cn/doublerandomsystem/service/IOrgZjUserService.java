@@ -25,7 +25,7 @@ public interface IOrgZjUserService {
      * @date  2019-07-22
      * @return   List<OrgZjUserBean>
      */
-    List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(List<String> protypeIdList, int count);
+    List<OrgZjUserBean> selectZjSjByorgZjUserBeanList(List<String> protypeIdList,List<String> ranTypeList, int count);
 
     /**
      *通过专家Id集合查询企业
