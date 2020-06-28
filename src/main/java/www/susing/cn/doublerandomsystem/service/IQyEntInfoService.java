@@ -51,7 +51,7 @@ public interface IQyEntInfoService {
      *  @param  count 数量
      * @return List<QyEntInfoBean>
      */
-    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList, int count);
+    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList,List<String> ranTypeList, int count);
 
     /**
      *通过企业Id集合查询企业

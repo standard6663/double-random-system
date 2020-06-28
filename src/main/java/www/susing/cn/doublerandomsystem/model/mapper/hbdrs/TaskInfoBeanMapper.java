@@ -45,4 +45,6 @@ public interface TaskInfoBeanMapper {
      * @return  List<TaskInfoBean>
      */
     List<TaskInfoBean> selectByIpAddress(@Param("ipAddress") String ipAddress);
+
+    List<TaskInfoBean> selectFoodPackTask();
 }

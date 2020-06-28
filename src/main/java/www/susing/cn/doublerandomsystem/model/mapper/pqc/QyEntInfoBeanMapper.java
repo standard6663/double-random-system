@@ -83,4 +83,6 @@ public interface QyEntInfoBeanMapper {
      * @return List<QyEntInfoBean>
      */
     int selectCountQyEntInfoByqyIdListFy(@Param("qyIdList") List<String> qyIdList);
+
+    int selectCount(String fieldName,String notes);
 }

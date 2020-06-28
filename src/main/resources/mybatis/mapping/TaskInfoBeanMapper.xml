@@ -9,19 +9,20 @@
     <result column="USAGE_STATE" jdbcType="DECIMAL" property="usageState" />
     <result column="IP_ADDRESS" jdbcType="VARCHAR" property="ipAddress" />
     <result column="PUBLIC_TYPE" jdbcType="DECIMAL" property="publicType" />
+    <result column="FOOD_PACK" jdbcType="VARCHAR" property="foodPack" />
   </resultMap>
   <sql id="Base_Column_List">
-    TASK_ID, TASK_NAME, TASK_TYPE, CREATE_DATE, USAGE_STATE , IP_ADDRESS , PUBLIC_TYPE
+    TASK_ID, TASK_NAME, TASK_TYPE, CREATE_DATE, USAGE_STATE , IP_ADDRESS , PUBLIC_TYPE , FOOD_PACK
   </sql>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
     delete from TASK_INFO
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </delete>
   <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean">
-    insert into TASK_INFO (TASK_ID, TASK_NAME, TASK_TYPE, 
-      CREATE_DATE, USAGE_STATE,IP_ADDRESS, PUBLIC_TYPE)
+    insert into TASK_INFO (TASK_ID, TASK_NAME, TASK_TYPE,
+      CREATE_DATE, USAGE_STATE,IP_ADDRESS, PUBLIC_TYPE,FOOD_PACK)
     values (#{taskId,jdbcType=VARCHAR}, #{taskName,jdbcType=VARCHAR}, #{taskType,jdbcType=DECIMAL}, 
-      #{createDate,jdbcType=TIMESTAMP}, #{usageState,jdbcType=DECIMAL},#{ipAddress,jdbcType=VARCHAR} ,#{publicType,jdbcType=DECIMAL})
+      #{createDate,jdbcType=TIMESTAMP}, #{usageState,jdbcType=DECIMAL},#{ipAddress,jdbcType=VARCHAR} ,#{publicType,jdbcType=DECIMAL},#{foodPack,jdbcType=VARCHAR})
   </insert>
   <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean">
     insert into TASK_INFO
@@ -47,6 +48,9 @@
       <if test="publicType != null">
         PUBLIC_TYPE,
       </if>
+      <if test="foodPack != null">
+        FOOD_PACK,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
       <if test="taskId != null">
@@ -69,6 +73,9 @@
       </if>
       <if test="publicType != null">
         #{publicType,jdbcType=DECIMAL},
+      </if>
+      <if test="foodPack != null">
+        #{foodPack,jdbcType=VARCHAR},
       </if>
     </trim>
   </insert>
@@ -93,6 +100,9 @@
       <if test="publicType != null">
         PUBLIC_TYPE = #{publicType,jdbcType=DECIMAL},
       </if>
+      <if test="foodPack != null">
+        FOOD_PACK = #{foodPack,jdbcType=VARCHAR},
+      </if>
     </set>
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </update>
@@ -101,9 +111,10 @@
     set TASK_NAME = #{taskName,jdbcType=VARCHAR},
       TASK_TYPE = #{taskType,jdbcType=DECIMAL},
       CREATE_DATE = #{createDate,jdbcType=DATE},
-      USAGE_STATE = #{usageState,jdbcType=DECIMAL}
-      IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR}
-      PUBLIC_TYPE = #{publicType,jdbcType=DECIMAL}
+      USAGE_STATE = #{usageState,jdbcType=DECIMAL},
+      IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR},
+      PUBLIC_TYPE = #{publicType,jdbcType=DECIMAL},
+      FOOD_PACK = #{foodPack,jdbcType=VARCHAR}
     where TASK_ID = #{taskId,jdbcType=VARCHAR}
   </update>
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
@@ -137,5 +148,8 @@
     <where>
     IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR}
     </where>
+  </select>
+  <select id="selectFoodPackTask" resultMap="BaseResultMap">
+    SELECT  *  FROM TASK_INFO where USAGE_STATE=2 and FOOD_PACK like '%08%' order by CREATE_DATE desc
   </select>
 </mapper>

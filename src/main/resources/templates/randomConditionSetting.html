@@ -91,8 +91,8 @@
                 <div class="setting-bar">
                     <div class="label">随机数量</div>
                     <input type="text" class="input" id="entNum"
-                           onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-                           onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
+                           onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+                           onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
                     <div class="count" id="companyCount"><span id="spanNumber-1">0</span>家</div>
                 </div>
                 <div class="company-list" id="companyList">
@@ -117,8 +117,8 @@
                 <div class="setting-bar">
                     <div class="label">随机数量</div>
                     <input type="text" class="input" id="expertNum"
-                           onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
-                           onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
+                           onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+                           onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
                     <div class="count" id="expertCount"><span id="spanNumber-2">0</span>人</div>
                 </div>
                 <div class="expert-list" id="expertList">
@@ -203,7 +203,7 @@
             html += "<div class=\"index\">"+index+"</div>";
             html += "<div class=\"info-area\">";
             html += "<div class=\"title\">"+(ent[index-1].dwmc==null?"":ent[index-1].dwmc)+"</div>";
-            html += "<div class=\"code\">"+(ent[index-1].xydm==null?"":ent[index-1].xydm)+"</div>";
+            /*html += "<div class=\"code\">"+(ent[index-1].xydm==null?"":ent[index-1].xydm)+"</div>";*/
             html += "<div class=\"address\">"+(ent[index-1].dz==null?"":ent[index-1].dz)+"</div>";
             html += "</div>";
             html += "</div>";
@@ -234,7 +234,7 @@
             html2 += "<div class=\"index\">"+index2+"</div>";
             html2 += "<div class=\"title\">"+(expert[index2-1].zjName==null?"":expert[index2-1].zjName)+"</div>";
             html2 += "<div class=\"info-area\">";
-            html2 += "<div class=\"company\">"+(expert[index2-1].zjUnitname==null?"":expert[index2-1].zjUnitname)+"</div>";
+            /*html2 += "<div class=\"company\">"+(expert[index2-1].zjUnitname==null?"":expert[index2-1].zjUnitname)+"</div>";*/
             html2 += "<div class=\"name\">"+(expert[index2-1].zjPszyxl==null?"":expert[index2-1].zjPszyxl)+"</div>";
             html2 += "</div>";
             html2 += "</div>";

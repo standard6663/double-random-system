@@ -1010,7 +1010,7 @@
         FROM
         QY_ENT_INFO
         <where>
-        <!--双随机状态： 0.可选 1.必选 2.不选-->
+        <!--双随机状态： 0.可选 1.必选 2.不选 3.已选不参与随机-->
           DOUBLE_RANDOM_STATE in (0,1)
         <if test="xzqhIdList!=null and  xzqhIdList.size>0  ">
           AND
@@ -1055,13 +1055,13 @@
           )
         </if>
         </where>
-        <if test="count!=1">
+        <if test="count!=0">
           ORDER BY  DOUBLE_RANDOM_STATE desc ,
           SYS_GUID ()
         </if>
         )
 
-    <if test="count!=1">
+    <if test="count!=0">
       WHERE
       ROWNUM &lt; #{count,jdbcType=DECIMAL}
     </if>
@@ -1103,6 +1103,11 @@
       </foreach>
       </if>
     </where>
+
+  </select>
+
+  <select id="selectCount" resultType="java.lang.Integer">
+    SELECT SUM(NUMS) FROM RANDOM_NUM where FIELD_NAME = #{fieldName} and NOTES = #{notes}
 
   </select>
 </mapper>

@@ -311,9 +311,9 @@
                             cont += "<table class=\"table\">";
                             cont += "<thead class=\"table-head\">";
                             cont += "<tr>";
-                            cont += "<th >企业名称</th>";
-                            cont += "<th >统一社会信用代码</th>";
-                            cont += "<th >地址</th>";
+                            cont += "<th width=\"50%\">企业名称</th>";
+                            /*cont += "<th >统一社会信用代码</th>";*/
+                            cont += "<th  width=\"50%\">地址</th>";
                             cont += "<tr>";
                             cont += "</thead>";
                             cont += "<tbody id=\"qy-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
@@ -329,9 +329,9 @@
                             cont += "<table class=\"table\">";
                             cont += "<thead class=\"table-head\">";
                             cont += "<tr>";
-                            cont += "<th>企业名称</th>";
-                            cont += "<th>统一社会信用代码</th>";
-                            cont += "<th>地址</th>";
+                            cont += "<th width=\"50%\">企业名称</th>";
+                            /*cont += "<th>统一社会信用代码</th>";*/
+                            cont += "<th width=\"50%\">地址</th>";
                             cont += "<tr>";
                             cont += "</thead>";
                             cont += "<tbody id=\"qy-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
@@ -353,7 +353,7 @@
                         cont += "<thead class=\"table-head\">";
                         cont += "<tr>";
                         cont += "<th>专家名称</th>";
-                        cont += "<th>所属单位</th>";
+                        /*cont += "<th>所属单位</th>";*/
                         cont += "<th>所属领域</th>";
                         cont += "<tr>";
                         cont += "</thead>";
@@ -371,7 +371,7 @@
                         cont += "<thead class=\"table-head\">";
                         cont += "<tr>";
                         cont += "<th>专家名称</th>";
-                        cont += "<th>所属单位</th>";
+                        cont += "<th>所属领域</th>";
                         cont += "<tr>";
                         cont += "</thead>";
                         cont += "<tbody id=\"zj-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
@@ -476,7 +476,7 @@
                 var qyCont = "";
                 qyCont += "<tr>";
                 qyCont += "<td>" + (qyList[index].dwmc == null ? "" : qyList[index].dwmc) + "</td>";
-                qyCont += "<td>" + (qyList[index].xydm == null ? "" : qyList[index].xydm) + "</td>";
+                /*qyCont += "<td>" + (qyList[index].xydm == null ? "" : qyList[index].xydm) + "</td>";*/
                 qyCont += "<td>" + (qyList[index].dz == null ? "" : qyList[index].dz) + "</td>";
                 qyCont += "</tr>";
                 $("#qy-" + taskId).append(qyCont);
@@ -487,10 +487,7 @@
                 var zjCont = "";
                 zjCont += "<tr>";
                 zjCont += "<td>" + (zjList[index].zjName == null ? "" : zjList[index].zjName) + "</td>";
-                zjCont += "<td>" + (zjList[index].zjUnitname == null ? "" : zjList[index].zjUnitname) + "</td>";
-                if(publicType!=null){
-                    zjCont += "<td>" + (zjList[index].expertType == null ? "" : zjList[index].expertType) + "</td>";
-                }
+                zjCont += "<td>" + (zjList[index].expertType == null ? "" : zjList[index].expertType) + "</td>";
                 zjCont += "</tr>";
                 $("#zj-" + taskId).append(zjCont);
             })

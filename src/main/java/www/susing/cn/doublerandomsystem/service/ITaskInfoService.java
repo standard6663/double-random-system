@@ -36,6 +36,8 @@ public interface ITaskInfoService {
      * @return String 任务Id
      */
 
+    TaskInfoBean selectFoodPackTask();
+
     String insertJyjc(HttpServletRequest request);
 
     /**

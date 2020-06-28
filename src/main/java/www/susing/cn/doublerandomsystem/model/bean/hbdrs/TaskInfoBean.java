@@ -19,6 +19,8 @@ public class TaskInfoBean {
 
     private Short publicType;
 
+    private String foodPack;
+
     public String getTaskId() {
         return taskId;
     }
@@ -70,4 +72,8 @@ public class TaskInfoBean {
     public void setPublicType(Short publicType) {
         this.publicType = publicType;
     }
+
+    public String getFoodPack() { return foodPack; }
+
+    public void setFoodPack(String foodPack) { this.foodPack = foodPack; }
 }

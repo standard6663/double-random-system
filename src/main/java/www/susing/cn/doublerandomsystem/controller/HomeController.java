@@ -13,6 +13,7 @@ import www.susing.cn.doublerandomsystem.model.bean.jyjc.HyflBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.OrgZjUserJyjcBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.*;
+import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.TaskInfoBeanMapper;
 import www.susing.cn.doublerandomsystem.service.*;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
 import www.susing.cn.doublerandomsystem.util.StringUtil;
@@ -21,6 +22,7 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * describe:
@@ -53,6 +55,9 @@ public class HomeController {
     private IOrgZjUserService iOrgZjUserService;
     @Resource
     private IRandomResultsService iRandomResultsService;
+
+    @Resource
+    private TaskInfoBeanMapper taskInfoBeanMapper;
     private final static String One = "1"; //获证企业类型参数
 
     private final static String Three = "3";//检验检测类型参数
@@ -257,6 +262,20 @@ public class HomeController {
                     }
                 }
 
+                for(FilterConditionBean bean:filterConditionBeans){
+                    //包含食包类型的任务
+                    if(bean.getRelateId().equals("10674C3CB84C4DA79CBCB2B3FBFF8B8F")){
+                        TaskInfoBean taskInfo = iTaskInfoService.selectByPrimaryKey(data.get("taskInfoId").toString());
+                        //查询已完成的最新的任务的食包类型
+                        TaskInfoBean sbtaskInfo = iTaskInfoService.selectFoodPackTask();
+                        if(sbtaskInfo!=null && sbtaskInfo.getFoodPack().equals("081")){
+                            taskInfo.setFoodPack("082");
+                        }else{
+                            taskInfo.setFoodPack("081");
+                        }
+                        iTaskInfoService.updateByPrimaryKeySelective(taskInfo);
+                    }
+                }
 
                 break;
             case Three:
@@ -459,7 +478,8 @@ public class HomeController {
                         ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
                         protypeIdList.add(proTypeInfoBean.getProTypecategory());
                         protypeIdList1.add(filterConditionBean.getRelateId());
-                        if(proTypeInfoBean.getProTypecategory().equals("钢筋混凝土用热轧钢筋")||proTypeInfoBean.getProTypecategory().equals("冷轧带肋钢筋")){
+                        ranTypeList.add("00");
+                        if(proTypeInfoBean.getProTypecategory().equals("钢筋")){
                             ranTypeList.add("01");
                         }else if(proTypeInfoBean.getProTypecategory().equals("危险化学品包装物、容器")){
                             ranTypeList.add("02");
@@ -469,19 +489,27 @@ public class HomeController {
                             ranTypeList.add("04");
                         }else if(proTypeInfoBean.getProTypecategory().equals("广播电视传输设备")){
                             ranTypeList.add("05");
-                        }else if(proTypeInfoBean.getProTypecategory().equals(" 危险化学品")){
+                        }else if(proTypeInfoBean.getProTypecategory().equals("危险化学品 ")){
                             ranTypeList.add("06");
                         }else if(proTypeInfoBean.getProTypecategory().equals("化肥")){
                             ranTypeList.add("07");
                         }else if(proTypeInfoBean.getProTypecategory().equals("食品用包装、容器、工具等制品")){
-                            ranTypeList.add("08");
+                            if(taskInfoBean.getFoodPack().equals("081")){
+                                ranTypeList.add("081");
+                            }else if(taskInfoBean.getFoodPack().equals("082")){
+                                ranTypeList.add("082");
+                            }
+
                         }
                     }
                 });
-
-                List<QyEntInfoBean> qyEntInfoBeanSjList = iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList, protypeIdList1, count1);
+                //去重
+                List<String> protypeIdList10 = protypeIdList1.stream().distinct().collect(Collectors.toList());
+                List<String> ranTypeList0 = ranTypeList.stream().distinct().collect(Collectors.toList());
+                List<String> protypeIdList0 = protypeIdList.stream().distinct().collect(Collectors.toList());
+                List<QyEntInfoBean> qyEntInfoBeanSjList = iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList, protypeIdList10,ranTypeList0, count1);
                 iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList, taskId);
-                List<OrgZjUserBean> orgZjSjUserBeanList = iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList,ranTypeList, count2);
+                List<OrgZjUserBean> orgZjSjUserBeanList = iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList0,ranTypeList0, count2);
                 iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList, taskId);
                 break;
             case Three:

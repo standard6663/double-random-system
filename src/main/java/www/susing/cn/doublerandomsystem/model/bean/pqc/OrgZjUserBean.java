@@ -58,6 +58,10 @@ public class OrgZjUserBean {
      * 双随机状态：1.必选 0.可选
      */
     private String doubleRandomState;
+    /**
+     * 是否备选：0.否 1.是
+     */
+    private Integer isAlternative;
 
     public String getZjPszyxl() {
         return zjPszyxl;
@@ -265,5 +269,13 @@ public class OrgZjUserBean {
 
     public void setDoubleRandomState(String doubleRandomState) {
         this.doubleRandomState = doubleRandomState;
+    }
+
+    public Integer getIsAlternative() {
+        return isAlternative;
+    }
+
+    public void setIsAlternative(Integer isAlternative) {
+        this.isAlternative = isAlternative;
     }
 }

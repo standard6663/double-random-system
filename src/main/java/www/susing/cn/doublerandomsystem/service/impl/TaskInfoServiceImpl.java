@@ -57,6 +57,16 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
     }
 
     @Override
+    public TaskInfoBean selectFoodPackTask(){
+        TaskInfoBean task = null;
+        List<TaskInfoBean> list = taskInfoBeanMapper.selectFoodPackTask();
+        if(list.size()>0){
+            task = list.get(0);
+        }
+        return task;
+    }
+
+    @Override
     public String insertJyjc(HttpServletRequest request) {
         TaskInfoBean taskInfoBean=new TaskInfoBean();
         taskInfoBean.setTaskId(UUID.randomUUID().toString());
