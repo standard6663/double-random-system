@@ -176,4 +176,9 @@ public class TaskInfoServiceImpl implements ITaskInfoService {
         return taskInfoBean.getTaskId();
     }
 
+    @Override
+    public List<TaskInfoBean> getAllTask() {
+        return taskInfoBeanMapper.getAllTask();
+    }
+
 }

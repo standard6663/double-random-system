@@ -406,7 +406,7 @@
     
     <select id="selectOrgZjUserBeanByzjIdList" resultMap="BaseResultMap">
 
-        SELECT ID, ZJ_Name , ZJ_UNITNAME,ZJ_PSZYXL FROM ORG_ZJ_USER
+        SELECT * FROM ORG_ZJ_USER
         <where>
         <if test="zjIdList!=null and  zjIdList.size>0 ">
             AND
@@ -421,7 +421,7 @@
     </select>
     <select id="selectOrgZjUserBeanByzjIdListFy" resultMap="BaseResultMap">
 
-        SELECT ID, ZJ_Name , ZJ_UNITNAME,ZJ_PSZYXL FROM ORG_ZJ_USER
+        SELECT ID, ZJ_Name , ZJ_UNITNAME,ZJ_PSZYXL,IS_ALTERNATIVE FROM ORG_ZJ_USER
         <where>
         <if test="qyZjIdList!=null and  qyZjIdList.size>0 ">
             AND

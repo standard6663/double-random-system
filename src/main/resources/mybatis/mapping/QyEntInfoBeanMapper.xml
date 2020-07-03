@@ -810,7 +810,7 @@
         UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
       </if>
       <if test="doubleRandomState != null" >
-        DOUBLE_RANDOM_STATE = #{updateUser,jdbcType=DECIMAL},
+        DOUBLE_RANDOM_STATE = #{doubleRandomState,jdbcType=DECIMAL},
       </if>
     </set>
     where ID = #{id,jdbcType=VARCHAR}
@@ -1069,7 +1069,7 @@
   </select>
 
   <select id="selectQyEntInfoByqyIdList" resultMap="BaseResultMap">
-    SELECT DEC_DWMC  , ID ,  DEC_TYSHXYDM ,  DEC_JYCS FROM QY_ENT_INFO <where>
+    SELECT * FROM QY_ENT_INFO <where>
     <if test="qyIdList!=null and  qyIdList.size>0 ">
       AND
       ID IN <foreach collection="qyIdList" index="index" item="item" open="("
@@ -1078,9 +1078,55 @@
     </foreach>
     </if>
   </where>
+    order by TYPEINFO_ID,DOUBLE_RANDOM_STATE
   </select>
-  <select id="selectQyEntInfoByqyIdListFy" resultMap="BaseResultMap">
-    SELECT DEC_DWMC  , ID ,  DEC_TYSHXYDM ,  DEC_JYCS FROM QY_ENT_INFO
+
+  <select id="selectQyZsInfoByqyIdList" resultType="java.util.Map">
+      select m.lic_number,t.dec_dwmc,t.dec_tyshxydm,m.lic_valid_time_begin,m.lic_valid_time_end,cp.lic_qggycp_zs,cp.lic_qggycp_scdz,cp.lic_qggycp_cpmc,
+      m.lic_lxr,m.lic_lxr_phone,qh.xzqh_mc,m.lic_type,f.lic_qggycp_f1_sxmc,f.lic_qggycp_f1_cpdy,f.lic_qggycp_f1_cppz,f.lic_qggycp_f1_sqlx
+      from QY_ENT_INFO t
+      left join RES_DEC_QYSJGYCP rdq on rdq.dec_zzjgdm = t.dec_zzjgdm
+      left join DGS_T_LIC_QGGYCP cp on cp.id=rdq.lic_cp_id
+      left join DGS_T_LIC_MAIN_INFO m on m.id=cp.lic_id
+      left join DGS_T_LIC_QGGYCP_F1 f on f.lic_qggycp_id=cp.id
+      left join D_XZQH qh on qh.id=t.dec_gxqy
+    <where>
+        cp.id is not null and f.id is not null and m.id is not null
+    <if test="qyIdList!=null and  qyIdList.size>0 ">
+      AND
+      t.ID IN <foreach collection="qyIdList" index="index" item="item" open="("
+                     separator="," close=")">
+      <if test="(index % 999) == 998"> NULL ) OR t.ID IN (</if>#{item}
+    </foreach>
+    </if>
+  </where>
+    order by t.TYPEINFO_ID,t.dec_dwmc
+  </select>
+
+  <select id="selectQySpzsInfoByqyIdList" resultType="java.util.Map">
+    select m.lic_number,t.dec_dwmc,t.dec_tyshxydm,m.lic_valid_time_begin,m.lic_valid_time_end,cp.lic_qggycp_sp_zs,cp.lic_qggycp_sp_scdz,cp.lic_qggycp_sp_cpmc,
+    m.lic_lxr,m.lic_lxr_phone,qh.xzqh_mc,m.lic_type,f.lic_qggycp_f1_sxmc,f.lic_qggycp_f1_cpdy,f.lic_qggycp_f1_cppz,f.lic_qggycp_f1_sqlx
+    from QY_ENT_INFO t
+    left join RES_DEC_QYSJGYCP rdq on rdq.dec_zzjgdm = t.dec_zzjgdm
+    left join DGS_T_LIC_QGGYCP_SP cp on cp.id=rdq.lic_cp_id
+    left join DGS_T_LIC_MAIN_INFO m on m.id=cp.lic_id
+    left join DGS_T_LIC_QGGYCP_F1 f on f.lic_qggycp_sp_id=cp.id
+    left join D_XZQH qh on qh.id=t.dec_gxqy
+    <where>
+      cp.id is not null and f.id is not null and m.id is not null
+      <if test="qyIdList!=null and  qyIdList.size>0 ">
+        AND
+        t.ID IN <foreach collection="qyIdList" index="index" item="item" open="("
+                         separator="," close=")">
+        <if test="(index % 999) == 998"> NULL ) OR t.ID IN (</if>#{item}
+      </foreach>
+      </if>
+    </where>
+    order by t.TYPEINFO_ID,t.dec_dwmc
+  </select>
+
+  <select id="selectQyEntInfoByqyIdListOrder" resultMap="BaseResultMap">
+    SELECT DEC_DWMC  , ID ,  DEC_TYSHXYDM ,  DEC_JYCS,DOUBLE_RANDOM_STATE FROM QY_ENT_INFO
     <where>
     <if test="qyIdList!=null and  qyIdList.size>0 ">
       AND
@@ -1089,6 +1135,21 @@
       <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
     </foreach>
     </if>
+  </where>
+    order by DOUBLE_RANDOM_STATE
+  </select>
+
+  <select id="selectQyEntInfoByqyIdListFy" resultMap="BaseResultMap">
+    SELECT DEC_DWMC  , ID ,  DEC_TYSHXYDM ,  DEC_JYCS,DOUBLE_RANDOM_STATE,TYPEINFO_ID FROM QY_ENT_INFO
+    <where>
+    <if test="qyIdList!=null and  qyIdList.size>0 ">
+      AND
+      ID IN <foreach collection="qyIdList" index="index" item="item" open="("
+                     separator="," close=")">
+      <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
+    </foreach>
+    </if>
+      order by TYPEINFO_ID,DOUBLE_RANDOM_STATE
     </where>
 
   </select>

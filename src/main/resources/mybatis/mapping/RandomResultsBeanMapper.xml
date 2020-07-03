@@ -8,9 +8,10 @@
     <result column="TYPE" jdbcType="DECIMAL" property="type" />
     <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
     <result column="USAGE_STATE" jdbcType="DECIMAL" property="usageState" />
+    <result column="PRO_TYPE" jdbcType="VARCHAR" property="proType" />
   </resultMap>
   <sql id="Base_Column_List">
-    RANDOM_RESULT_ID, TASK_ID, RELATE_ID, TYPE, CREATE_DATE, USAGE_STATE
+    RANDOM_RESULT_ID, TASK_ID, RELATE_ID, TYPE, CREATE_DATE, USAGE_STATE,PRO_TYPE
   </sql>
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
     select 
@@ -24,10 +25,10 @@
   </delete>
   <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean">
     insert into RANDOM_RESULTS (RANDOM_RESULT_ID, TASK_ID, RELATE_ID, 
-      TYPE, CREATE_DATE, USAGE_STATE
+      TYPE, CREATE_DATE, USAGE_STATE,PRO_TYPE
       )
     values (#{randomResultId,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, #{relateId,jdbcType=VARCHAR}, 
-      #{type,jdbcType=DECIMAL}, #{createDate,jdbcType=TIMESTAMP}, #{usageState,jdbcType=DECIMAL}
+      #{type,jdbcType=DECIMAL}, #{createDate,jdbcType=TIMESTAMP}, #{usageState,jdbcType=DECIMAL}, #{proType,jdbcType=VARCHAR}
       )
   </insert>
   <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean">
@@ -51,6 +52,9 @@
       <if test="usageState != null">
         USAGE_STATE,
       </if>
+      <if test="proType != null">
+        PRO_TYPE,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
       <if test="randomResultId != null">
@@ -70,6 +74,9 @@
       </if>
       <if test="usageState != null">
         #{usageState,jdbcType=DECIMAL},
+      </if>
+      <if test="proType != null">
+        #{proType,jdbcType=VARCHAR},
       </if>
     </trim>
   </insert>
@@ -91,6 +98,9 @@
       <if test="usageState != null">
         USAGE_STATE = #{usageState,jdbcType=DECIMAL},
       </if>
+      <if test="proType != null">
+        PRO_TYPE = #{proType,jdbcType=VARCHAR},
+      </if>
     </set>
     where RANDOM_RESULT_ID = #{randomResultId,jdbcType=VARCHAR}
   </update>
@@ -100,7 +110,8 @@
       RELATE_ID = #{relateId,jdbcType=VARCHAR},
       TYPE = #{type,jdbcType=DECIMAL},
       CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
-      USAGE_STATE = #{usageState,jdbcType=DECIMAL}
+      USAGE_STATE = #{usageState,jdbcType=DECIMAL},
+      PRO_TYPE = #{proType,jdbcType=VARCHAR}
     where RANDOM_RESULT_ID = #{randomResultId,jdbcType=VARCHAR}
   </update>
   <select id="selectByTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
@@ -120,4 +131,7 @@
     </where>
   </select>
 
+  <select id="getEntResult"  resultMap="BaseResultMap">
+    SELECT * from RANDOM_RESULTS where TASK_ID = #{taskId,jdbcType=VARCHAR} and RELATE_ID = #{entId,jdbcType=VARCHAR}
+  </select>
 </mapper>

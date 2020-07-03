@@ -10,14 +10,12 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-import www.susing.cn.doublerandomsystem.model.bean.hbdrs.EntInfoBean;
-import www.susing.cn.doublerandomsystem.model.bean.hbdrs.ExpertInfoBean;
-import www.susing.cn.doublerandomsystem.model.bean.hbdrs.RandomResultsBean;
-import www.susing.cn.doublerandomsystem.model.bean.hbdrs.TaskInfoBean;
+import www.susing.cn.doublerandomsystem.model.bean.hbdrs.*;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.JgLaboraInfoBean;
 import www.susing.cn.doublerandomsystem.model.bean.jyjc.OrgZjUserJyjcBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.OrgZjUserBean;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
+import www.susing.cn.doublerandomsystem.model.mapper.hbdrs.RandomResultsBeanMapper;
 import www.susing.cn.doublerandomsystem.service.*;
 import www.susing.cn.doublerandomsystem.util.DateUtil;
 import www.susing.cn.doublerandomsystem.util.ResultBean;
@@ -26,12 +24,16 @@ import www.susing.cn.doublerandomsystem.util.StringUtil;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URLEncoder;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 /**
  * describe:
@@ -157,7 +159,13 @@ public class SearchController {
                             data2.put("dwmc", qyEntInfoBean.getDecDwmc());
                             data2.put("xydm", qyEntInfoBean.getDecTyshxydm());
                             data2.put("dz", qyEntInfoBean.getDecJycs());
-
+//                            List<RandomResultsBean> entlist = iRandomResultsService.getEntResult(taskId,qyEntInfoBean.getId());
+//                            if(entlist.size()>0){
+//                                RandomResultsBean ent = entlist.get(0);
+//                                data2.put("proType", ent.getProType());
+//                            }
+                            data2.put("proType", qyEntInfoBean.getTypeinfoId());
+                            data2.put("doubleState", qyEntInfoBean.getDoubleRandomState());
                             jsonArray.add(data2);
                         });
                         data.put("jsonArray", jsonArray);
@@ -216,6 +224,14 @@ public class SearchController {
                             data2.put("zjName", orgZjUserBean.getZjName());
                             data2.put("zjUnitname", orgZjUserBean.getZjUnitname());
                             data2.put("expertType", orgZjUserBean.getZjPszyxl());
+                            if(orgZjUserBean.getIsAlternative()==1){
+                                data2.put("doubleState", "备选");
+                            }else if(orgZjUserBean.getIsAlternative()==3){
+                                data2.put("doubleState", "组长");
+                            }else{
+                                data2.put("doubleState", "组员");
+                            }
+
                             jsonArray.add(data2);
                         });
                         data.put("jsonArray", jsonArray);
@@ -471,5 +487,240 @@ public class SearchController {
                 e.printStackTrace();
             }
         }
+    }
+
+    /**
+     * 导出随机结果
+     */
+    @RequestMapping(value = "/searchExportResultAll")
+    public void searchExportResultAll(HttpServletResponse res) throws IOException {
+        OutputStream out = res.getOutputStream();
+        ExcelWriter writer = new ExcelWriter(out, ExcelTypeEnum.XLSX);
+        //查任务
+        List<TaskInfoBean> tasklist = iTaskInfoService.getAllTask();
+        for (int i=0;i<tasklist.size();i++) {
+            //循环任务产品名称去重“+”拼接
+            //---------------------------------------------------------------------------------------------------
+            //写第一个sheet, sheet1  数据全是List<String> 无模型映射关系
+            Sheet sheet1 = new Sheet(i+1);
+            StringBuffer sb = new StringBuffer();
+
+            List<RandomResultsBean> entlist = iRandomResultsService.selectByTaskId(tasklist.get(i).getTaskId());
+
+            List<List<String>> list = new ArrayList<>();
+            List<String> listheaderqy = new ArrayList<>();
+            listheaderqy.add("序号");
+            listheaderqy.add("单位名称");
+            listheaderqy.add("统一社会信用代码");
+            listheaderqy.add("联系人");
+            listheaderqy.add("联系电话");
+            listheaderqy.add("法定代表人");
+            listheaderqy.add("地址");
+            listheaderqy.add("获证产品名称");
+            listheaderqy.add("备注");
+            list.add(listheaderqy);
+
+            List<String> qyidlist = new ArrayList<>();
+            List<String> zjidlist = new ArrayList<>();
+            List<String> pronamelist  = new ArrayList<>();
+            //企业信息序号、名称、地址、产品名称
+            for (RandomResultsBean randomResultsBean : entlist) {
+                if(randomResultsBean.getType()==1){
+                    qyidlist.add(randomResultsBean.getRelateId());
+//                    if(!pronamelist.contains(randomResultsBean.getProType())){
+//                        pronamelist.add(randomResultsBean.getProType());
+//                    }
+                }else{
+                    zjidlist.add(randomResultsBean.getRelateId());
+                }
+            }
+
+
+            if(qyidlist.size()>0){
+                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyidlist);
+                for (int i1 = 0; i1 < qyEntInfoBeanList.size(); i1++) {
+                    List<String> listqy = new ArrayList<>();
+                    listqy.add(i1+1+"");
+                    listqy.add(qyEntInfoBeanList.get(i1).getDecDwmc());
+                    listqy.add(qyEntInfoBeanList.get(i1).getDecTyshxydm());
+                    listqy.add(qyEntInfoBeanList.get(i1).getDecLxr());
+                    listqy.add(qyEntInfoBeanList.get(i1).getDecLxrdh());
+                    listqy.add(qyEntInfoBeanList.get(i1).getDecFddbrhfzr());
+                    listqy.add(qyEntInfoBeanList.get(i1).getDecJycs());
+//                    List<RandomResultsBean> entlist1 = iRandomResultsService.getEntResult(tasklist.get(i).getTaskId(),qyEntInfoBeanList.get(i1).getId());
+//                    if(entlist1.size()>0){
+//                        RandomResultsBean ent = entlist1.get(0);
+//                        listqy.add(ent.getProType());
+//                    }
+                    listqy.add(qyEntInfoBeanList.get(i1).getTypeinfoId());
+                    if(qyEntInfoBeanList.get(i1).getDoubleRandomState()==4){
+                        listqy.add("备选");
+                    }
+
+                    if(!pronamelist.contains(qyEntInfoBeanList.get(i1).getTypeinfoId())){
+                        pronamelist.add(qyEntInfoBeanList.get(i1).getTypeinfoId());
+                    }
+
+                    list.add(listqy);
+                }
+            }
+
+
+            list.add(new ArrayList<>());
+            list.add(new ArrayList<>());
+            list.add(new ArrayList<>());
+            if(zjidlist.size()>0){
+                List<String> listheaderzj = new ArrayList<>();
+                listheaderzj.add("序号");
+                listheaderzj.add("专家姓名");
+                listheaderzj.add("专家领域");
+                listheaderzj.add("备注");
+                list.add(listheaderzj);
+
+            //专家信息间隔3行 序号、名称、领域
+
+                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(zjidlist);
+                for (int j = 0; j < orgZjUserBeanList.size(); j++) {
+                    List<String> listzj = new ArrayList<>();
+                    listzj.add(j+1+"");
+                    listzj.add(orgZjUserBeanList.get(j).getZjName());
+                    listzj.add(orgZjUserBeanList.get(j).getZjPszyxl());
+                    if(orgZjUserBeanList.get(j).getIsAlternative()==3){
+                        listzj.add("组长");
+                    }else if(orgZjUserBeanList.get(j).getIsAlternative()==1){
+                        listzj.add("备选");
+                    }else{
+                        listzj.add("组员");
+                    }
+
+                    list.add(listzj);
+                }
+
+            }
+
+            list.add(new ArrayList<>());
+            list.add(new ArrayList<>());
+            list.add(new ArrayList<>());
+            //证书信息
+            if(qyidlist.size()>0){
+                List<String> listheaderzs = new ArrayList<>();
+                listheaderzs.add("序号");
+                listheaderzs.add("证照编号");
+                listheaderzs.add("证照持有主体");
+                listheaderzs.add("证照持有主体代码");
+                listheaderzs.add("发证日期");
+                listheaderzs.add("有效期至");
+                listheaderzs.add("产品单元");
+                listheaderzs.add("产品品种");
+                listheaderzs.add("住所");
+                listheaderzs.add("生产地址");
+                listheaderzs.add("产品名称");
+                listheaderzs.add("联系人姓名");
+                listheaderzs.add("联系人电话");
+                listheaderzs.add("所属市州");
+                listheaderzs.add("事项申报类型");
+//                listheaderzs.add("事项名称");
+                listheaderzs.add("申请类型");
+                list.add(listheaderzs);
+
+                if(("081").equals(tasklist.get(i).getFoodPack()) || ("082").equals(tasklist.get(i).getFoodPack())){
+                    List<Map<String,Object>> qyZsInfoList = iQyEntInfoService.selectQySpzsInfoByqyIdList(qyidlist);
+                    for (int k = 0; k < qyZsInfoList.size(); k++) {
+                        List<String> listzs = new ArrayList<>();
+                        listzs.add(k+1+"");
+                        listzs.add(qyZsInfoList.get(k).get("LIC_NUMBER")==null?"":qyZsInfoList.get(k).get("LIC_NUMBER").toString());
+                        listzs.add(qyZsInfoList.get(k).get("DEC_DWMC")==null?"":qyZsInfoList.get(k).get("DEC_DWMC").toString());
+                        listzs.add(qyZsInfoList.get(k).get("DEC_TYSHXYDM")==null?"":qyZsInfoList.get(k).get("DEC_TYSHXYDM").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_VALID_TIME_BEGIN")==null?"":qyZsInfoList.get(k).get("LIC_VALID_TIME_BEGIN").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_VALID_TIME_END")==null?"":qyZsInfoList.get(k).get("LIC_VALID_TIME_END").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_F1_CPDY")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_F1_CPDY").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_F1_CPPZ")==null?"":ClobToString((Clob)qyZsInfoList.get(k).get("LIC_QGGYCP_F1_CPPZ")));
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_SP_ZS")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_SP_ZS").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_SP_SCDZ")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_SP_SCDZ").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_SP_CPMC")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_SP_CPMC").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_LXR")==null?"":qyZsInfoList.get(k).get("LIC_LXR").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_LXR_PHONE")==null?"":qyZsInfoList.get(k).get("LIC_LXR_PHONE").toString());
+                        listzs.add(qyZsInfoList.get(k).get("XZQH_MC")==null?"":qyZsInfoList.get(k).get("XZQH_MC").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_TYPE")==null?"":qyZsInfoList.get(k).get("LIC_TYPE").toString());
+//                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_F1_SXMC")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_F1_SXMC").toString());
+
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_F1_SQLX")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_F1_SQLX").toString());
+
+                        list.add(listzs);
+                    }
+                }else{
+                    List<Map<String,Object>> qyZsInfoList = iQyEntInfoService.selectQyZsInfoByqyIdList(qyidlist);
+                    for (int k = 0; k < qyZsInfoList.size(); k++) {
+                        List<String> listzs = new ArrayList<>();
+                        listzs.add(k+1+"");
+                        listzs.add(qyZsInfoList.get(k).get("LIC_NUMBER")==null?"":qyZsInfoList.get(k).get("LIC_NUMBER").toString());
+                        listzs.add(qyZsInfoList.get(k).get("DEC_DWMC")==null?"":qyZsInfoList.get(k).get("DEC_DWMC").toString());
+                        listzs.add(qyZsInfoList.get(k).get("DEC_TYSHXYDM")==null?"":qyZsInfoList.get(k).get("DEC_TYSHXYDM").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_VALID_TIME_BEGIN")==null?"":qyZsInfoList.get(k).get("LIC_VALID_TIME_BEGIN").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_VALID_TIME_END")==null?"":qyZsInfoList.get(k).get("LIC_VALID_TIME_END").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_F1_CPDY")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_F1_CPDY").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_F1_CPPZ")==null?"":ClobToString((Clob)qyZsInfoList.get(k).get("LIC_QGGYCP_F1_CPPZ")));
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_ZS")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_ZS").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_SCDZ")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_SCDZ").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_CPMC")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_CPMC").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_LXR")==null?"":qyZsInfoList.get(k).get("LIC_LXR").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_LXR_PHONE")==null?"":qyZsInfoList.get(k).get("LIC_LXR_PHONE").toString());
+                        listzs.add(qyZsInfoList.get(k).get("XZQH_MC")==null?"":qyZsInfoList.get(k).get("XZQH_MC").toString());
+                        listzs.add(qyZsInfoList.get(k).get("LIC_TYPE")==null?"":qyZsInfoList.get(k).get("LIC_TYPE").toString());
+//                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_F1_SXMC")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_F1_SXMC").toString());
+
+                        listzs.add(qyZsInfoList.get(k).get("LIC_QGGYCP_F1_SQLX")==null?"":qyZsInfoList.get(k).get("LIC_QGGYCP_F1_SQLX").toString());
+
+                        list.add(listzs);
+                    }
+                }
+
+            }
+
+            for (String s : pronamelist) {
+                sb.append(s);
+                sb.append("、");
+            }
+            String proname = "";
+            if(sb.length()>0){
+                proname = sb.substring(0,sb.length()-1);
+            }
+            sheet1.setSheetName(proname+(i+1));
+            //设置自适应宽度
+            sheet1.setAutoWidth(Boolean.TRUE);
+
+            writer.write0(list, sheet1);
+        }
+//-----------------------------------------------------------------------------------------------------
+
+        //设置返回头
+        res.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode("2020年度生产许可获证企业“双随机、一公开”监督检查" + ".xlsx", "UTF-8"));
+        //设置返回头
+        res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        //先关闭writer的输出流
+        writer.finish();
+        //再写入缓存
+        out.flush();
+    }
+
+    // 将字CLOB转成STRING类型
+    public String ClobToString(Clob clob){
+
+        String reString = "";
+        try{
+            java.io.Reader is = clob.getCharacterStream();// 得到流
+            BufferedReader br = new BufferedReader(is);
+            String s = br.readLine();
+            StringBuffer sb = new StringBuffer();
+            while (s != null) {// 执行循环将字符串全部取出付值给StringBuffer由StringBuffer转成STRING
+                sb.append(s);
+                s = br.readLine();
+            }
+            reString = sb.toString();
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+
+        return reString;
     }
 }

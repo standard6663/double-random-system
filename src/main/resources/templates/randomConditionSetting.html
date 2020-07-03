@@ -89,8 +89,12 @@
                 </div>
                 <div class="panel-title">企&nbsp;业</div>
                 <div class="setting-bar">
-                    <div class="label">随机数量</div>
+                    <div class="label">抽检</div>
                     <input type="text" class="input" id="entNum"
+                           onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+                           onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
+                    <div class="label">&nbsp;备选</div>
+                    <input type="text" class="input" id="entbxNum"
                            onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
                            onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
                     <div class="count" id="companyCount"><span id="spanNumber-1">0</span>家</div>
@@ -115,7 +119,7 @@
                 <div class="panel-title">专&nbsp;家</div>
                 <div class="clear-fix" style="clear: both"></div>
                 <div class="setting-bar">
-                    <div class="label">随机数量</div>
+                    <div class="label">随机总数</div>
                     <input type="text" class="input" id="expertNum"
                            onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
                            onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^0-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}" />
@@ -293,12 +297,16 @@
     }
     function start() {
         var count1 = $("#entNum").val();
+        var count3 = $("#entbxNum").val();
         var count2 = $("#expertNum").val();
         if(count1==""||count1=="null"){
             count1=0;
         }
         if(count2==""||count2=="null"){
             count2=0;
+        }
+        if(count3==""||count3=="null"){
+            count3=0;
         }
         var taskId = "[[${taskId}]]";
         var taskType = "[[${taskType}]]";
@@ -308,7 +316,7 @@
             $.ajax({
                 url: "HomeController/insertToRandomResultsBean",
                 type:"post",
-                data:{taskId:taskId,count1:count1,count2:count2,type:taskType},
+                data:{taskId:taskId,count1:count1,count2:count2,count3:count3,type:taskType},
                 success: function (data) {
                     if(data.code==200){
                         window.location.href="dataRandom?taskId="+taskId+"&taskType="+taskType;

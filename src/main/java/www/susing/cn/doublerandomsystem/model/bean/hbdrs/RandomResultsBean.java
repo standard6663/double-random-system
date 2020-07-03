@@ -15,6 +15,11 @@ public class RandomResultsBean {
 
     private Short usageState;
 
+    /**
+     * 临时存放产品名称-随机任务
+     */
+    private String proType;
+
     public String getRandomResultId() {
         return randomResultId;
     }
@@ -61,5 +66,13 @@ public class RandomResultsBean {
 
     public void setUsageState(Short usageState) {
         this.usageState = usageState;
+    }
+
+    public String getProType() {
+        return proType;
+    }
+
+    public void setProType(String proType) {
+        this.proType = proType;
     }
 }

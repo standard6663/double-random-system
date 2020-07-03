@@ -152,4 +152,7 @@
   <select id="selectFoodPackTask" resultMap="BaseResultMap">
     SELECT  *  FROM TASK_INFO where USAGE_STATE=2 and FOOD_PACK like '%08%' order by CREATE_DATE desc
   </select>
+  <select id="getAllTask" resultMap="BaseResultMap">
+    SELECT  *  FROM TASK_INFO where USAGE_STATE=2 order by CREATE_DATE
+  </select>
 </mapper>

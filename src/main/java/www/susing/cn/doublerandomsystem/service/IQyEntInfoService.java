@@ -6,6 +6,7 @@ package www.susing.cn.doublerandomsystem.service;
 import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * describe:
@@ -49,9 +50,10 @@ public interface IQyEntInfoService {
      *  @param xzqhIdList 行政区划集合Id
      *  @param  protypeIdList 分类Id集合
      *  @param  count 数量
+     *  @param  count3 备选数量
      * @return List<QyEntInfoBean>
      */
-    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList,List<String> ranTypeList, int count);
+    List<QyEntInfoBean> selectQySjByQyEntInfoBeanList(List<String> xzqhIdList,List<String> protypeIdList,List<String> ranTypeList, int count,int count3);
 
     /**
      *通过企业Id集合查询企业
@@ -60,6 +62,12 @@ public interface IQyEntInfoService {
      * @return List<QyEntInfoBean>
      */
     List<QyEntInfoBean> selectQyEntInfoByqyIdList(List<String> qyIdList);
+
+    List<Map<String,Object>> selectQyZsInfoByqyIdList(List<String> qyIdList);
+
+    List<Map<String,Object>> selectQySpzsInfoByqyIdList(List<String> qyIdList);
+
+    List<QyEntInfoBean> selectQyEntInfoByqyIdListOrder(List<String> qyIdList);
     /**
      *通过企业Id集合查询企业
      * @param qyIdList 任务ID

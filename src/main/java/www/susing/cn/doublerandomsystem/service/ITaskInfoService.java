@@ -82,4 +82,6 @@ public interface ITaskInfoService {
 
     String insertTaskInfoBean(HttpServletRequest request);
 
+    List<TaskInfoBean> getAllTask();
+
 }

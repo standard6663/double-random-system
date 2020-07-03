@@ -82,4 +82,6 @@ public interface IRandomResultsService {
      */
     void insertExpertInfoBean(List<ExpertInfoBean> expertInfoBeanList, String taskId);
 
+    List<RandomResultsBean> getEntResult(String taskId,String entId);
+
 }

@@ -6,6 +6,8 @@ import www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean;
 import www.susing.cn.doublerandomsystem.util.PageBean;
 
 import java.util.List;
+import java.util.Map;
+
 /**
  * describe:
  *
@@ -68,6 +70,13 @@ public interface QyEntInfoBeanMapper {
      * @return  List<QyEntInfoBean>
      */
     List<QyEntInfoBean> selectQyEntInfoByqyIdList(@Param("qyIdList") List<String> qyIdList);
+
+    List<Map<String,Object>> selectQyZsInfoByqyIdList(@Param("qyIdList") List<String> qyIdList);
+
+    List<Map<String,Object>> selectQySpzsInfoByqyIdList(@Param("qyIdList") List<String> qyIdList);
+
+
+    List<QyEntInfoBean> selectQyEntInfoByqyIdListOrder(@Param("qyIdList") List<String> qyIdList);
     /**
      *通过企业Id集合查询企业
      * @param qyIdList 任务ID

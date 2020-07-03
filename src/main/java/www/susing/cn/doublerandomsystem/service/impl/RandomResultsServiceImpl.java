@@ -47,6 +47,7 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
             randomResultsBean.setType((short)1);
             randomResultsBean.setRelateId(qyEntInfoBean.getId());
             randomResultsBean.setUsageState((short)1);
+            randomResultsBean.setProType(qyEntInfoBean.getProType());
             randomResultsBeanMapper.insertSelective(randomResultsBean);
 
         });
@@ -175,7 +176,10 @@ public class RandomResultsServiceImpl implements IRandomResultsService {
         });
     }
 
-
+    @Override
+    public List<RandomResultsBean> getEntResult(String taskId,String entId) {
+        return randomResultsBeanMapper.getEntResult(taskId,entId);
+    }
 
 
 }

@@ -447,7 +447,7 @@ public class HomeController {
      */
     @ResponseBody
     @RequestMapping("/insertToRandomResultsBean")
-    public Object insertToRandomResultsBean(HttpServletRequest request, @RequestParam(value = "type") String type, @RequestParam(value = "count1") int count1, @RequestParam(value = "count2") int count2, @RequestParam(value = "taskId") String taskId) {
+    public Object insertToRandomResultsBean(HttpServletRequest request, @RequestParam(value = "type") String type, @RequestParam(value = "count1") int count1, @RequestParam(value = "count3") int count3, @RequestParam(value = "count2") int count2, @RequestParam(value = "taskId") String taskId) {
         TaskInfoBean taskInfoBean = iTaskInfoService.selectByPrimaryKey(taskId);
         taskInfoBean.setUsageState((short) 2);
         iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
@@ -457,6 +457,11 @@ public class HomeController {
             count1 = 1;
         } else {
             count1 = count1 + 1;
+        }
+        if (count3 == 0) {
+            count3 = 1;
+        } else {
+            count3 = count3 + 1;
         }
         if (count2 == 0) {
             count2 = 1;
@@ -479,9 +484,9 @@ public class HomeController {
                         protypeIdList.add(proTypeInfoBean.getProTypecategory());
                         protypeIdList1.add(filterConditionBean.getRelateId());
                         ranTypeList.add("00");
-                        if(proTypeInfoBean.getProTypecategory().equals("钢筋")){
+                        if(proTypeInfoBean.getProTypecategory().equals("建筑用钢筋")){
                             ranTypeList.add("01");
-                        }else if(proTypeInfoBean.getProTypecategory().equals("危险化学品包装物、容器")){
+                        }else if(proTypeInfoBean.getProTypecategory().equals("危险化学品包装物及容器")){
                             ranTypeList.add("02");
                         }else if(proTypeInfoBean.getProTypecategory().equals("水泥")){
                             ranTypeList.add("03");
@@ -493,7 +498,7 @@ public class HomeController {
                             ranTypeList.add("06");
                         }else if(proTypeInfoBean.getProTypecategory().equals("化肥")){
                             ranTypeList.add("07");
-                        }else if(proTypeInfoBean.getProTypecategory().equals("食品用包装、容器、工具等制品")){
+                        }else if(proTypeInfoBean.getProTypecategory().equals("直接接触食品的材料等相关产品")){
                             if(taskInfoBean.getFoodPack().equals("081")){
                                 ranTypeList.add("081");
                             }else if(taskInfoBean.getFoodPack().equals("082")){
@@ -507,7 +512,7 @@ public class HomeController {
                 List<String> protypeIdList10 = protypeIdList1.stream().distinct().collect(Collectors.toList());
                 List<String> ranTypeList0 = ranTypeList.stream().distinct().collect(Collectors.toList());
                 List<String> protypeIdList0 = protypeIdList.stream().distinct().collect(Collectors.toList());
-                List<QyEntInfoBean> qyEntInfoBeanSjList = iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList, protypeIdList10,ranTypeList0, count1);
+                List<QyEntInfoBean> qyEntInfoBeanSjList = iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList, protypeIdList10,ranTypeList0, count1,count3);
                 iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList, taskId);
                 List<OrgZjUserBean> orgZjSjUserBeanList = iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList0,ranTypeList0, count2);
                 iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList, taskId);
@@ -564,11 +569,12 @@ public class HomeController {
                     }
                 });
                 if(qyIdList.size()>0){
-                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdList(qyIdList);
+                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListOrder(qyIdList);
                 qyEntInfoBeanList.forEach(qyEntInfoBean -> {
                     JSONObject data2 = new JSONObject();
                     data2.put("id", qyEntInfoBean.getId());
                     data2.put("dwmc", qyEntInfoBean.getDecDwmc());
+                    data2.put("doubleState", qyEntInfoBean.getDoubleRandomState());
                     jsonArray.add(data2);
                 });
                 data.put("jsonArray", jsonArray);}
@@ -578,6 +584,7 @@ public class HomeController {
                     JSONObject data3 = new JSONObject();
                     data3.put("id", orgZjUserBean.getId());
                     data3.put("zjName", orgZjUserBean.getZjName());
+                    data3.put("doubleState", orgZjUserBean.getIsAlternative());
                     jsonArray1.add(data3);
                 });
                 data.put("jsonArray1", jsonArray1);}

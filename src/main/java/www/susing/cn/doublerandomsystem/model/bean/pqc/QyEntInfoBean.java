@@ -146,6 +146,11 @@ public class QyEntInfoBean {
     private String updateOrg;
 
     private String updateUser;
+
+    /**
+     * 临时存放产品名称-随机任务
+     */
+    private String proType;
     /**
      * 双随机状态： 0.可选 1.必选 2.不选
      */
@@ -733,5 +738,13 @@ public class QyEntInfoBean {
 
     public void setDoubleRandomState(int doubleRandomState) {
         this.doubleRandomState = doubleRandomState;
+    }
+
+    public String getProType() {
+        return proType;
+    }
+
+    public void setProType(String proType) {
+        this.proType = proType;
     }
 }

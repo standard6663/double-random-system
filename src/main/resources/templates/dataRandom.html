@@ -31,26 +31,35 @@
         }
     </style>
     <script>
-        function companyRandom(LABORANAME) {
+        function companyRandom(LABORANAME,qySTATE) {
             var top = Math.random()*(Math.random()>0.5?1:-1)*400+"px";
             var left = Math.random()*(Math.random()>0.5?1:-1)*33+"%";
-            $(".random-result-viewer").append(
-                "<div class='list-item' style='margin-top:"+top+";margin-left:"+left+";animation: motion3 1.5s ease-in;'>"+LABORANAME+"</div>");
+            $(".random-result-viewer").append("<div class='list-item' style='margin-top:"+top+";margin-left:"+left+";animation: motion3 1.5s ease-in;'>"+LABORANAME+"</div>");
                 //margin-left随机范围+-400px;margin-top随机范围+-33%;animation随机值为motion1~motion6,未选中则为disappear
             setTimeout(function(){
-                $(".company .list").append("<div class='list-item' id='"+LABORANAME+"'>"+LABORANAME+"</div>");
+                if(qySTATE==4){
+                    $(".company .list").append("<div class='list-item' id='"+LABORANAME+"'><span style='color: orange'>"+LABORANAME+"</span></div>");
+                }else{
+                    $(".company .list").append("<div class='list-item' id='"+LABORANAME+"'>"+LABORANAME+"</div>");
+                }
                 var obj = document.getElementById(LABORANAME);
                 document.getElementById("qy").scrollTop = obj.offsetTop;
             }, 1500);
         }
-        function expertRandom(ZJ_NAME) {
+        function expertRandom(ZJ_NAME,zjSTATE) {
             var top = Math.random()*(Math.random()>0.5?1:-1)*400+"px";
             var right = Math.random()*(Math.random()>0.5?1:-1)*33+"%";
             $(".random-result-viewer").append(
                 "<div class='list-item' style='margin-top:"+top+";margin-left:"+right+";animation: motion9 1.5s ease-in;'>"+ZJ_NAME+"</div>");
             //margin-left随机范围+-400px;margin-top随机范围+-33%;animation随机值为motion1~motion6,未选中则为disappear
             setTimeout(function(){
-                $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>"+ZJ_NAME+"</div>");
+                if(zjSTATE==3){
+                    $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>组长："+ZJ_NAME+"</div>");
+                }else if(zjSTATE==1){
+                    $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>备选："+ZJ_NAME+"</div>");
+                }else{
+                    $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>组员："+ZJ_NAME+"</div>");
+                }
                 var obj = document.getElementById(ZJ_NAME);
                 document.getElementById("zj").scrollTop = obj.offsetTop;
             }, 1500);
@@ -70,14 +79,14 @@
                     type:"post",
                     data:{taskId:taskId,type:taskType},
                     success: function (data) {
-
                         var QYINFO = data.data.jsonArray;
                         if(null!=QYINFO){
                         for( var i = 0 ; i < QYINFO.length ; i++ ){
                             (function(i) {
                                 var LABORANAME = QYINFO[i].dwmc;
+                                var qySTATE = QYINFO[i].doubleState;
                                 setTimeout(function() {
-                                    companyRandom(LABORANAME);
+                                    companyRandom(LABORANAME,qySTATE);
                                 }, (i + 1) * 90);
                             })(i)
                         }}
@@ -87,8 +96,9 @@
                             for (var j = 0; j < ZJINFO.length; j++) {
                                 (function (j) {
                                     var ZJ_NAME = ZJINFO[j].zjName;
+                                    var zjSTATE = ZJINFO[j].doubleState;
                                     setTimeout(function () {
-                                        expertRandom(ZJ_NAME);
+                                        expertRandom(ZJ_NAME,zjSTATE);
                                     }, (j + 1) * 300);
                                 })(j)
                             }

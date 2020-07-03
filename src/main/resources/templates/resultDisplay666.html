@@ -63,6 +63,14 @@
             background: rgba(0,0,0,0);
             color: white;
         }
+        table {
+            table-layout:fixed;
+        }
+        .info{
+            text-overflow:ellipsis;
+            white-space: nowrap;
+            overflow:hidden;
+        }
     </style>
     <title>随机结果</title>
 </head>
@@ -127,7 +135,7 @@
             <input type="text" class="input" id="createDate" name="createDate">
             <div class="search button" id="seek">搜索</div>
             <div class="reset button" id="close">清空条件</div>
-
+            <div class="reset button" onclick="exportResultExcelAll()">全部导出</div>
         </div>
     </form>
     <div class="random-result-displayer">
@@ -311,9 +319,10 @@
                             cont += "<table class=\"table\">";
                             cont += "<thead class=\"table-head\">";
                             cont += "<tr>";
-                            cont += "<th width=\"50%\">企业名称</th>";
+                            cont += "<th width=\"30%\">企业名称</th>";
                             /*cont += "<th >统一社会信用代码</th>";*/
-                            cont += "<th  width=\"50%\">地址</th>";
+                            cont += "<th  width=\"40%\">地址</th>";
+                            cont += "<th width=\"30%\">产品名称</th>";
                             cont += "<tr>";
                             cont += "</thead>";
                             cont += "<tbody id=\"qy-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
@@ -329,9 +338,10 @@
                             cont += "<table class=\"table\">";
                             cont += "<thead class=\"table-head\">";
                             cont += "<tr>";
-                            cont += "<th width=\"50%\">企业名称</th>";
+                            cont += "<th width=\"30%\">企业名称</th>";
                             /*cont += "<th>统一社会信用代码</th>";*/
-                            cont += "<th width=\"50%\">地址</th>";
+                            cont += "<th width=\"40%\">地址</th>";
+                            cont += "<th width=\"30%\">产品名称</th>";
                             cont += "<tr>";
                             cont += "</thead>";
                             cont += "<tbody id=\"qy-" + taskList[i].taskId + "\" class=\"table-body\"></tbody>";
@@ -352,8 +362,9 @@
                         cont += "<table class=\"table\">";
                         cont += "<thead class=\"table-head\">";
                         cont += "<tr>";
-                        cont += "<th>专家名称</th>";
+                        cont += "<th width='20%'>专家名称</th>";
                         /*cont += "<th>所属单位</th>";*/
+                        cont += "<th width='20%'>   </th>";
                         cont += "<th>所属领域</th>";
                         cont += "<tr>";
                         cont += "</thead>";
@@ -370,7 +381,8 @@
                         cont += "<table class=\"table\">";
                         cont += "<thead class=\"table-head\">";
                         cont += "<tr>";
-                        cont += "<th>专家名称</th>";
+                        cont += "<th width='20%'>专家名称</th>";
+                        cont += "<th width='20%'>   </th>";
                         cont += "<th>所属领域</th>";
                         cont += "<tr>";
                         cont += "</thead>";
@@ -475,9 +487,15 @@
             $.each(qyList, function (index, n) {
                 var qyCont = "";
                 qyCont += "<tr>";
-                qyCont += "<td>" + (qyList[index].dwmc == null ? "" : qyList[index].dwmc) + "</td>";
+                if(qyList[index].doubleState==4){
+                    qyCont += "<td class='info'><span style='color: orange'>" + (qyList[index].dwmc == null ? "" : qyList[index].dwmc) + "</span></td>";
+                }else{
+                    qyCont += "<td class='info'>" + (qyList[index].dwmc == null ? "" : qyList[index].dwmc) + "</td>";
+                }
+
                 /*qyCont += "<td>" + (qyList[index].xydm == null ? "" : qyList[index].xydm) + "</td>";*/
-                qyCont += "<td>" + (qyList[index].dz == null ? "" : qyList[index].dz) + "</td>";
+                qyCont += "<td class='info'>" + (qyList[index].dz == null ? "" : qyList[index].dz) + "</td>";
+                qyCont += "<td class='info'>" + (qyList[index].proType == null ? "" : qyList[index].proType) + "</td>";
                 qyCont += "</tr>";
                 $("#qy-" + taskId).append(qyCont);
             })
@@ -486,8 +504,9 @@
             $.each(zjList, function (index, n) {
                 var zjCont = "";
                 zjCont += "<tr>";
-                zjCont += "<td>" + (zjList[index].zjName == null ? "" : zjList[index].zjName) + "</td>";
-                zjCont += "<td>" + (zjList[index].expertType == null ? "" : zjList[index].expertType) + "</td>";
+                zjCont += "<td class='info'>" + (zjList[index].zjName == null ? "" : zjList[index].zjName) + "</td>";
+                zjCont += "<td class='info'>" + (zjList[index].doubleState == null ? "" : zjList[index].doubleState) + "</td>";
+                zjCont += "<td class='info'>" + (zjList[index].expertType == null ? "" : zjList[index].expertType) + "</td>";
                 zjCont += "</tr>";
                 $("#zj-" + taskId).append(zjCont);
             })
@@ -511,6 +530,9 @@
     }
     function exportResultExcel(taskId) {
         window.location.href='SearchController/searchExportResult?taskId='+taskId;
+    }
+    function exportResultExcelAll() {
+        window.location.href='SearchController/searchExportResultAll';
     }
 </script>
 <script>

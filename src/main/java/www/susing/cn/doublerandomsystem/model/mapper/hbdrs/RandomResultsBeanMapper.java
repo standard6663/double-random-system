@@ -41,6 +41,6 @@ public interface RandomResultsBeanMapper {
      */
     List<RandomResultsBean> selectRandomResultsBytaskInfoIdList(@Param("taskInfoIdList") List<String> taskInfoIdList);
 
-
+    List<RandomResultsBean> getEntResult(String taskId,String entId);
 
 }
