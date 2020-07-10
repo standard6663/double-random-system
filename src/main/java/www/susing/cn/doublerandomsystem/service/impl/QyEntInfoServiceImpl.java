@@ -205,6 +205,69 @@ public class QyEntInfoServiceImpl implements IQyEntInfoService {
                     entIdlist.add(list.get(k).getId());
                 }
             }
+        }else if(ranTypeList.size()==3 && ranTypeList.contains("01") && ranTypeList.contains("03")){
+            //查询建筑用钢筋
+            int dx1 = qyEntInfoBeanMapper.selectCount("建筑用钢筋","正式");
+            //查询水泥
+            int gb1 = qyEntInfoBeanMapper.selectCount("水泥","正式");
+            //查询建筑用钢筋
+            int dx2 = qyEntInfoBeanMapper.selectCount("建筑用钢筋","备选");
+            //查询水泥
+            int gb2 = qyEntInfoBeanMapper.selectCount("水泥","备选");
+            int dx = 0;
+            int gb = 0;
+            boolean boo = false;
+            if(count==(dx1+gb1+1) && count3==(dx2+gb2+1)){
+                dx = dx1 + dx2 + 1;
+                gb = gb1 + gb2 + 1;
+                boo = true;
+            }
+            //查询电线电缆、广播电视传输设备
+            if(boo){
+                for (String str : protypeIdList) {
+                    if (str.equals("4028813c58a9bda80158aa16cb1900ab")) {//建筑用钢筋
+                        List<String> newProtypeIdList = new ArrayList<>();
+                        newProtypeIdList.add("4028813c58a9bda80158aa16cb1900ab");
+                        List<QyEntInfoBean> dxEntlist = qyEntInfoBeanMapper.selectQySjByQyEntInfoBeanList(xzqhIdList, newProtypeIdList, dx);
+                        for (int i=0;i<dxEntlist.size();i++) {
+                            dxEntlist.get(i).setTypeinfoId("建筑用钢筋");
+                            if(i+1 > dx1){
+                                dxEntlist.get(i).setDoubleRandomState(4);
+                            }else{
+                                dxEntlist.get(i).setDoubleRandomState(3);
+                            }
+                            qyEntInfoBeanMapper.updateByPrimaryKeySelective(dxEntlist.get(i));
+                            entIdlist.add(dxEntlist.get(i).getId());
+                        }
+                    } else if (str.equals("4028813c58a9bda80158aa1c64e90138")) {//水泥
+                        List<String> newProtypeIdList = new ArrayList<>();
+                        newProtypeIdList.add("4028813c58a9bda80158aa1c64e90138");
+                        List<QyEntInfoBean> gbEntlist = qyEntInfoBeanMapper.selectQySjByQyEntInfoBeanList(xzqhIdList, newProtypeIdList, gb);
+                        for (int j=0;j<gbEntlist.size();j++) {
+                            gbEntlist.get(j).setTypeinfoId("水泥");
+                            if(j+1 > gb1){
+                                gbEntlist.get(j).setDoubleRandomState(4);
+                            }else{
+                                gbEntlist.get(j).setDoubleRandomState(3);
+                            }
+                            qyEntInfoBeanMapper.updateByPrimaryKeySelective(gbEntlist.get(j));
+                            entIdlist.add(gbEntlist.get(j).getId());
+                        }
+                    }
+                }
+            }else{
+                List<QyEntInfoBean> list = qyEntInfoBeanMapper.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count+count3-1);
+                for (int k=0;k<list.size();k++) {
+                    list.get(k).setTypeinfoId(proname);
+                    if(k+2 > count){
+                        list.get(k).setDoubleRandomState(4);
+                    }else{
+                        list.get(k).setDoubleRandomState(3);
+                    }
+                    qyEntInfoBeanMapper.updateByPrimaryKeySelective(list.get(k));
+                    entIdlist.add(list.get(k).getId());
+                }
+            }
         }else {
             List<QyEntInfoBean> list = qyEntInfoBeanMapper.selectQySjByQyEntInfoBeanList(xzqhIdList,protypeIdList,count+count3-1);
             for (int k=0;k<list.size();k++) {
