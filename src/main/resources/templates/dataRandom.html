@@ -54,11 +54,11 @@
             //margin-left随机范围+-400px;margin-top随机范围+-33%;animation随机值为motion1~motion6,未选中则为disappear
             setTimeout(function(){
                 if(zjSTATE==3){
-                    $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>组长："+ZJ_NAME+"</div>");
+                    $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>"+ZJ_NAME+"</div>");
                 }else if(zjSTATE==1){
-                    $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>备选："+ZJ_NAME+"</div>");
+                    $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>"+ZJ_NAME+"</div>");
                 }else{
-                    $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>组员："+ZJ_NAME+"</div>");
+                    $(".expert .list").append("<div class='list-item' id='"+ZJ_NAME+"'>"+ZJ_NAME+"</div>");
                 }
                 var obj = document.getElementById(ZJ_NAME);
                 document.getElementById("zj").scrollTop = obj.offsetTop;
