@@ -76,7 +76,7 @@ public class HomeController {
         JSONArray jsonArray = new JSONArray();
         switch (type) {
             case One:
-                List<DxzqhBean> dxzqhBeans = iDxzqhService.selectByXzquhId("420000");
+                List<DxzqhBean> dxzqhBeans = iDxzqhService.selectByXzquhId("420600");
                 dxzqhBeans.forEach(dxzqhBean -> {
                     JSONObject data2 = new JSONObject();
                     data2.put("relateId", dxzqhBean.getId());
@@ -86,7 +86,7 @@ public class HomeController {
                 });
                 break;
             case Three:
-                List<DxzqhJyjcBean> dxzqhJyjcBeanList = iDxzqhJyjcService.selectByXzquhId("420000");
+                List<DxzqhJyjcBean> dxzqhJyjcBeanList = iDxzqhJyjcService.selectByXzquhId("420600");
                 dxzqhJyjcBeanList.forEach(dxzqhJyjcBean -> {
                     JSONObject data2 = new JSONObject();
                     data2.put("relateId", dxzqhJyjcBean.getXzqhDm());
@@ -159,7 +159,7 @@ public class HomeController {
 
         switch (type) {
             case One:
-                List<DxzqhBean> dxzqhBeanList = iDxzqhService.selectByXzquhId("420000");
+                List<DxzqhBean> dxzqhBeanList = iDxzqhService.selectByXzquhId("420600");
                 dxzqhBeanList.forEach(dxzqhBean -> {
                     Integer count = iQyEntInfoService.selectCountOrderByXzqhId(dxzqhBean.getId());
                     data.put(dxzqhBean.getId(), count);
@@ -167,7 +167,7 @@ public class HomeController {
 
                 break;
             case Three:
-                List<DxzqhJyjcBean> dxzqhJyjcBeanList = iDxzqhJyjcService.selectByXzquhId("420000");
+                List<DxzqhJyjcBean> dxzqhJyjcBeanList = iDxzqhJyjcService.selectByXzquhId("420600");
                 dxzqhJyjcBeanList.forEach(dxzqhJyjcBean -> {
                     Integer count = iJgLaboraInfoService.selectCountOrderByXzqhId(dxzqhJyjcBean.getXzqhDm());
                     data.put(dxzqhJyjcBean.getXzqhDm(), count);
@@ -261,22 +261,6 @@ public class HomeController {
                         data.put("taskInfoId", taskInfoBean.getTaskId());
                     }
                 }
-
-                for(FilterConditionBean bean:filterConditionBeans){
-                    //包含食包类型的任务
-                    if(bean.getRelateId().equals("10674C3CB84C4DA79CBCB2B3FBFF8B8F")){
-                        TaskInfoBean taskInfo = iTaskInfoService.selectByPrimaryKey(data.get("taskInfoId").toString());
-                        //查询已完成的最新的任务的食包类型
-                        TaskInfoBean sbtaskInfo = iTaskInfoService.selectFoodPackTask();
-                        if(sbtaskInfo!=null && sbtaskInfo.getFoodPack().equals("081")){
-                            taskInfo.setFoodPack("082");
-                        }else{
-                            taskInfo.setFoodPack("081");
-                        }
-                        iTaskInfoService.updateByPrimaryKeySelective(taskInfo);
-                    }
-                }
-
                 break;
             case Three:
                 if (StringUtil.isEmpty(taskId)) {

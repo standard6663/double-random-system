@@ -1,7 +1,7 @@
 var myChart = echarts.init(document.getElementById('mapContainer'));
 
-$.get('json/hubei.json', function (mapJson) {
-    echarts.registerMap('hubei', mapJson);
+$.get('json/xiangyang.json', function (mapJson) {
+    echarts.registerMap('xiangyang', mapJson);
     var wuhanColor = '#ede0a4'; //武汉市高亮
     var areaHoverColor = '#dae1e5'; //地区hover
     var yellowLine = '#f29d09';
@@ -14,11 +14,11 @@ $.get('json/hubei.json', function (mapJson) {
             formatter: '{b}'
         },
         geo: {
-            map: 'hubei',
+            map: 'xiangyang',
         },
         series: [{ //绘制地图
             type: 'map',
-            mapType: 'hubei',
+            mapType: 'xiangyang',
             selectedMode: 'multiple',
             zlevel: 0,
             itemStyle: {
@@ -47,55 +47,31 @@ $.get('json/hubei.json', function (mapJson) {
                 },
             },
             data: [{
-                name: '武汉市',
+                name: '襄城区',
                 selected:true
             }, {
-                name: "黄石市",
+                name: "樊城区",
                 selected:true
             }, {
-                name: "十堰市",
+                name: "襄州区",
                 selected:true
             }, {
-                name: "宜昌市",
+                name: "南漳县",
                 selected:true
             }, {
-                name: "襄阳市",
+                name: "谷城县",
                 selected:true
             }, {
-                name: "鄂州市",
+                name: "保康县",
                 selected:true
             }, {
-                name: "荆门市",
+                name: "老河口市",
                 selected:true
             }, {
-                name: "孝感市",
+                name: "枣阳市",
                 selected:true
             }, {
-                name: "荆州市",
-                selected:true
-            }, {
-                name: "黄冈市",
-                selected:true
-            }, {
-                name: "咸宁市",
-                selected:true
-            }, {
-                name: "随州市",
-                selected:true
-            }, {
-                name: "恩施州",
-                selected:true
-            }, {
-                name: "仙桃市",
-                selected:true
-            }, {
-                name: "潜江市",
-                selected:true
-            }, {
-                name: "天门市",
-                selected:true
-            }, {
-                name: "神农架",
+                name: "宜城市",
                 selected:true
             }],
         }]
