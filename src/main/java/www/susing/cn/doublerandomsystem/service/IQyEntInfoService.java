@@ -82,4 +82,12 @@ public interface IQyEntInfoService {
      * @param qyIdList 任务ID
      */
     int selectCountQyEntInfoByqyIdListFy(List<String> qyIdList);
+
+    /**
+     * 市州随机
+     * @param xzqhCode  行政区划
+     * @param randomNumber 随机数量
+     * @return List<QyEntInfoBean>
+     */
+    List<QyEntInfoBean> selectQyEntInfoListByXzqh(String xzqhCode, int randomNumber);
 }

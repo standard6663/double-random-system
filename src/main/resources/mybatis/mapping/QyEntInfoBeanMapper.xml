@@ -1,83 +1,84 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.pqc.QyEntInfoBeanMapper" >
-  <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean" >
-    <id column="ID" property="id" jdbcType="VARCHAR" />
-    <result column="DEC_TYSHXYDM" property="decTyshxydm" jdbcType="VARCHAR" />
-    <result column="DEC_ZZJGDM" property="decZzjgdm" jdbcType="VARCHAR" />
-    <result column="DEC_DWMC" property="decDwmc" jdbcType="VARCHAR" />
-    <result column="DEC_GB" property="decGb" jdbcType="VARCHAR" />
-    <result column="DEC_CLRQ" property="decClrq" jdbcType="VARCHAR" />
-    <result column="DEC_GXQY" property="decGxqy" jdbcType="VARCHAR" />
-    <result column="DEC_SCJYDSZXZQH" property="decScjydszxzqh" jdbcType="VARCHAR" />
-    <result column="DEC_JYCS" property="decJycs" jdbcType="VARCHAR" />
-    <result column="DEC_YZBM" property="decYzbm" jdbcType="VARCHAR" />
-    <result column="DEC_CZ" property="decCz" jdbcType="VARCHAR" />
-    <result column="DEC_JYZT" property="decJyzt" jdbcType="VARCHAR" />
-    <result column="DEC_KHYH" property="decKhyh" jdbcType="VARCHAR" />
-    <result column="DEC_YHZH" property="decYhzh" jdbcType="VARCHAR" />
-    <result column="DEC_SSLY" property="decSsly" jdbcType="VARCHAR" />
-    <result column="DEC_YYZZZCH" property="decYyzzzch" jdbcType="VARCHAR" />
-    <result column="DEC_ZZCB" property="decZzcb" jdbcType="VARCHAR" />
-    <result column="DEC_JYFW" property="decJyfw" jdbcType="VARCHAR" />
-    <result column="DEC_GM" property="decGm" jdbcType="VARCHAR" />
-    <result column="DEC_SCGM" property="decScgm" jdbcType="VARCHAR" />
-    <result column="DEC_ZCDZ" property="decZcdz" jdbcType="VARCHAR" />
-    <result column="DEC_ZCDZXZQH" property="decZcdzxzqh" jdbcType="VARCHAR" />
-    <result column="DEC_DJJG" property="decDjjg" jdbcType="VARCHAR" />
-    <result column="DEC_PZWH" property="decPzwh" jdbcType="VARCHAR" />
-    <result column="DEC_RS" property="decRs" jdbcType="VARCHAR" />
-    <result column="DEC_GZRQ" property="decGzrq" jdbcType="VARCHAR" />
-    <result column="DEC_LWLX" property="decLwlx" jdbcType="VARCHAR" />
-    <result column="DEC_JJLX" property="decJjlx" jdbcType="VARCHAR" />
-    <result column="DEC_HYDM" property="decHydm" jdbcType="VARCHAR" />
-    <result column="DEC_QYLX" property="decQylx" jdbcType="VARCHAR" />
-    <result column="DEC_FDDBRHFZR" property="decFddbrhfzr" jdbcType="VARCHAR" />
-    <result column="DEC_FRDZYX" property="decFrdzyx" jdbcType="VARCHAR" />
-    <result column="DEC_FRGDDH" property="decFrgddh" jdbcType="VARCHAR" />
-    <result column="DEC_FRSJDH" property="decFrsjdh" jdbcType="VARCHAR" />
-    <result column="DEC_FRZJHM" property="decFrzjhm" jdbcType="VARCHAR" />
-    <result column="DEC_FRZJLX" property="decFrzjlx" jdbcType="VARCHAR" />
-    <result column="DEC_LXR" property="decLxr" jdbcType="VARCHAR" />
-    <result column="DEC_LXRDWDH" property="decLxrdwdh" jdbcType="VARCHAR" />
-    <result column="DEC_LXRDH" property="decLxrdh" jdbcType="VARCHAR" />
-    <result column="DEC_LXRCZ" property="decLxrcz" jdbcType="VARCHAR" />
-    <result column="DEC_LXRMAIL" property="decLxrmail" jdbcType="VARCHAR" />
-    <result column="DEC_LXROTHER" property="decLxrother" jdbcType="VARCHAR" />
-    <result column="DEC_JGFL" property="decJgfl" jdbcType="VARCHAR" />
-    <result column="DEC_XYFL" property="decXyfl" jdbcType="VARCHAR" />
-    <result column="DEC_ZDJKDW" property="decZdjkdw" jdbcType="VARCHAR" />
-    <result column="DEC_JGWXY" property="decJgwxy" jdbcType="VARCHAR" />
-    <result column="DEC_JGXZQH" property="decJgxzqh" jdbcType="VARCHAR" />
-    <result column="DEC_ZHXGSJ" property="decZhxgsj" jdbcType="VARCHAR" />
-    <result column="DEC_JD" property="decJd" jdbcType="VARCHAR" />
-    <result column="DEC_WD" property="decWd" jdbcType="VARCHAR" />
-    <result column="ATT_ID" property="attId" jdbcType="VARCHAR" />
-    <result column="STATE" property="state" jdbcType="DECIMAL" />
-    <result column="INFO" property="info" jdbcType="VARCHAR" />
-    <result column="JUSER" property="juser" jdbcType="VARCHAR" />
-    <result column="GSID" property="gsid" jdbcType="VARCHAR" />
-    <result column="SEX" property="sex" jdbcType="DECIMAL" />
-    <result column="JOB" property="job" jdbcType="VARCHAR" />
-    <result column="APTITUDE" property="aptitude" jdbcType="VARCHAR" />
-    <result column="NUM" property="num" jdbcType="VARCHAR" />
-    <result column="DEC_ONE_JYCD" property="decOneJycd" jdbcType="VARCHAR" />
-    <result column="DEC_TWO_JYCD" property="decTwoJycd" jdbcType="VARCHAR" />
-    <result column="DEC_THREE_JYCD" property="decThreeJycd" jdbcType="VARCHAR" />
-    <result column="DEC_ONE_ZCDZ" property="decOneZcdz" jdbcType="VARCHAR" />
-    <result column="DEC_TWO_ZCDZ" property="decTwoZcdz" jdbcType="VARCHAR" />
-    <result column="DEC_THREE_ZCDZ" property="decThreeZcdz" jdbcType="VARCHAR" />
-    <result column="PRO_TID" property="proTid" jdbcType="VARCHAR" />
-    <result column="TYPEINFO_ID" property="typeinfoId" jdbcType="VARCHAR" />
-    <result column="LOCK_ENT" property="lockEnt" jdbcType="DECIMAL" />
-    <result column="FIELD_TYPE_ID" property="fieldTypeId" jdbcType="VARCHAR" />
-    <result column="LAST_TIME" property="lastTime" jdbcType="DATE" />
-    <result column="UPDATE_ORG" property="updateOrg" jdbcType="VARCHAR" />
-    <result column="UPDATE_USER" property="updateUser" jdbcType="VARCHAR" />
-    <result column="DOUBLE_RANDOM_STATE" jdbcType="DECIMAL" property="doubleRandomState" />
-  </resultMap>
-  <sql id="Base_Column_List" >
-    ID, DEC_TYSHXYDM, DEC_ZZJGDM, DEC_DWMC, DEC_GB, DEC_CLRQ, DEC_GXQY, DEC_SCJYDSZXZQH,
+<mapper namespace="www.susing.cn.doublerandomsystem.model.mapper.pqc.QyEntInfoBeanMapper">
+    <resultMap id="BaseResultMap" type="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean">
+        <id column="ID" property="id" jdbcType="VARCHAR"/>
+        <result column="DEC_TYSHXYDM" property="decTyshxydm" jdbcType="VARCHAR"/>
+        <result column="DEC_ZZJGDM" property="decZzjgdm" jdbcType="VARCHAR"/>
+        <result column="DEC_DWMC" property="decDwmc" jdbcType="VARCHAR"/>
+        <result column="DEC_GB" property="decGb" jdbcType="VARCHAR"/>
+        <result column="DEC_CLRQ" property="decClrq" jdbcType="VARCHAR"/>
+        <result column="DEC_GXQY" property="decGxqy" jdbcType="VARCHAR"/>
+        <result column="DEC_SCJYDSZXZQH" property="decScjydszxzqh" jdbcType="VARCHAR"/>
+        <result column="DEC_JYCS" property="decJycs" jdbcType="VARCHAR"/>
+        <result column="DEC_YZBM" property="decYzbm" jdbcType="VARCHAR"/>
+        <result column="DEC_CZ" property="decCz" jdbcType="VARCHAR"/>
+        <result column="DEC_JYZT" property="decJyzt" jdbcType="VARCHAR"/>
+        <result column="DEC_KHYH" property="decKhyh" jdbcType="VARCHAR"/>
+        <result column="DEC_YHZH" property="decYhzh" jdbcType="VARCHAR"/>
+        <result column="DEC_SSLY" property="decSsly" jdbcType="VARCHAR"/>
+        <result column="DEC_YYZZZCH" property="decYyzzzch" jdbcType="VARCHAR"/>
+        <result column="DEC_ZZCB" property="decZzcb" jdbcType="VARCHAR"/>
+        <result column="DEC_JYFW" property="decJyfw" jdbcType="VARCHAR"/>
+        <result column="DEC_GM" property="decGm" jdbcType="VARCHAR"/>
+        <result column="DEC_SCGM" property="decScgm" jdbcType="VARCHAR"/>
+        <result column="DEC_ZCDZ" property="decZcdz" jdbcType="VARCHAR"/>
+        <result column="DEC_ZCDZXZQH" property="decZcdzxzqh" jdbcType="VARCHAR"/>
+        <result column="DEC_DJJG" property="decDjjg" jdbcType="VARCHAR"/>
+        <result column="DEC_PZWH" property="decPzwh" jdbcType="VARCHAR"/>
+        <result column="DEC_RS" property="decRs" jdbcType="VARCHAR"/>
+        <result column="DEC_GZRQ" property="decGzrq" jdbcType="VARCHAR"/>
+        <result column="DEC_LWLX" property="decLwlx" jdbcType="VARCHAR"/>
+        <result column="DEC_JJLX" property="decJjlx" jdbcType="VARCHAR"/>
+        <result column="DEC_HYDM" property="decHydm" jdbcType="VARCHAR"/>
+        <result column="DEC_QYLX" property="decQylx" jdbcType="VARCHAR"/>
+        <result column="DEC_FDDBRHFZR" property="decFddbrhfzr" jdbcType="VARCHAR"/>
+        <result column="DEC_FRDZYX" property="decFrdzyx" jdbcType="VARCHAR"/>
+        <result column="DEC_FRGDDH" property="decFrgddh" jdbcType="VARCHAR"/>
+        <result column="DEC_FRSJDH" property="decFrsjdh" jdbcType="VARCHAR"/>
+        <result column="DEC_FRZJHM" property="decFrzjhm" jdbcType="VARCHAR"/>
+        <result column="DEC_FRZJLX" property="decFrzjlx" jdbcType="VARCHAR"/>
+        <result column="DEC_LXR" property="decLxr" jdbcType="VARCHAR"/>
+        <result column="DEC_LXRDWDH" property="decLxrdwdh" jdbcType="VARCHAR"/>
+        <result column="DEC_LXRDH" property="decLxrdh" jdbcType="VARCHAR"/>
+        <result column="DEC_LXRCZ" property="decLxrcz" jdbcType="VARCHAR"/>
+        <result column="DEC_LXRMAIL" property="decLxrmail" jdbcType="VARCHAR"/>
+        <result column="DEC_LXROTHER" property="decLxrother" jdbcType="VARCHAR"/>
+        <result column="DEC_JGFL" property="decJgfl" jdbcType="VARCHAR"/>
+        <result column="DEC_XYFL" property="decXyfl" jdbcType="VARCHAR"/>
+        <result column="DEC_ZDJKDW" property="decZdjkdw" jdbcType="VARCHAR"/>
+        <result column="DEC_JGWXY" property="decJgwxy" jdbcType="VARCHAR"/>
+        <result column="DEC_JGXZQH" property="decJgxzqh" jdbcType="VARCHAR"/>
+        <result column="DEC_ZHXGSJ" property="decZhxgsj" jdbcType="VARCHAR"/>
+        <result column="DEC_JD" property="decJd" jdbcType="VARCHAR"/>
+        <result column="DEC_WD" property="decWd" jdbcType="VARCHAR"/>
+        <result column="ATT_ID" property="attId" jdbcType="VARCHAR"/>
+        <result column="STATE" property="state" jdbcType="DECIMAL"/>
+        <result column="INFO" property="info" jdbcType="VARCHAR"/>
+        <result column="JUSER" property="juser" jdbcType="VARCHAR"/>
+        <result column="GSID" property="gsid" jdbcType="VARCHAR"/>
+        <result column="SEX" property="sex" jdbcType="DECIMAL"/>
+        <result column="JOB" property="job" jdbcType="VARCHAR"/>
+        <result column="APTITUDE" property="aptitude" jdbcType="VARCHAR"/>
+        <result column="NUM" property="num" jdbcType="VARCHAR"/>
+        <result column="DEC_ONE_JYCD" property="decOneJycd" jdbcType="VARCHAR"/>
+        <result column="DEC_TWO_JYCD" property="decTwoJycd" jdbcType="VARCHAR"/>
+        <result column="DEC_THREE_JYCD" property="decThreeJycd" jdbcType="VARCHAR"/>
+        <result column="DEC_ONE_ZCDZ" property="decOneZcdz" jdbcType="VARCHAR"/>
+        <result column="DEC_TWO_ZCDZ" property="decTwoZcdz" jdbcType="VARCHAR"/>
+        <result column="DEC_THREE_ZCDZ" property="decThreeZcdz" jdbcType="VARCHAR"/>
+        <result column="PRO_TID" property="proTid" jdbcType="VARCHAR"/>
+        <result column="TYPEINFO_ID" property="typeinfoId" jdbcType="VARCHAR"/>
+        <result column="LOCK_ENT" property="lockEnt" jdbcType="DECIMAL"/>
+        <result column="FIELD_TYPE_ID" property="fieldTypeId" jdbcType="VARCHAR"/>
+        <result column="LAST_TIME" property="lastTime" jdbcType="DATE"/>
+        <result column="UPDATE_ORG" property="updateOrg" jdbcType="VARCHAR"/>
+        <result column="UPDATE_USER" property="updateUser" jdbcType="VARCHAR"/>
+        <result column="DOUBLE_RANDOM_STATE" jdbcType="DECIMAL" property="doubleRandomState"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        ID
+        , DEC_TYSHXYDM, DEC_ZZJGDM, DEC_DWMC, DEC_GB, DEC_CLRQ, DEC_GXQY, DEC_SCJYDSZXZQH,
     DEC_JYCS, DEC_YZBM, DEC_CZ, DEC_JYZT, DEC_KHYH, DEC_YHZH, DEC_SSLY, DEC_YYZZZCH, 
     DEC_ZZCB, DEC_JYFW, DEC_GM, DEC_SCGM, DEC_ZCDZ, DEC_ZCDZXZQH, DEC_DJJG, DEC_PZWH, 
     DEC_RS, DEC_GZRQ, DEC_LWLX, DEC_JJLX, DEC_HYDM, DEC_QYLX, DEC_FDDBRHFZR, DEC_FRDZYX, 
@@ -87,1088 +88,1070 @@
     APTITUDE, NUM, DEC_ONE_JYCD, DEC_TWO_JYCD, DEC_THREE_JYCD, DEC_ONE_ZCDZ, DEC_TWO_ZCDZ, 
     DEC_THREE_ZCDZ, PRO_TID, TYPEINFO_ID, LOCK_ENT, FIELD_TYPE_ID, LAST_TIME, UPDATE_ORG, 
     UPDATE_USER,DOUBLE_RANDOM_STATE
-  </sql>
-  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
-    select 
-    <include refid="Base_Column_List" />
-    from QY_ENT_INFO
-    where ID = #{id,jdbcType=VARCHAR}
-  </select>
-  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
-    delete from QY_ENT_INFO
-    where ID = #{id,jdbcType=VARCHAR}
-  </delete>
-  <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean" >
-    insert into QY_ENT_INFO (ID, DEC_TYSHXYDM, DEC_ZZJGDM, 
-      DEC_DWMC, DEC_GB, DEC_CLRQ, 
-      DEC_GXQY, DEC_SCJYDSZXZQH, DEC_JYCS, 
-      DEC_YZBM, DEC_CZ, DEC_JYZT, 
-      DEC_KHYH, DEC_YHZH, DEC_SSLY, 
-      DEC_YYZZZCH, DEC_ZZCB, DEC_JYFW, 
-      DEC_GM, DEC_SCGM, DEC_ZCDZ, 
-      DEC_ZCDZXZQH, DEC_DJJG, DEC_PZWH, 
-      DEC_RS, DEC_GZRQ, DEC_LWLX, 
-      DEC_JJLX, DEC_HYDM, DEC_QYLX, 
-      DEC_FDDBRHFZR, DEC_FRDZYX, DEC_FRGDDH, 
-      DEC_FRSJDH, DEC_FRZJHM, DEC_FRZJLX, 
-      DEC_LXR, DEC_LXRDWDH, DEC_LXRDH, 
-      DEC_LXRCZ, DEC_LXRMAIL, DEC_LXROTHER, 
-      DEC_JGFL, DEC_XYFL, DEC_ZDJKDW, 
-      DEC_JGWXY, DEC_JGXZQH, DEC_ZHXGSJ, 
-      DEC_JD, DEC_WD, ATT_ID, 
-      STATE, INFO, JUSER, 
-      GSID, SEX, JOB, APTITUDE, 
-      NUM, DEC_ONE_JYCD, DEC_TWO_JYCD, 
-      DEC_THREE_JYCD, DEC_ONE_ZCDZ, DEC_TWO_ZCDZ, 
-      DEC_THREE_ZCDZ, PRO_TID, TYPEINFO_ID, 
-      LOCK_ENT, FIELD_TYPE_ID, LAST_TIME, 
-      UPDATE_ORG, UPDATE_USER,DOUBLE_RANDOM_STATE)
-    values (#{id,jdbcType=VARCHAR}, #{decTyshxydm,jdbcType=VARCHAR}, #{decZzjgdm,jdbcType=VARCHAR}, 
-      #{decDwmc,jdbcType=VARCHAR}, #{decGb,jdbcType=VARCHAR}, #{decClrq,jdbcType=VARCHAR}, 
-      #{decGxqy,jdbcType=VARCHAR}, #{decScjydszxzqh,jdbcType=VARCHAR}, #{decJycs,jdbcType=VARCHAR}, 
-      #{decYzbm,jdbcType=VARCHAR}, #{decCz,jdbcType=VARCHAR}, #{decJyzt,jdbcType=VARCHAR}, 
-      #{decKhyh,jdbcType=VARCHAR}, #{decYhzh,jdbcType=VARCHAR}, #{decSsly,jdbcType=VARCHAR}, 
-      #{decYyzzzch,jdbcType=VARCHAR}, #{decZzcb,jdbcType=VARCHAR}, #{decJyfw,jdbcType=VARCHAR}, 
-      #{decGm,jdbcType=VARCHAR}, #{decScgm,jdbcType=VARCHAR}, #{decZcdz,jdbcType=VARCHAR}, 
-      #{decZcdzxzqh,jdbcType=VARCHAR}, #{decDjjg,jdbcType=VARCHAR}, #{decPzwh,jdbcType=VARCHAR}, 
-      #{decRs,jdbcType=VARCHAR}, #{decGzrq,jdbcType=VARCHAR}, #{decLwlx,jdbcType=VARCHAR}, 
-      #{decJjlx,jdbcType=VARCHAR}, #{decHydm,jdbcType=VARCHAR}, #{decQylx,jdbcType=VARCHAR}, 
-      #{decFddbrhfzr,jdbcType=VARCHAR}, #{decFrdzyx,jdbcType=VARCHAR}, #{decFrgddh,jdbcType=VARCHAR}, 
-      #{decFrsjdh,jdbcType=VARCHAR}, #{decFrzjhm,jdbcType=VARCHAR}, #{decFrzjlx,jdbcType=VARCHAR}, 
-      #{decLxr,jdbcType=VARCHAR}, #{decLxrdwdh,jdbcType=VARCHAR}, #{decLxrdh,jdbcType=VARCHAR}, 
-      #{decLxrcz,jdbcType=VARCHAR}, #{decLxrmail,jdbcType=VARCHAR}, #{decLxrother,jdbcType=VARCHAR}, 
-      #{decJgfl,jdbcType=VARCHAR}, #{decXyfl,jdbcType=VARCHAR}, #{decZdjkdw,jdbcType=VARCHAR}, 
-      #{decJgwxy,jdbcType=VARCHAR}, #{decJgxzqh,jdbcType=VARCHAR}, #{decZhxgsj,jdbcType=VARCHAR}, 
-      #{decJd,jdbcType=VARCHAR}, #{decWd,jdbcType=VARCHAR}, #{attId,jdbcType=VARCHAR}, 
-      #{state,jdbcType=DECIMAL}, #{info,jdbcType=VARCHAR}, #{juser,jdbcType=VARCHAR}, 
-      #{gsid,jdbcType=VARCHAR}, #{sex,jdbcType=DECIMAL}, #{job,jdbcType=VARCHAR}, #{aptitude,jdbcType=VARCHAR}, 
-      #{num,jdbcType=VARCHAR}, #{decOneJycd,jdbcType=VARCHAR}, #{decTwoJycd,jdbcType=VARCHAR}, 
-      #{decThreeJycd,jdbcType=VARCHAR}, #{decOneZcdz,jdbcType=VARCHAR}, #{decTwoZcdz,jdbcType=VARCHAR}, 
-      #{decThreeZcdz,jdbcType=VARCHAR}, #{proTid,jdbcType=VARCHAR}, #{typeinfoId,jdbcType=VARCHAR}, 
-      #{lockEnt,jdbcType=DECIMAL}, #{fieldTypeId,jdbcType=VARCHAR}, #{lastTime,jdbcType=DATE}, 
-      #{updateOrg,jdbcType=VARCHAR}, #{updateUser,jdbcType=VARCHAR}, #{doubleRandomState,jdbcType=DECIMAL})
-  </insert>
-  <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean" >
-    insert into QY_ENT_INFO
-    <trim prefix="(" suffix=")" suffixOverrides="," >
-      <if test="id != null" >
-        ID,
-      </if>
-      <if test="decTyshxydm != null" >
-        DEC_TYSHXYDM,
-      </if>
-      <if test="decZzjgdm != null" >
-        DEC_ZZJGDM,
-      </if>
-      <if test="decDwmc != null" >
-        DEC_DWMC,
-      </if>
-      <if test="decGb != null" >
-        DEC_GB,
-      </if>
-      <if test="decClrq != null" >
-        DEC_CLRQ,
-      </if>
-      <if test="decGxqy != null" >
-        DEC_GXQY,
-      </if>
-      <if test="decScjydszxzqh != null" >
-        DEC_SCJYDSZXZQH,
-      </if>
-      <if test="decJycs != null" >
-        DEC_JYCS,
-      </if>
-      <if test="decYzbm != null" >
-        DEC_YZBM,
-      </if>
-      <if test="decCz != null" >
-        DEC_CZ,
-      </if>
-      <if test="decJyzt != null" >
-        DEC_JYZT,
-      </if>
-      <if test="decKhyh != null" >
-        DEC_KHYH,
-      </if>
-      <if test="decYhzh != null" >
-        DEC_YHZH,
-      </if>
-      <if test="decSsly != null" >
-        DEC_SSLY,
-      </if>
-      <if test="decYyzzzch != null" >
-        DEC_YYZZZCH,
-      </if>
-      <if test="decZzcb != null" >
-        DEC_ZZCB,
-      </if>
-      <if test="decJyfw != null" >
-        DEC_JYFW,
-      </if>
-      <if test="decGm != null" >
-        DEC_GM,
-      </if>
-      <if test="decScgm != null" >
-        DEC_SCGM,
-      </if>
-      <if test="decZcdz != null" >
-        DEC_ZCDZ,
-      </if>
-      <if test="decZcdzxzqh != null" >
-        DEC_ZCDZXZQH,
-      </if>
-      <if test="decDjjg != null" >
-        DEC_DJJG,
-      </if>
-      <if test="decPzwh != null" >
-        DEC_PZWH,
-      </if>
-      <if test="decRs != null" >
-        DEC_RS,
-      </if>
-      <if test="decGzrq != null" >
-        DEC_GZRQ,
-      </if>
-      <if test="decLwlx != null" >
-        DEC_LWLX,
-      </if>
-      <if test="decJjlx != null" >
-        DEC_JJLX,
-      </if>
-      <if test="decHydm != null" >
-        DEC_HYDM,
-      </if>
-      <if test="decQylx != null" >
-        DEC_QYLX,
-      </if>
-      <if test="decFddbrhfzr != null" >
-        DEC_FDDBRHFZR,
-      </if>
-      <if test="decFrdzyx != null" >
-        DEC_FRDZYX,
-      </if>
-      <if test="decFrgddh != null" >
-        DEC_FRGDDH,
-      </if>
-      <if test="decFrsjdh != null" >
-        DEC_FRSJDH,
-      </if>
-      <if test="decFrzjhm != null" >
-        DEC_FRZJHM,
-      </if>
-      <if test="decFrzjlx != null" >
-        DEC_FRZJLX,
-      </if>
-      <if test="decLxr != null" >
-        DEC_LXR,
-      </if>
-      <if test="decLxrdwdh != null" >
-        DEC_LXRDWDH,
-      </if>
-      <if test="decLxrdh != null" >
-        DEC_LXRDH,
-      </if>
-      <if test="decLxrcz != null" >
-        DEC_LXRCZ,
-      </if>
-      <if test="decLxrmail != null" >
-        DEC_LXRMAIL,
-      </if>
-      <if test="decLxrother != null" >
-        DEC_LXROTHER,
-      </if>
-      <if test="decJgfl != null" >
-        DEC_JGFL,
-      </if>
-      <if test="decXyfl != null" >
-        DEC_XYFL,
-      </if>
-      <if test="decZdjkdw != null" >
-        DEC_ZDJKDW,
-      </if>
-      <if test="decJgwxy != null" >
-        DEC_JGWXY,
-      </if>
-      <if test="decJgxzqh != null" >
-        DEC_JGXZQH,
-      </if>
-      <if test="decZhxgsj != null" >
-        DEC_ZHXGSJ,
-      </if>
-      <if test="decJd != null" >
-        DEC_JD,
-      </if>
-      <if test="decWd != null" >
-        DEC_WD,
-      </if>
-      <if test="attId != null" >
-        ATT_ID,
-      </if>
-      <if test="state != null" >
-        STATE,
-      </if>
-      <if test="info != null" >
-        INFO,
-      </if>
-      <if test="juser != null" >
-        JUSER,
-      </if>
-      <if test="gsid != null" >
-        GSID,
-      </if>
-      <if test="sex != null" >
-        SEX,
-      </if>
-      <if test="job != null" >
-        JOB,
-      </if>
-      <if test="aptitude != null" >
-        APTITUDE,
-      </if>
-      <if test="num != null" >
-        NUM,
-      </if>
-      <if test="decOneJycd != null" >
-        DEC_ONE_JYCD,
-      </if>
-      <if test="decTwoJycd != null" >
-        DEC_TWO_JYCD,
-      </if>
-      <if test="decThreeJycd != null" >
-        DEC_THREE_JYCD,
-      </if>
-      <if test="decOneZcdz != null" >
-        DEC_ONE_ZCDZ,
-      </if>
-      <if test="decTwoZcdz != null" >
-        DEC_TWO_ZCDZ,
-      </if>
-      <if test="decThreeZcdz != null" >
-        DEC_THREE_ZCDZ,
-      </if>
-      <if test="proTid != null" >
-        PRO_TID,
-      </if>
-      <if test="typeinfoId != null" >
-        TYPEINFO_ID,
-      </if>
-      <if test="lockEnt != null" >
-        LOCK_ENT,
-      </if>
-      <if test="fieldTypeId != null" >
-        FIELD_TYPE_ID,
-      </if>
-      <if test="lastTime != null" >
-        LAST_TIME,
-      </if>
-      <if test="updateOrg != null" >
-        UPDATE_ORG,
-      </if>
-      <if test="updateUser != null" >
-        UPDATE_USER,
-      </if>
-      <if test="doubleRandomState != null" >
-        DOUBLE_RANDOM_STATE,
-      </if>
-    </trim>
-    <trim prefix="values (" suffix=")" suffixOverrides="," >
-      <if test="id != null" >
-        #{id,jdbcType=VARCHAR},
-      </if>
-      <if test="decTyshxydm != null" >
-        #{decTyshxydm,jdbcType=VARCHAR},
-      </if>
-      <if test="decZzjgdm != null" >
-        #{decZzjgdm,jdbcType=VARCHAR},
-      </if>
-      <if test="decDwmc != null" >
-        #{decDwmc,jdbcType=VARCHAR},
-      </if>
-      <if test="decGb != null" >
-        #{decGb,jdbcType=VARCHAR},
-      </if>
-      <if test="decClrq != null" >
-        #{decClrq,jdbcType=VARCHAR},
-      </if>
-      <if test="decGxqy != null" >
-        #{decGxqy,jdbcType=VARCHAR},
-      </if>
-      <if test="decScjydszxzqh != null" >
-        #{decScjydszxzqh,jdbcType=VARCHAR},
-      </if>
-      <if test="decJycs != null" >
-        #{decJycs,jdbcType=VARCHAR},
-      </if>
-      <if test="decYzbm != null" >
-        #{decYzbm,jdbcType=VARCHAR},
-      </if>
-      <if test="decCz != null" >
-        #{decCz,jdbcType=VARCHAR},
-      </if>
-      <if test="decJyzt != null" >
-        #{decJyzt,jdbcType=VARCHAR},
-      </if>
-      <if test="decKhyh != null" >
-        #{decKhyh,jdbcType=VARCHAR},
-      </if>
-      <if test="decYhzh != null" >
-        #{decYhzh,jdbcType=VARCHAR},
-      </if>
-      <if test="decSsly != null" >
-        #{decSsly,jdbcType=VARCHAR},
-      </if>
-      <if test="decYyzzzch != null" >
-        #{decYyzzzch,jdbcType=VARCHAR},
-      </if>
-      <if test="decZzcb != null" >
-        #{decZzcb,jdbcType=VARCHAR},
-      </if>
-      <if test="decJyfw != null" >
-        #{decJyfw,jdbcType=VARCHAR},
-      </if>
-      <if test="decGm != null" >
-        #{decGm,jdbcType=VARCHAR},
-      </if>
-      <if test="decScgm != null" >
-        #{decScgm,jdbcType=VARCHAR},
-      </if>
-      <if test="decZcdz != null" >
-        #{decZcdz,jdbcType=VARCHAR},
-      </if>
-      <if test="decZcdzxzqh != null" >
-        #{decZcdzxzqh,jdbcType=VARCHAR},
-      </if>
-      <if test="decDjjg != null" >
-        #{decDjjg,jdbcType=VARCHAR},
-      </if>
-      <if test="decPzwh != null" >
-        #{decPzwh,jdbcType=VARCHAR},
-      </if>
-      <if test="decRs != null" >
-        #{decRs,jdbcType=VARCHAR},
-      </if>
-      <if test="decGzrq != null" >
-        #{decGzrq,jdbcType=VARCHAR},
-      </if>
-      <if test="decLwlx != null" >
-        #{decLwlx,jdbcType=VARCHAR},
-      </if>
-      <if test="decJjlx != null" >
-        #{decJjlx,jdbcType=VARCHAR},
-      </if>
-      <if test="decHydm != null" >
-        #{decHydm,jdbcType=VARCHAR},
-      </if>
-      <if test="decQylx != null" >
-        #{decQylx,jdbcType=VARCHAR},
-      </if>
-      <if test="decFddbrhfzr != null" >
-        #{decFddbrhfzr,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrdzyx != null" >
-        #{decFrdzyx,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrgddh != null" >
-        #{decFrgddh,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrsjdh != null" >
-        #{decFrsjdh,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrzjhm != null" >
-        #{decFrzjhm,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrzjlx != null" >
-        #{decFrzjlx,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxr != null" >
-        #{decLxr,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrdwdh != null" >
-        #{decLxrdwdh,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrdh != null" >
-        #{decLxrdh,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrcz != null" >
-        #{decLxrcz,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrmail != null" >
-        #{decLxrmail,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrother != null" >
-        #{decLxrother,jdbcType=VARCHAR},
-      </if>
-      <if test="decJgfl != null" >
-        #{decJgfl,jdbcType=VARCHAR},
-      </if>
-      <if test="decXyfl != null" >
-        #{decXyfl,jdbcType=VARCHAR},
-      </if>
-      <if test="decZdjkdw != null" >
-        #{decZdjkdw,jdbcType=VARCHAR},
-      </if>
-      <if test="decJgwxy != null" >
-        #{decJgwxy,jdbcType=VARCHAR},
-      </if>
-      <if test="decJgxzqh != null" >
-        #{decJgxzqh,jdbcType=VARCHAR},
-      </if>
-      <if test="decZhxgsj != null" >
-        #{decZhxgsj,jdbcType=VARCHAR},
-      </if>
-      <if test="decJd != null" >
-        #{decJd,jdbcType=VARCHAR},
-      </if>
-      <if test="decWd != null" >
-        #{decWd,jdbcType=VARCHAR},
-      </if>
-      <if test="attId != null" >
-        #{attId,jdbcType=VARCHAR},
-      </if>
-      <if test="state != null" >
-        #{state,jdbcType=DECIMAL},
-      </if>
-      <if test="info != null" >
-        #{info,jdbcType=VARCHAR},
-      </if>
-      <if test="juser != null" >
-        #{juser,jdbcType=VARCHAR},
-      </if>
-      <if test="gsid != null" >
-        #{gsid,jdbcType=VARCHAR},
-      </if>
-      <if test="sex != null" >
-        #{sex,jdbcType=DECIMAL},
-      </if>
-      <if test="job != null" >
-        #{job,jdbcType=VARCHAR},
-      </if>
-      <if test="aptitude != null" >
-        #{aptitude,jdbcType=VARCHAR},
-      </if>
-      <if test="num != null" >
-        #{num,jdbcType=VARCHAR},
-      </if>
-      <if test="decOneJycd != null" >
-        #{decOneJycd,jdbcType=VARCHAR},
-      </if>
-      <if test="decTwoJycd != null" >
-        #{decTwoJycd,jdbcType=VARCHAR},
-      </if>
-      <if test="decThreeJycd != null" >
-        #{decThreeJycd,jdbcType=VARCHAR},
-      </if>
-      <if test="decOneZcdz != null" >
-        #{decOneZcdz,jdbcType=VARCHAR},
-      </if>
-      <if test="decTwoZcdz != null" >
-        #{decTwoZcdz,jdbcType=VARCHAR},
-      </if>
-      <if test="decThreeZcdz != null" >
-        #{decThreeZcdz,jdbcType=VARCHAR},
-      </if>
-      <if test="proTid != null" >
-        #{proTid,jdbcType=VARCHAR},
-      </if>
-      <if test="typeinfoId != null" >
-        #{typeinfoId,jdbcType=VARCHAR},
-      </if>
-      <if test="lockEnt != null" >
-        #{lockEnt,jdbcType=DECIMAL},
-      </if>
-      <if test="fieldTypeId != null" >
-        #{fieldTypeId,jdbcType=VARCHAR},
-      </if>
-      <if test="lastTime != null" >
-        #{lastTime,jdbcType=DATE},
-      </if>
-      <if test="updateOrg != null" >
-        #{updateOrg,jdbcType=VARCHAR},
-      </if>
-      <if test="updateUser != null" >
-        #{updateUser,jdbcType=VARCHAR},
-      </if>
-      <if test="doubleRandomState != null" >
-        #{doubleRandomState,jdbcType=DECIMAL},
-      </if>
-    </trim>
-  </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean" >
-    update QY_ENT_INFO
-    <set >
-      <if test="decTyshxydm != null" >
-        DEC_TYSHXYDM = #{decTyshxydm,jdbcType=VARCHAR},
-      </if>
-      <if test="decZzjgdm != null" >
-        DEC_ZZJGDM = #{decZzjgdm,jdbcType=VARCHAR},
-      </if>
-      <if test="decDwmc != null" >
-        DEC_DWMC = #{decDwmc,jdbcType=VARCHAR},
-      </if>
-      <if test="decGb != null" >
-        DEC_GB = #{decGb,jdbcType=VARCHAR},
-      </if>
-      <if test="decClrq != null" >
-        DEC_CLRQ = #{decClrq,jdbcType=VARCHAR},
-      </if>
-      <if test="decGxqy != null" >
-        DEC_GXQY = #{decGxqy,jdbcType=VARCHAR},
-      </if>
-      <if test="decScjydszxzqh != null" >
-        DEC_SCJYDSZXZQH = #{decScjydszxzqh,jdbcType=VARCHAR},
-      </if>
-      <if test="decJycs != null" >
-        DEC_JYCS = #{decJycs,jdbcType=VARCHAR},
-      </if>
-      <if test="decYzbm != null" >
-        DEC_YZBM = #{decYzbm,jdbcType=VARCHAR},
-      </if>
-      <if test="decCz != null" >
-        DEC_CZ = #{decCz,jdbcType=VARCHAR},
-      </if>
-      <if test="decJyzt != null" >
-        DEC_JYZT = #{decJyzt,jdbcType=VARCHAR},
-      </if>
-      <if test="decKhyh != null" >
-        DEC_KHYH = #{decKhyh,jdbcType=VARCHAR},
-      </if>
-      <if test="decYhzh != null" >
-        DEC_YHZH = #{decYhzh,jdbcType=VARCHAR},
-      </if>
-      <if test="decSsly != null" >
-        DEC_SSLY = #{decSsly,jdbcType=VARCHAR},
-      </if>
-      <if test="decYyzzzch != null" >
-        DEC_YYZZZCH = #{decYyzzzch,jdbcType=VARCHAR},
-      </if>
-      <if test="decZzcb != null" >
-        DEC_ZZCB = #{decZzcb,jdbcType=VARCHAR},
-      </if>
-      <if test="decJyfw != null" >
-        DEC_JYFW = #{decJyfw,jdbcType=VARCHAR},
-      </if>
-      <if test="decGm != null" >
-        DEC_GM = #{decGm,jdbcType=VARCHAR},
-      </if>
-      <if test="decScgm != null" >
-        DEC_SCGM = #{decScgm,jdbcType=VARCHAR},
-      </if>
-      <if test="decZcdz != null" >
-        DEC_ZCDZ = #{decZcdz,jdbcType=VARCHAR},
-      </if>
-      <if test="decZcdzxzqh != null" >
-        DEC_ZCDZXZQH = #{decZcdzxzqh,jdbcType=VARCHAR},
-      </if>
-      <if test="decDjjg != null" >
-        DEC_DJJG = #{decDjjg,jdbcType=VARCHAR},
-      </if>
-      <if test="decPzwh != null" >
-        DEC_PZWH = #{decPzwh,jdbcType=VARCHAR},
-      </if>
-      <if test="decRs != null" >
-        DEC_RS = #{decRs,jdbcType=VARCHAR},
-      </if>
-      <if test="decGzrq != null" >
-        DEC_GZRQ = #{decGzrq,jdbcType=VARCHAR},
-      </if>
-      <if test="decLwlx != null" >
-        DEC_LWLX = #{decLwlx,jdbcType=VARCHAR},
-      </if>
-      <if test="decJjlx != null" >
-        DEC_JJLX = #{decJjlx,jdbcType=VARCHAR},
-      </if>
-      <if test="decHydm != null" >
-        DEC_HYDM = #{decHydm,jdbcType=VARCHAR},
-      </if>
-      <if test="decQylx != null" >
-        DEC_QYLX = #{decQylx,jdbcType=VARCHAR},
-      </if>
-      <if test="decFddbrhfzr != null" >
-        DEC_FDDBRHFZR = #{decFddbrhfzr,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrdzyx != null" >
-        DEC_FRDZYX = #{decFrdzyx,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrgddh != null" >
-        DEC_FRGDDH = #{decFrgddh,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrsjdh != null" >
-        DEC_FRSJDH = #{decFrsjdh,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrzjhm != null" >
-        DEC_FRZJHM = #{decFrzjhm,jdbcType=VARCHAR},
-      </if>
-      <if test="decFrzjlx != null" >
-        DEC_FRZJLX = #{decFrzjlx,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxr != null" >
-        DEC_LXR = #{decLxr,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrdwdh != null" >
-        DEC_LXRDWDH = #{decLxrdwdh,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrdh != null" >
-        DEC_LXRDH = #{decLxrdh,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrcz != null" >
-        DEC_LXRCZ = #{decLxrcz,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrmail != null" >
-        DEC_LXRMAIL = #{decLxrmail,jdbcType=VARCHAR},
-      </if>
-      <if test="decLxrother != null" >
-        DEC_LXROTHER = #{decLxrother,jdbcType=VARCHAR},
-      </if>
-      <if test="decJgfl != null" >
-        DEC_JGFL = #{decJgfl,jdbcType=VARCHAR},
-      </if>
-      <if test="decXyfl != null" >
-        DEC_XYFL = #{decXyfl,jdbcType=VARCHAR},
-      </if>
-      <if test="decZdjkdw != null" >
-        DEC_ZDJKDW = #{decZdjkdw,jdbcType=VARCHAR},
-      </if>
-      <if test="decJgwxy != null" >
-        DEC_JGWXY = #{decJgwxy,jdbcType=VARCHAR},
-      </if>
-      <if test="decJgxzqh != null" >
-        DEC_JGXZQH = #{decJgxzqh,jdbcType=VARCHAR},
-      </if>
-      <if test="decZhxgsj != null" >
-        DEC_ZHXGSJ = #{decZhxgsj,jdbcType=VARCHAR},
-      </if>
-      <if test="decJd != null" >
-        DEC_JD = #{decJd,jdbcType=VARCHAR},
-      </if>
-      <if test="decWd != null" >
-        DEC_WD = #{decWd,jdbcType=VARCHAR},
-      </if>
-      <if test="attId != null" >
-        ATT_ID = #{attId,jdbcType=VARCHAR},
-      </if>
-      <if test="state != null" >
-        STATE = #{state,jdbcType=DECIMAL},
-      </if>
-      <if test="info != null" >
-        INFO = #{info,jdbcType=VARCHAR},
-      </if>
-      <if test="juser != null" >
-        JUSER = #{juser,jdbcType=VARCHAR},
-      </if>
-      <if test="gsid != null" >
-        GSID = #{gsid,jdbcType=VARCHAR},
-      </if>
-      <if test="sex != null" >
-        SEX = #{sex,jdbcType=DECIMAL},
-      </if>
-      <if test="job != null" >
-        JOB = #{job,jdbcType=VARCHAR},
-      </if>
-      <if test="aptitude != null" >
-        APTITUDE = #{aptitude,jdbcType=VARCHAR},
-      </if>
-      <if test="num != null" >
-        NUM = #{num,jdbcType=VARCHAR},
-      </if>
-      <if test="decOneJycd != null" >
-        DEC_ONE_JYCD = #{decOneJycd,jdbcType=VARCHAR},
-      </if>
-      <if test="decTwoJycd != null" >
-        DEC_TWO_JYCD = #{decTwoJycd,jdbcType=VARCHAR},
-      </if>
-      <if test="decThreeJycd != null" >
-        DEC_THREE_JYCD = #{decThreeJycd,jdbcType=VARCHAR},
-      </if>
-      <if test="decOneZcdz != null" >
-        DEC_ONE_ZCDZ = #{decOneZcdz,jdbcType=VARCHAR},
-      </if>
-      <if test="decTwoZcdz != null" >
-        DEC_TWO_ZCDZ = #{decTwoZcdz,jdbcType=VARCHAR},
-      </if>
-      <if test="decThreeZcdz != null" >
-        DEC_THREE_ZCDZ = #{decThreeZcdz,jdbcType=VARCHAR},
-      </if>
-      <if test="proTid != null" >
-        PRO_TID = #{proTid,jdbcType=VARCHAR},
-      </if>
-      <if test="typeinfoId != null" >
-        TYPEINFO_ID = #{typeinfoId,jdbcType=VARCHAR},
-      </if>
-      <if test="lockEnt != null" >
-        LOCK_ENT = #{lockEnt,jdbcType=DECIMAL},
-      </if>
-      <if test="fieldTypeId != null" >
-        FIELD_TYPE_ID = #{fieldTypeId,jdbcType=VARCHAR},
-      </if>
-      <if test="lastTime != null" >
-        LAST_TIME = #{lastTime,jdbcType=DATE},
-      </if>
-      <if test="updateOrg != null" >
-        UPDATE_ORG = #{updateOrg,jdbcType=VARCHAR},
-      </if>
-      <if test="updateUser != null" >
-        UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
-      </if>
-      <if test="doubleRandomState != null" >
-        DOUBLE_RANDOM_STATE = #{doubleRandomState,jdbcType=DECIMAL},
-      </if>
-    </set>
-    where ID = #{id,jdbcType=VARCHAR}
-  </update>
-  <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean" >
-    update QY_ENT_INFO
-    set DEC_TYSHXYDM = #{decTyshxydm,jdbcType=VARCHAR},
-      DEC_ZZJGDM = #{decZzjgdm,jdbcType=VARCHAR},
-      DEC_DWMC = #{decDwmc,jdbcType=VARCHAR},
-      DEC_GB = #{decGb,jdbcType=VARCHAR},
-      DEC_CLRQ = #{decClrq,jdbcType=VARCHAR},
-      DEC_GXQY = #{decGxqy,jdbcType=VARCHAR},
-      DEC_SCJYDSZXZQH = #{decScjydszxzqh,jdbcType=VARCHAR},
-      DEC_JYCS = #{decJycs,jdbcType=VARCHAR},
-      DEC_YZBM = #{decYzbm,jdbcType=VARCHAR},
-      DEC_CZ = #{decCz,jdbcType=VARCHAR},
-      DEC_JYZT = #{decJyzt,jdbcType=VARCHAR},
-      DEC_KHYH = #{decKhyh,jdbcType=VARCHAR},
-      DEC_YHZH = #{decYhzh,jdbcType=VARCHAR},
-      DEC_SSLY = #{decSsly,jdbcType=VARCHAR},
-      DEC_YYZZZCH = #{decYyzzzch,jdbcType=VARCHAR},
-      DEC_ZZCB = #{decZzcb,jdbcType=VARCHAR},
-      DEC_JYFW = #{decJyfw,jdbcType=VARCHAR},
-      DEC_GM = #{decGm,jdbcType=VARCHAR},
-      DEC_SCGM = #{decScgm,jdbcType=VARCHAR},
-      DEC_ZCDZ = #{decZcdz,jdbcType=VARCHAR},
-      DEC_ZCDZXZQH = #{decZcdzxzqh,jdbcType=VARCHAR},
-      DEC_DJJG = #{decDjjg,jdbcType=VARCHAR},
-      DEC_PZWH = #{decPzwh,jdbcType=VARCHAR},
-      DEC_RS = #{decRs,jdbcType=VARCHAR},
-      DEC_GZRQ = #{decGzrq,jdbcType=VARCHAR},
-      DEC_LWLX = #{decLwlx,jdbcType=VARCHAR},
-      DEC_JJLX = #{decJjlx,jdbcType=VARCHAR},
-      DEC_HYDM = #{decHydm,jdbcType=VARCHAR},
-      DEC_QYLX = #{decQylx,jdbcType=VARCHAR},
-      DEC_FDDBRHFZR = #{decFddbrhfzr,jdbcType=VARCHAR},
-      DEC_FRDZYX = #{decFrdzyx,jdbcType=VARCHAR},
-      DEC_FRGDDH = #{decFrgddh,jdbcType=VARCHAR},
-      DEC_FRSJDH = #{decFrsjdh,jdbcType=VARCHAR},
-      DEC_FRZJHM = #{decFrzjhm,jdbcType=VARCHAR},
-      DEC_FRZJLX = #{decFrzjlx,jdbcType=VARCHAR},
-      DEC_LXR = #{decLxr,jdbcType=VARCHAR},
-      DEC_LXRDWDH = #{decLxrdwdh,jdbcType=VARCHAR},
-      DEC_LXRDH = #{decLxrdh,jdbcType=VARCHAR},
-      DEC_LXRCZ = #{decLxrcz,jdbcType=VARCHAR},
-      DEC_LXRMAIL = #{decLxrmail,jdbcType=VARCHAR},
-      DEC_LXROTHER = #{decLxrother,jdbcType=VARCHAR},
-      DEC_JGFL = #{decJgfl,jdbcType=VARCHAR},
-      DEC_XYFL = #{decXyfl,jdbcType=VARCHAR},
-      DEC_ZDJKDW = #{decZdjkdw,jdbcType=VARCHAR},
-      DEC_JGWXY = #{decJgwxy,jdbcType=VARCHAR},
-      DEC_JGXZQH = #{decJgxzqh,jdbcType=VARCHAR},
-      DEC_ZHXGSJ = #{decZhxgsj,jdbcType=VARCHAR},
-      DEC_JD = #{decJd,jdbcType=VARCHAR},
-      DEC_WD = #{decWd,jdbcType=VARCHAR},
-      ATT_ID = #{attId,jdbcType=VARCHAR},
-      STATE = #{state,jdbcType=DECIMAL},
-      INFO = #{info,jdbcType=VARCHAR},
-      JUSER = #{juser,jdbcType=VARCHAR},
-      GSID = #{gsid,jdbcType=VARCHAR},
-      SEX = #{sex,jdbcType=DECIMAL},
-      JOB = #{job,jdbcType=VARCHAR},
-      APTITUDE = #{aptitude,jdbcType=VARCHAR},
-      NUM = #{num,jdbcType=VARCHAR},
-      DEC_ONE_JYCD = #{decOneJycd,jdbcType=VARCHAR},
-      DEC_TWO_JYCD = #{decTwoJycd,jdbcType=VARCHAR},
-      DEC_THREE_JYCD = #{decThreeJycd,jdbcType=VARCHAR},
-      DEC_ONE_ZCDZ = #{decOneZcdz,jdbcType=VARCHAR},
-      DEC_TWO_ZCDZ = #{decTwoZcdz,jdbcType=VARCHAR},
-      DEC_THREE_ZCDZ = #{decThreeZcdz,jdbcType=VARCHAR},
-      PRO_TID = #{proTid,jdbcType=VARCHAR},
-      TYPEINFO_ID = #{typeinfoId,jdbcType=VARCHAR},
-      LOCK_ENT = #{lockEnt,jdbcType=DECIMAL},
-      FIELD_TYPE_ID = #{fieldTypeId,jdbcType=VARCHAR},
-      LAST_TIME = #{lastTime,jdbcType=DATE},
-      UPDATE_ORG = #{updateOrg,jdbcType=VARCHAR},
-      UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
-      DOUBLE_RANDOM_STATE = #{doubleRandomState,jdbcType=DECIMAL}
-    where ID = #{id,jdbcType=VARCHAR}
-  </update>
+    </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        select
+        <include refid="Base_Column_List"/>
+        from QY_ENT_INFO
+        where ID = #{id,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        delete
+        from QY_ENT_INFO
+        where ID = #{id,jdbcType=VARCHAR}
+    </delete>
+    <insert id="insert" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean">
+        insert into QY_ENT_INFO (ID, DEC_TYSHXYDM, DEC_ZZJGDM,
+                                 DEC_DWMC, DEC_GB, DEC_CLRQ,
+                                 DEC_GXQY, DEC_SCJYDSZXZQH, DEC_JYCS,
+                                 DEC_YZBM, DEC_CZ, DEC_JYZT,
+                                 DEC_KHYH, DEC_YHZH, DEC_SSLY,
+                                 DEC_YYZZZCH, DEC_ZZCB, DEC_JYFW,
+                                 DEC_GM, DEC_SCGM, DEC_ZCDZ,
+                                 DEC_ZCDZXZQH, DEC_DJJG, DEC_PZWH,
+                                 DEC_RS, DEC_GZRQ, DEC_LWLX,
+                                 DEC_JJLX, DEC_HYDM, DEC_QYLX,
+                                 DEC_FDDBRHFZR, DEC_FRDZYX, DEC_FRGDDH,
+                                 DEC_FRSJDH, DEC_FRZJHM, DEC_FRZJLX,
+                                 DEC_LXR, DEC_LXRDWDH, DEC_LXRDH,
+                                 DEC_LXRCZ, DEC_LXRMAIL, DEC_LXROTHER,
+                                 DEC_JGFL, DEC_XYFL, DEC_ZDJKDW,
+                                 DEC_JGWXY, DEC_JGXZQH, DEC_ZHXGSJ,
+                                 DEC_JD, DEC_WD, ATT_ID,
+                                 STATE, INFO, JUSER,
+                                 GSID, SEX, JOB, APTITUDE,
+                                 NUM, DEC_ONE_JYCD, DEC_TWO_JYCD,
+                                 DEC_THREE_JYCD, DEC_ONE_ZCDZ, DEC_TWO_ZCDZ,
+                                 DEC_THREE_ZCDZ, PRO_TID, TYPEINFO_ID,
+                                 LOCK_ENT, FIELD_TYPE_ID, LAST_TIME,
+                                 UPDATE_ORG, UPDATE_USER, DOUBLE_RANDOM_STATE)
+        values (#{id,jdbcType=VARCHAR}, #{decTyshxydm,jdbcType=VARCHAR}, #{decZzjgdm,jdbcType=VARCHAR},
+                #{decDwmc,jdbcType=VARCHAR}, #{decGb,jdbcType=VARCHAR}, #{decClrq,jdbcType=VARCHAR},
+                #{decGxqy,jdbcType=VARCHAR}, #{decScjydszxzqh,jdbcType=VARCHAR}, #{decJycs,jdbcType=VARCHAR},
+                #{decYzbm,jdbcType=VARCHAR}, #{decCz,jdbcType=VARCHAR}, #{decJyzt,jdbcType=VARCHAR},
+                #{decKhyh,jdbcType=VARCHAR}, #{decYhzh,jdbcType=VARCHAR}, #{decSsly,jdbcType=VARCHAR},
+                #{decYyzzzch,jdbcType=VARCHAR}, #{decZzcb,jdbcType=VARCHAR}, #{decJyfw,jdbcType=VARCHAR},
+                #{decGm,jdbcType=VARCHAR}, #{decScgm,jdbcType=VARCHAR}, #{decZcdz,jdbcType=VARCHAR},
+                #{decZcdzxzqh,jdbcType=VARCHAR}, #{decDjjg,jdbcType=VARCHAR}, #{decPzwh,jdbcType=VARCHAR},
+                #{decRs,jdbcType=VARCHAR}, #{decGzrq,jdbcType=VARCHAR}, #{decLwlx,jdbcType=VARCHAR},
+                #{decJjlx,jdbcType=VARCHAR}, #{decHydm,jdbcType=VARCHAR}, #{decQylx,jdbcType=VARCHAR},
+                #{decFddbrhfzr,jdbcType=VARCHAR}, #{decFrdzyx,jdbcType=VARCHAR}, #{decFrgddh,jdbcType=VARCHAR},
+                #{decFrsjdh,jdbcType=VARCHAR}, #{decFrzjhm,jdbcType=VARCHAR}, #{decFrzjlx,jdbcType=VARCHAR},
+                #{decLxr,jdbcType=VARCHAR}, #{decLxrdwdh,jdbcType=VARCHAR}, #{decLxrdh,jdbcType=VARCHAR},
+                #{decLxrcz,jdbcType=VARCHAR}, #{decLxrmail,jdbcType=VARCHAR}, #{decLxrother,jdbcType=VARCHAR},
+                #{decJgfl,jdbcType=VARCHAR}, #{decXyfl,jdbcType=VARCHAR}, #{decZdjkdw,jdbcType=VARCHAR},
+                #{decJgwxy,jdbcType=VARCHAR}, #{decJgxzqh,jdbcType=VARCHAR}, #{decZhxgsj,jdbcType=VARCHAR},
+                #{decJd,jdbcType=VARCHAR}, #{decWd,jdbcType=VARCHAR}, #{attId,jdbcType=VARCHAR},
+                #{state,jdbcType=DECIMAL}, #{info,jdbcType=VARCHAR}, #{juser,jdbcType=VARCHAR},
+                #{gsid,jdbcType=VARCHAR}, #{sex,jdbcType=DECIMAL}, #{job,jdbcType=VARCHAR},
+                #{aptitude,jdbcType=VARCHAR},
+                #{num,jdbcType=VARCHAR}, #{decOneJycd,jdbcType=VARCHAR}, #{decTwoJycd,jdbcType=VARCHAR},
+                #{decThreeJycd,jdbcType=VARCHAR}, #{decOneZcdz,jdbcType=VARCHAR}, #{decTwoZcdz,jdbcType=VARCHAR},
+                #{decThreeZcdz,jdbcType=VARCHAR}, #{proTid,jdbcType=VARCHAR}, #{typeinfoId,jdbcType=VARCHAR},
+                #{lockEnt,jdbcType=DECIMAL}, #{fieldTypeId,jdbcType=VARCHAR}, #{lastTime,jdbcType=DATE},
+                #{updateOrg,jdbcType=VARCHAR}, #{updateUser,jdbcType=VARCHAR}, #{doubleRandomState,jdbcType=DECIMAL})
+    </insert>
+    <insert id="insertSelective" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean">
+        insert into QY_ENT_INFO
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                ID,
+            </if>
+            <if test="decTyshxydm != null">
+                DEC_TYSHXYDM,
+            </if>
+            <if test="decZzjgdm != null">
+                DEC_ZZJGDM,
+            </if>
+            <if test="decDwmc != null">
+                DEC_DWMC,
+            </if>
+            <if test="decGb != null">
+                DEC_GB,
+            </if>
+            <if test="decClrq != null">
+                DEC_CLRQ,
+            </if>
+            <if test="decGxqy != null">
+                DEC_GXQY,
+            </if>
+            <if test="decScjydszxzqh != null">
+                DEC_SCJYDSZXZQH,
+            </if>
+            <if test="decJycs != null">
+                DEC_JYCS,
+            </if>
+            <if test="decYzbm != null">
+                DEC_YZBM,
+            </if>
+            <if test="decCz != null">
+                DEC_CZ,
+            </if>
+            <if test="decJyzt != null">
+                DEC_JYZT,
+            </if>
+            <if test="decKhyh != null">
+                DEC_KHYH,
+            </if>
+            <if test="decYhzh != null">
+                DEC_YHZH,
+            </if>
+            <if test="decSsly != null">
+                DEC_SSLY,
+            </if>
+            <if test="decYyzzzch != null">
+                DEC_YYZZZCH,
+            </if>
+            <if test="decZzcb != null">
+                DEC_ZZCB,
+            </if>
+            <if test="decJyfw != null">
+                DEC_JYFW,
+            </if>
+            <if test="decGm != null">
+                DEC_GM,
+            </if>
+            <if test="decScgm != null">
+                DEC_SCGM,
+            </if>
+            <if test="decZcdz != null">
+                DEC_ZCDZ,
+            </if>
+            <if test="decZcdzxzqh != null">
+                DEC_ZCDZXZQH,
+            </if>
+            <if test="decDjjg != null">
+                DEC_DJJG,
+            </if>
+            <if test="decPzwh != null">
+                DEC_PZWH,
+            </if>
+            <if test="decRs != null">
+                DEC_RS,
+            </if>
+            <if test="decGzrq != null">
+                DEC_GZRQ,
+            </if>
+            <if test="decLwlx != null">
+                DEC_LWLX,
+            </if>
+            <if test="decJjlx != null">
+                DEC_JJLX,
+            </if>
+            <if test="decHydm != null">
+                DEC_HYDM,
+            </if>
+            <if test="decQylx != null">
+                DEC_QYLX,
+            </if>
+            <if test="decFddbrhfzr != null">
+                DEC_FDDBRHFZR,
+            </if>
+            <if test="decFrdzyx != null">
+                DEC_FRDZYX,
+            </if>
+            <if test="decFrgddh != null">
+                DEC_FRGDDH,
+            </if>
+            <if test="decFrsjdh != null">
+                DEC_FRSJDH,
+            </if>
+            <if test="decFrzjhm != null">
+                DEC_FRZJHM,
+            </if>
+            <if test="decFrzjlx != null">
+                DEC_FRZJLX,
+            </if>
+            <if test="decLxr != null">
+                DEC_LXR,
+            </if>
+            <if test="decLxrdwdh != null">
+                DEC_LXRDWDH,
+            </if>
+            <if test="decLxrdh != null">
+                DEC_LXRDH,
+            </if>
+            <if test="decLxrcz != null">
+                DEC_LXRCZ,
+            </if>
+            <if test="decLxrmail != null">
+                DEC_LXRMAIL,
+            </if>
+            <if test="decLxrother != null">
+                DEC_LXROTHER,
+            </if>
+            <if test="decJgfl != null">
+                DEC_JGFL,
+            </if>
+            <if test="decXyfl != null">
+                DEC_XYFL,
+            </if>
+            <if test="decZdjkdw != null">
+                DEC_ZDJKDW,
+            </if>
+            <if test="decJgwxy != null">
+                DEC_JGWXY,
+            </if>
+            <if test="decJgxzqh != null">
+                DEC_JGXZQH,
+            </if>
+            <if test="decZhxgsj != null">
+                DEC_ZHXGSJ,
+            </if>
+            <if test="decJd != null">
+                DEC_JD,
+            </if>
+            <if test="decWd != null">
+                DEC_WD,
+            </if>
+            <if test="attId != null">
+                ATT_ID,
+            </if>
+            <if test="state != null">
+                STATE,
+            </if>
+            <if test="info != null">
+                INFO,
+            </if>
+            <if test="juser != null">
+                JUSER,
+            </if>
+            <if test="gsid != null">
+                GSID,
+            </if>
+            <if test="sex != null">
+                SEX,
+            </if>
+            <if test="job != null">
+                JOB,
+            </if>
+            <if test="aptitude != null">
+                APTITUDE,
+            </if>
+            <if test="num != null">
+                NUM,
+            </if>
+            <if test="decOneJycd != null">
+                DEC_ONE_JYCD,
+            </if>
+            <if test="decTwoJycd != null">
+                DEC_TWO_JYCD,
+            </if>
+            <if test="decThreeJycd != null">
+                DEC_THREE_JYCD,
+            </if>
+            <if test="decOneZcdz != null">
+                DEC_ONE_ZCDZ,
+            </if>
+            <if test="decTwoZcdz != null">
+                DEC_TWO_ZCDZ,
+            </if>
+            <if test="decThreeZcdz != null">
+                DEC_THREE_ZCDZ,
+            </if>
+            <if test="proTid != null">
+                PRO_TID,
+            </if>
+            <if test="typeinfoId != null">
+                TYPEINFO_ID,
+            </if>
+            <if test="lockEnt != null">
+                LOCK_ENT,
+            </if>
+            <if test="fieldTypeId != null">
+                FIELD_TYPE_ID,
+            </if>
+            <if test="lastTime != null">
+                LAST_TIME,
+            </if>
+            <if test="updateOrg != null">
+                UPDATE_ORG,
+            </if>
+            <if test="updateUser != null">
+                UPDATE_USER,
+            </if>
+            <if test="doubleRandomState != null">
+                DOUBLE_RANDOM_STATE,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=VARCHAR},
+            </if>
+            <if test="decTyshxydm != null">
+                #{decTyshxydm,jdbcType=VARCHAR},
+            </if>
+            <if test="decZzjgdm != null">
+                #{decZzjgdm,jdbcType=VARCHAR},
+            </if>
+            <if test="decDwmc != null">
+                #{decDwmc,jdbcType=VARCHAR},
+            </if>
+            <if test="decGb != null">
+                #{decGb,jdbcType=VARCHAR},
+            </if>
+            <if test="decClrq != null">
+                #{decClrq,jdbcType=VARCHAR},
+            </if>
+            <if test="decGxqy != null">
+                #{decGxqy,jdbcType=VARCHAR},
+            </if>
+            <if test="decScjydszxzqh != null">
+                #{decScjydszxzqh,jdbcType=VARCHAR},
+            </if>
+            <if test="decJycs != null">
+                #{decJycs,jdbcType=VARCHAR},
+            </if>
+            <if test="decYzbm != null">
+                #{decYzbm,jdbcType=VARCHAR},
+            </if>
+            <if test="decCz != null">
+                #{decCz,jdbcType=VARCHAR},
+            </if>
+            <if test="decJyzt != null">
+                #{decJyzt,jdbcType=VARCHAR},
+            </if>
+            <if test="decKhyh != null">
+                #{decKhyh,jdbcType=VARCHAR},
+            </if>
+            <if test="decYhzh != null">
+                #{decYhzh,jdbcType=VARCHAR},
+            </if>
+            <if test="decSsly != null">
+                #{decSsly,jdbcType=VARCHAR},
+            </if>
+            <if test="decYyzzzch != null">
+                #{decYyzzzch,jdbcType=VARCHAR},
+            </if>
+            <if test="decZzcb != null">
+                #{decZzcb,jdbcType=VARCHAR},
+            </if>
+            <if test="decJyfw != null">
+                #{decJyfw,jdbcType=VARCHAR},
+            </if>
+            <if test="decGm != null">
+                #{decGm,jdbcType=VARCHAR},
+            </if>
+            <if test="decScgm != null">
+                #{decScgm,jdbcType=VARCHAR},
+            </if>
+            <if test="decZcdz != null">
+                #{decZcdz,jdbcType=VARCHAR},
+            </if>
+            <if test="decZcdzxzqh != null">
+                #{decZcdzxzqh,jdbcType=VARCHAR},
+            </if>
+            <if test="decDjjg != null">
+                #{decDjjg,jdbcType=VARCHAR},
+            </if>
+            <if test="decPzwh != null">
+                #{decPzwh,jdbcType=VARCHAR},
+            </if>
+            <if test="decRs != null">
+                #{decRs,jdbcType=VARCHAR},
+            </if>
+            <if test="decGzrq != null">
+                #{decGzrq,jdbcType=VARCHAR},
+            </if>
+            <if test="decLwlx != null">
+                #{decLwlx,jdbcType=VARCHAR},
+            </if>
+            <if test="decJjlx != null">
+                #{decJjlx,jdbcType=VARCHAR},
+            </if>
+            <if test="decHydm != null">
+                #{decHydm,jdbcType=VARCHAR},
+            </if>
+            <if test="decQylx != null">
+                #{decQylx,jdbcType=VARCHAR},
+            </if>
+            <if test="decFddbrhfzr != null">
+                #{decFddbrhfzr,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrdzyx != null">
+                #{decFrdzyx,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrgddh != null">
+                #{decFrgddh,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrsjdh != null">
+                #{decFrsjdh,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrzjhm != null">
+                #{decFrzjhm,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrzjlx != null">
+                #{decFrzjlx,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxr != null">
+                #{decLxr,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrdwdh != null">
+                #{decLxrdwdh,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrdh != null">
+                #{decLxrdh,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrcz != null">
+                #{decLxrcz,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrmail != null">
+                #{decLxrmail,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrother != null">
+                #{decLxrother,jdbcType=VARCHAR},
+            </if>
+            <if test="decJgfl != null">
+                #{decJgfl,jdbcType=VARCHAR},
+            </if>
+            <if test="decXyfl != null">
+                #{decXyfl,jdbcType=VARCHAR},
+            </if>
+            <if test="decZdjkdw != null">
+                #{decZdjkdw,jdbcType=VARCHAR},
+            </if>
+            <if test="decJgwxy != null">
+                #{decJgwxy,jdbcType=VARCHAR},
+            </if>
+            <if test="decJgxzqh != null">
+                #{decJgxzqh,jdbcType=VARCHAR},
+            </if>
+            <if test="decZhxgsj != null">
+                #{decZhxgsj,jdbcType=VARCHAR},
+            </if>
+            <if test="decJd != null">
+                #{decJd,jdbcType=VARCHAR},
+            </if>
+            <if test="decWd != null">
+                #{decWd,jdbcType=VARCHAR},
+            </if>
+            <if test="attId != null">
+                #{attId,jdbcType=VARCHAR},
+            </if>
+            <if test="state != null">
+                #{state,jdbcType=DECIMAL},
+            </if>
+            <if test="info != null">
+                #{info,jdbcType=VARCHAR},
+            </if>
+            <if test="juser != null">
+                #{juser,jdbcType=VARCHAR},
+            </if>
+            <if test="gsid != null">
+                #{gsid,jdbcType=VARCHAR},
+            </if>
+            <if test="sex != null">
+                #{sex,jdbcType=DECIMAL},
+            </if>
+            <if test="job != null">
+                #{job,jdbcType=VARCHAR},
+            </if>
+            <if test="aptitude != null">
+                #{aptitude,jdbcType=VARCHAR},
+            </if>
+            <if test="num != null">
+                #{num,jdbcType=VARCHAR},
+            </if>
+            <if test="decOneJycd != null">
+                #{decOneJycd,jdbcType=VARCHAR},
+            </if>
+            <if test="decTwoJycd != null">
+                #{decTwoJycd,jdbcType=VARCHAR},
+            </if>
+            <if test="decThreeJycd != null">
+                #{decThreeJycd,jdbcType=VARCHAR},
+            </if>
+            <if test="decOneZcdz != null">
+                #{decOneZcdz,jdbcType=VARCHAR},
+            </if>
+            <if test="decTwoZcdz != null">
+                #{decTwoZcdz,jdbcType=VARCHAR},
+            </if>
+            <if test="decThreeZcdz != null">
+                #{decThreeZcdz,jdbcType=VARCHAR},
+            </if>
+            <if test="proTid != null">
+                #{proTid,jdbcType=VARCHAR},
+            </if>
+            <if test="typeinfoId != null">
+                #{typeinfoId,jdbcType=VARCHAR},
+            </if>
+            <if test="lockEnt != null">
+                #{lockEnt,jdbcType=DECIMAL},
+            </if>
+            <if test="fieldTypeId != null">
+                #{fieldTypeId,jdbcType=VARCHAR},
+            </if>
+            <if test="lastTime != null">
+                #{lastTime,jdbcType=DATE},
+            </if>
+            <if test="updateOrg != null">
+                #{updateOrg,jdbcType=VARCHAR},
+            </if>
+            <if test="updateUser != null">
+                #{updateUser,jdbcType=VARCHAR},
+            </if>
+            <if test="doubleRandomState != null">
+                #{doubleRandomState,jdbcType=DECIMAL},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective"
+            parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean">
+        update QY_ENT_INFO
+        <set>
+            <if test="decTyshxydm != null">
+                DEC_TYSHXYDM = #{decTyshxydm,jdbcType=VARCHAR},
+            </if>
+            <if test="decZzjgdm != null">
+                DEC_ZZJGDM = #{decZzjgdm,jdbcType=VARCHAR},
+            </if>
+            <if test="decDwmc != null">
+                DEC_DWMC = #{decDwmc,jdbcType=VARCHAR},
+            </if>
+            <if test="decGb != null">
+                DEC_GB = #{decGb,jdbcType=VARCHAR},
+            </if>
+            <if test="decClrq != null">
+                DEC_CLRQ = #{decClrq,jdbcType=VARCHAR},
+            </if>
+            <if test="decGxqy != null">
+                DEC_GXQY = #{decGxqy,jdbcType=VARCHAR},
+            </if>
+            <if test="decScjydszxzqh != null">
+                DEC_SCJYDSZXZQH = #{decScjydszxzqh,jdbcType=VARCHAR},
+            </if>
+            <if test="decJycs != null">
+                DEC_JYCS = #{decJycs,jdbcType=VARCHAR},
+            </if>
+            <if test="decYzbm != null">
+                DEC_YZBM = #{decYzbm,jdbcType=VARCHAR},
+            </if>
+            <if test="decCz != null">
+                DEC_CZ = #{decCz,jdbcType=VARCHAR},
+            </if>
+            <if test="decJyzt != null">
+                DEC_JYZT = #{decJyzt,jdbcType=VARCHAR},
+            </if>
+            <if test="decKhyh != null">
+                DEC_KHYH = #{decKhyh,jdbcType=VARCHAR},
+            </if>
+            <if test="decYhzh != null">
+                DEC_YHZH = #{decYhzh,jdbcType=VARCHAR},
+            </if>
+            <if test="decSsly != null">
+                DEC_SSLY = #{decSsly,jdbcType=VARCHAR},
+            </if>
+            <if test="decYyzzzch != null">
+                DEC_YYZZZCH = #{decYyzzzch,jdbcType=VARCHAR},
+            </if>
+            <if test="decZzcb != null">
+                DEC_ZZCB = #{decZzcb,jdbcType=VARCHAR},
+            </if>
+            <if test="decJyfw != null">
+                DEC_JYFW = #{decJyfw,jdbcType=VARCHAR},
+            </if>
+            <if test="decGm != null">
+                DEC_GM = #{decGm,jdbcType=VARCHAR},
+            </if>
+            <if test="decScgm != null">
+                DEC_SCGM = #{decScgm,jdbcType=VARCHAR},
+            </if>
+            <if test="decZcdz != null">
+                DEC_ZCDZ = #{decZcdz,jdbcType=VARCHAR},
+            </if>
+            <if test="decZcdzxzqh != null">
+                DEC_ZCDZXZQH = #{decZcdzxzqh,jdbcType=VARCHAR},
+            </if>
+            <if test="decDjjg != null">
+                DEC_DJJG = #{decDjjg,jdbcType=VARCHAR},
+            </if>
+            <if test="decPzwh != null">
+                DEC_PZWH = #{decPzwh,jdbcType=VARCHAR},
+            </if>
+            <if test="decRs != null">
+                DEC_RS = #{decRs,jdbcType=VARCHAR},
+            </if>
+            <if test="decGzrq != null">
+                DEC_GZRQ = #{decGzrq,jdbcType=VARCHAR},
+            </if>
+            <if test="decLwlx != null">
+                DEC_LWLX = #{decLwlx,jdbcType=VARCHAR},
+            </if>
+            <if test="decJjlx != null">
+                DEC_JJLX = #{decJjlx,jdbcType=VARCHAR},
+            </if>
+            <if test="decHydm != null">
+                DEC_HYDM = #{decHydm,jdbcType=VARCHAR},
+            </if>
+            <if test="decQylx != null">
+                DEC_QYLX = #{decQylx,jdbcType=VARCHAR},
+            </if>
+            <if test="decFddbrhfzr != null">
+                DEC_FDDBRHFZR = #{decFddbrhfzr,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrdzyx != null">
+                DEC_FRDZYX = #{decFrdzyx,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrgddh != null">
+                DEC_FRGDDH = #{decFrgddh,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrsjdh != null">
+                DEC_FRSJDH = #{decFrsjdh,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrzjhm != null">
+                DEC_FRZJHM = #{decFrzjhm,jdbcType=VARCHAR},
+            </if>
+            <if test="decFrzjlx != null">
+                DEC_FRZJLX = #{decFrzjlx,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxr != null">
+                DEC_LXR = #{decLxr,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrdwdh != null">
+                DEC_LXRDWDH = #{decLxrdwdh,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrdh != null">
+                DEC_LXRDH = #{decLxrdh,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrcz != null">
+                DEC_LXRCZ = #{decLxrcz,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrmail != null">
+                DEC_LXRMAIL = #{decLxrmail,jdbcType=VARCHAR},
+            </if>
+            <if test="decLxrother != null">
+                DEC_LXROTHER = #{decLxrother,jdbcType=VARCHAR},
+            </if>
+            <if test="decJgfl != null">
+                DEC_JGFL = #{decJgfl,jdbcType=VARCHAR},
+            </if>
+            <if test="decXyfl != null">
+                DEC_XYFL = #{decXyfl,jdbcType=VARCHAR},
+            </if>
+            <if test="decZdjkdw != null">
+                DEC_ZDJKDW = #{decZdjkdw,jdbcType=VARCHAR},
+            </if>
+            <if test="decJgwxy != null">
+                DEC_JGWXY = #{decJgwxy,jdbcType=VARCHAR},
+            </if>
+            <if test="decJgxzqh != null">
+                DEC_JGXZQH = #{decJgxzqh,jdbcType=VARCHAR},
+            </if>
+            <if test="decZhxgsj != null">
+                DEC_ZHXGSJ = #{decZhxgsj,jdbcType=VARCHAR},
+            </if>
+            <if test="decJd != null">
+                DEC_JD = #{decJd,jdbcType=VARCHAR},
+            </if>
+            <if test="decWd != null">
+                DEC_WD = #{decWd,jdbcType=VARCHAR},
+            </if>
+            <if test="attId != null">
+                ATT_ID = #{attId,jdbcType=VARCHAR},
+            </if>
+            <if test="state != null">
+                STATE = #{state,jdbcType=DECIMAL},
+            </if>
+            <if test="info != null">
+                INFO = #{info,jdbcType=VARCHAR},
+            </if>
+            <if test="juser != null">
+                JUSER = #{juser,jdbcType=VARCHAR},
+            </if>
+            <if test="gsid != null">
+                GSID = #{gsid,jdbcType=VARCHAR},
+            </if>
+            <if test="sex != null">
+                SEX = #{sex,jdbcType=DECIMAL},
+            </if>
+            <if test="job != null">
+                JOB = #{job,jdbcType=VARCHAR},
+            </if>
+            <if test="aptitude != null">
+                APTITUDE = #{aptitude,jdbcType=VARCHAR},
+            </if>
+            <if test="num != null">
+                NUM = #{num,jdbcType=VARCHAR},
+            </if>
+            <if test="decOneJycd != null">
+                DEC_ONE_JYCD = #{decOneJycd,jdbcType=VARCHAR},
+            </if>
+            <if test="decTwoJycd != null">
+                DEC_TWO_JYCD = #{decTwoJycd,jdbcType=VARCHAR},
+            </if>
+            <if test="decThreeJycd != null">
+                DEC_THREE_JYCD = #{decThreeJycd,jdbcType=VARCHAR},
+            </if>
+            <if test="decOneZcdz != null">
+                DEC_ONE_ZCDZ = #{decOneZcdz,jdbcType=VARCHAR},
+            </if>
+            <if test="decTwoZcdz != null">
+                DEC_TWO_ZCDZ = #{decTwoZcdz,jdbcType=VARCHAR},
+            </if>
+            <if test="decThreeZcdz != null">
+                DEC_THREE_ZCDZ = #{decThreeZcdz,jdbcType=VARCHAR},
+            </if>
+            <if test="proTid != null">
+                PRO_TID = #{proTid,jdbcType=VARCHAR},
+            </if>
+            <if test="typeinfoId != null">
+                TYPEINFO_ID = #{typeinfoId,jdbcType=VARCHAR},
+            </if>
+            <if test="lockEnt != null">
+                LOCK_ENT = #{lockEnt,jdbcType=DECIMAL},
+            </if>
+            <if test="fieldTypeId != null">
+                FIELD_TYPE_ID = #{fieldTypeId,jdbcType=VARCHAR},
+            </if>
+            <if test="lastTime != null">
+                LAST_TIME = #{lastTime,jdbcType=DATE},
+            </if>
+            <if test="updateOrg != null">
+                UPDATE_ORG = #{updateOrg,jdbcType=VARCHAR},
+            </if>
+            <if test="updateUser != null">
+                UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+            </if>
+            <if test="doubleRandomState != null">
+                DOUBLE_RANDOM_STATE = #{doubleRandomState,jdbcType=DECIMAL},
+            </if>
+        </set>
+        where ID = #{id,jdbcType=VARCHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean">
+        update QY_ENT_INFO
+        set DEC_TYSHXYDM        = #{decTyshxydm,jdbcType=VARCHAR},
+            DEC_ZZJGDM          = #{decZzjgdm,jdbcType=VARCHAR},
+            DEC_DWMC            = #{decDwmc,jdbcType=VARCHAR},
+            DEC_GB              = #{decGb,jdbcType=VARCHAR},
+            DEC_CLRQ            = #{decClrq,jdbcType=VARCHAR},
+            DEC_GXQY            = #{decGxqy,jdbcType=VARCHAR},
+            DEC_SCJYDSZXZQH     = #{decScjydszxzqh,jdbcType=VARCHAR},
+            DEC_JYCS            = #{decJycs,jdbcType=VARCHAR},
+            DEC_YZBM            = #{decYzbm,jdbcType=VARCHAR},
+            DEC_CZ              = #{decCz,jdbcType=VARCHAR},
+            DEC_JYZT            = #{decJyzt,jdbcType=VARCHAR},
+            DEC_KHYH            = #{decKhyh,jdbcType=VARCHAR},
+            DEC_YHZH            = #{decYhzh,jdbcType=VARCHAR},
+            DEC_SSLY            = #{decSsly,jdbcType=VARCHAR},
+            DEC_YYZZZCH         = #{decYyzzzch,jdbcType=VARCHAR},
+            DEC_ZZCB            = #{decZzcb,jdbcType=VARCHAR},
+            DEC_JYFW            = #{decJyfw,jdbcType=VARCHAR},
+            DEC_GM              = #{decGm,jdbcType=VARCHAR},
+            DEC_SCGM            = #{decScgm,jdbcType=VARCHAR},
+            DEC_ZCDZ            = #{decZcdz,jdbcType=VARCHAR},
+            DEC_ZCDZXZQH        = #{decZcdzxzqh,jdbcType=VARCHAR},
+            DEC_DJJG            = #{decDjjg,jdbcType=VARCHAR},
+            DEC_PZWH            = #{decPzwh,jdbcType=VARCHAR},
+            DEC_RS              = #{decRs,jdbcType=VARCHAR},
+            DEC_GZRQ            = #{decGzrq,jdbcType=VARCHAR},
+            DEC_LWLX            = #{decLwlx,jdbcType=VARCHAR},
+            DEC_JJLX            = #{decJjlx,jdbcType=VARCHAR},
+            DEC_HYDM            = #{decHydm,jdbcType=VARCHAR},
+            DEC_QYLX            = #{decQylx,jdbcType=VARCHAR},
+            DEC_FDDBRHFZR       = #{decFddbrhfzr,jdbcType=VARCHAR},
+            DEC_FRDZYX          = #{decFrdzyx,jdbcType=VARCHAR},
+            DEC_FRGDDH          = #{decFrgddh,jdbcType=VARCHAR},
+            DEC_FRSJDH          = #{decFrsjdh,jdbcType=VARCHAR},
+            DEC_FRZJHM          = #{decFrzjhm,jdbcType=VARCHAR},
+            DEC_FRZJLX          = #{decFrzjlx,jdbcType=VARCHAR},
+            DEC_LXR             = #{decLxr,jdbcType=VARCHAR},
+            DEC_LXRDWDH         = #{decLxrdwdh,jdbcType=VARCHAR},
+            DEC_LXRDH           = #{decLxrdh,jdbcType=VARCHAR},
+            DEC_LXRCZ           = #{decLxrcz,jdbcType=VARCHAR},
+            DEC_LXRMAIL         = #{decLxrmail,jdbcType=VARCHAR},
+            DEC_LXROTHER        = #{decLxrother,jdbcType=VARCHAR},
+            DEC_JGFL            = #{decJgfl,jdbcType=VARCHAR},
+            DEC_XYFL            = #{decXyfl,jdbcType=VARCHAR},
+            DEC_ZDJKDW          = #{decZdjkdw,jdbcType=VARCHAR},
+            DEC_JGWXY           = #{decJgwxy,jdbcType=VARCHAR},
+            DEC_JGXZQH          = #{decJgxzqh,jdbcType=VARCHAR},
+            DEC_ZHXGSJ          = #{decZhxgsj,jdbcType=VARCHAR},
+            DEC_JD              = #{decJd,jdbcType=VARCHAR},
+            DEC_WD              = #{decWd,jdbcType=VARCHAR},
+            ATT_ID              = #{attId,jdbcType=VARCHAR},
+            STATE               = #{state,jdbcType=DECIMAL},
+            INFO                = #{info,jdbcType=VARCHAR},
+            JUSER               = #{juser,jdbcType=VARCHAR},
+            GSID                = #{gsid,jdbcType=VARCHAR},
+            SEX                 = #{sex,jdbcType=DECIMAL},
+            JOB                 = #{job,jdbcType=VARCHAR},
+            APTITUDE            = #{aptitude,jdbcType=VARCHAR},
+            NUM                 = #{num,jdbcType=VARCHAR},
+            DEC_ONE_JYCD        = #{decOneJycd,jdbcType=VARCHAR},
+            DEC_TWO_JYCD        = #{decTwoJycd,jdbcType=VARCHAR},
+            DEC_THREE_JYCD      = #{decThreeJycd,jdbcType=VARCHAR},
+            DEC_ONE_ZCDZ        = #{decOneZcdz,jdbcType=VARCHAR},
+            DEC_TWO_ZCDZ        = #{decTwoZcdz,jdbcType=VARCHAR},
+            DEC_THREE_ZCDZ      = #{decThreeZcdz,jdbcType=VARCHAR},
+            PRO_TID             = #{proTid,jdbcType=VARCHAR},
+            TYPEINFO_ID         = #{typeinfoId,jdbcType=VARCHAR},
+            LOCK_ENT            = #{lockEnt,jdbcType=DECIMAL},
+            FIELD_TYPE_ID       = #{fieldTypeId,jdbcType=VARCHAR},
+            LAST_TIME           = #{lastTime,jdbcType=DATE},
+            UPDATE_ORG          = #{updateOrg,jdbcType=VARCHAR},
+            UPDATE_USER         = #{updateUser,jdbcType=VARCHAR},
+            DOUBLE_RANDOM_STATE = #{doubleRandomState,jdbcType=DECIMAL}
+        where ID = #{id,jdbcType=VARCHAR}
+    </update>
 
-  <select id="selectCountOrderByXzqhId"  resultType="java.lang.Integer" >
+    <select id="selectCountOrderByXzqhId" resultType="java.lang.Integer">
 
-    select
+        select
 
-    count(*)
-    from
-    QY_ENT_INFO
-    where
-    <if test=" xzqhId != null and  xzqhId != '420000' ">
-    DEC_GXQY in (
-    select
-    ID
-    from
-    D_XZQH
-    where
-    XZQH_FDM = #{xzqhId,jdbcType=VARCHAR}  or  id = #{xzqhId,jdbcType=VARCHAR}
-    ) and  </if>
-    DEC_ZZJGDM in ( select DEC_ZZJGDM  from RES_DEC_QYSJGYCP  )
-  </select>
-  <select id="selectByXzqhIdListAndProTypeInfoBeanId" resultType="java.lang.Integer">
-    SELECT
-    count(*)
-    FROM
-    QY_ENT_INFO
-    WHERE
-    <if test="xzquIdList !=null and xzquIdList.size > 0 and !xzquIdList.contains('420000') ">
-      DEC_GXQY IN (
-      SELECT
-      ID
-      FROM
-      D_XZQH
-      WHERE
-      XZQH_FDM IN
-      <foreach collection="xzquIdList" index="index" item="item" open="(" separator="," close=")">
-        #{item}
-      </foreach>
-      OR ID IN
-      <foreach collection="xzquIdList" index="index" item="item" open="(" separator="," close=")">
-        #{item}
-      </foreach>
-      )
-      AND
-    </if>
-    DEC_ZZJGDM IN (
-    SELECT
-    DEC_ZZJGDM
-    FROM
-    RES_DEC_QYSJGYCP
-    WHERE
-    DEC_GYCPFL = (
-    SELECT
-    PRO_TYPECATEGORY
-    FROM
-    PRO_TYPE_INFO
-    WHERE
-    ID = #{proTypeInfoBeanId,jdbcType=VARCHAR}
-    )
-    )
-  </select>
-  <select id="selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList" resultMap="BaseResultMap" >
-
-    SELECT
-    DEC_DWMC , DEC_TYSHXYDM ,DEC_JYCS , ID
-    FROM
-    QY_ENT_INFO
-    WHERE
-
-      DEC_ZZJGDM IN (
-      SELECT
-      DEC_ZZJGDM
-      FROM
-      RES_DEC_QYSJGYCP
-      WHERE
-      DEC_GYCPFL IN (
-      SELECT
-      PRO_TYPECATEGORY
-      FROM
-      PRO_TYPE_INFO
-    <if test="proTypeInfoBeanIdList !=null and proTypeInfoBeanIdList.size>0">
-      WHERE
-      ID IN
-      <foreach collection="proTypeInfoBeanIdList" index="index" item="item" open="("
-               separator="," close=")">
-        #{item}
-      </foreach>
-    </if>)
-      )
-    <if test="xzquIdList!=null and  xzquIdList.size>0 and !xzquIdList.contains('420000') ">
-      AND
-      DEC_GXQY IN (
-      SELECT
-      ID
-      FROM
-      D_XZQH
-      WHERE
-      XZQH_FDM IN
-      <foreach collection="xzquIdList" index="index" item="item" open="(" separator="," close=")">
-        #{item}
-      </foreach>
-      OR ID IN
-      <foreach collection="xzquIdList" index="index" item="item" open="("
-               separator="," close=")">
-        #{item}
-      </foreach>
-      )
-
-    </if>
-
-  </select>
-  
-  <select id="selectQySjByQyEntInfoBeanList" resultMap="BaseResultMap">
-
-    SELECT * FROM (
+        count(*)
+        from
+        QY_ENT_INFO
+        where
+        <if test=" xzqhId != null and  xzqhId != '420000' ">
+            DEC_GXQY in (
+            select
+            ID
+            from
+            D_XZQH
+            where
+            XZQH_FDM = #{xzqhId,jdbcType=VARCHAR} or id = #{xzqhId,jdbcType=VARCHAR}
+            ) and
+        </if>
+        DEC_ZZJGDM in ( select DEC_ZZJGDM from RES_DEC_QYSJGYCP )
+    </select>
+    <select id="selectByXzqhIdListAndProTypeInfoBeanId" resultType="java.lang.Integer">
         SELECT
-        DEC_DWMC  , ID
+        count(*)
+        FROM
+        QY_ENT_INFO
+        WHERE
+        <if test="xzquIdList !=null and xzquIdList.size > 0 and !xzquIdList.contains('420000') ">
+            DEC_GXQY IN (
+            SELECT
+            ID
+            FROM
+            D_XZQH
+            WHERE
+            XZQH_FDM IN
+            <foreach collection="xzquIdList" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+            OR ID IN
+            <foreach collection="xzquIdList" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+            )
+            AND
+        </if>
+        DEC_ZZJGDM IN (
+        SELECT
+        DEC_ZZJGDM
+        FROM
+        RES_DEC_QYSJGYCP
+        WHERE
+        DEC_GYCPFL = (
+        SELECT
+        PRO_TYPECATEGORY
+        FROM
+        PRO_TYPE_INFO
+        WHERE
+        ID = #{proTypeInfoBeanId,jdbcType=VARCHAR}
+        )
+        )
+    </select>
+    <select id="selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList" resultMap="BaseResultMap">
+        SELECT DEC_DWMC,
+               DEC_TYSHXYDM,
+               DEC_JYCS,
+               ID
+        FROM QY_ENT_INFO
+    </select>
+
+    <select id="selectQySjByQyEntInfoBeanList" resultMap="BaseResultMap">
+
+        SELECT * FROM (
+        SELECT
+        DEC_DWMC , ID
         FROM
         QY_ENT_INFO
         <where>
-        <!--双随机状态： 0.可选 1.必选 2.不选 3.已选不参与随机-->
-          DOUBLE_RANDOM_STATE in (0,1)
-        <if test="xzqhIdList!=null and  xzqhIdList.size>0  ">
-          AND
-          DEC_GXQY IN (
-          SELECT
-          ID
-          FROM
-          D_XZQH
-          WHERE
-          XZQH_FDM IN
-          <foreach collection="xzqhIdList" index="index" item="item" open="(" separator="," close=")">
-            #{item}
-          </foreach>
-          OR ID IN
-          <foreach collection="xzqhIdList" index="index" item="item" open="("
-                   separator="," close=")">
-            #{item}
-          </foreach>
-          )
+            <!--双随机状态： 0.可选 1.必选 2.不选 3.已选不参与随机-->
+            DOUBLE_RANDOM_STATE in (0,1)
+            <if test="xzqhIdList!=null and  xzqhIdList.size>0  ">
+                AND
+                DEC_GXQY IN (
+                SELECT
+                ID
+                FROM
+                D_XZQH
+                WHERE
+                XZQH_FDM IN
+                <foreach collection="xzqhIdList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+                OR ID IN
+                <foreach collection="xzqhIdList" index="index" item="item" open="("
+                         separator="," close=")">
+                    #{item}
+                </foreach>
+                )
 
-        </if>
-        <if test="protypeIdList !=null and protypeIdList.size>0">
-          AND
-          DEC_ZZJGDM IN (
-          SELECT
-          DEC_ZZJGDM
-          FROM
-          RES_DEC_QYSJGYCP
-          WHERE
-          DEC_GYCPFL IN (
-          SELECT
-          PRO_TYPECATEGORY
-          FROM
-          PRO_TYPE_INFO
-          WHERE
-          ID IN
-          <foreach collection="protypeIdList" index="index" item="item" open="("
-                   separator="," close=")">
-            #{item}
-          </foreach>
-          )
-          )
-        </if>
+            </if>
+            <if test="protypeIdList !=null and protypeIdList.size>0">
+                AND
+                DEC_ZZJGDM IN (
+                SELECT
+                DEC_ZZJGDM
+                FROM
+                RES_DEC_QYSJGYCP
+                WHERE
+                DEC_GYCPFL IN (
+                SELECT
+                PRO_TYPECATEGORY
+                FROM
+                PRO_TYPE_INFO
+                WHERE
+                ID IN
+                <foreach collection="protypeIdList" index="index" item="item" open="("
+                         separator="," close=")">
+                    #{item}
+                </foreach>
+                )
+                )
+            </if>
         </where>
         <if test="count!=0">
-          ORDER BY  DOUBLE_RANDOM_STATE desc ,
-          SYS_GUID ()
+            ORDER BY DOUBLE_RANDOM_STATE desc ,
+            SYS_GUID ()
         </if>
         )
 
-    <if test="count!=0">
-      WHERE
-      ROWNUM &lt; #{count,jdbcType=DECIMAL}
-    </if>
+        <if test="count!=0">
+            WHERE
+            ROWNUM &lt; #{count,jdbcType=DECIMAL}
+        </if>
 
-  </select>
+    </select>
 
-  <select id="selectQyEntInfoByqyIdList" resultMap="BaseResultMap">
-    SELECT * FROM QY_ENT_INFO <where>
-    <if test="qyIdList!=null and  qyIdList.size>0 ">
-      AND
-      ID IN <foreach collection="qyIdList" index="index" item="item" open="("
-                     separator="," close=")">
-      <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
-    </foreach>
-    </if>
-  </where>
-    order by TYPEINFO_ID,DOUBLE_RANDOM_STATE
-  </select>
-
-  <select id="selectQyZsInfoByqyIdList" resultType="java.util.Map">
-      select m.lic_number,t.dec_dwmc,t.dec_tyshxydm,m.lic_valid_time_begin,m.lic_valid_time_end,cp.lic_qggycp_zs,cp.lic_qggycp_scdz,cp.lic_qggycp_cpmc,
-      m.lic_lxr,m.lic_lxr_phone,qh.xzqh_mc,m.lic_type,f.lic_qggycp_f1_sxmc,f.lic_qggycp_f1_cpdy,f.lic_qggycp_f1_cppz,f.lic_qggycp_f1_sqlx
-      from QY_ENT_INFO t
-      left join RES_DEC_QYSJGYCP rdq on rdq.dec_zzjgdm = t.dec_zzjgdm
-      left join DGS_T_LIC_QGGYCP cp on cp.id=rdq.lic_cp_id
-      left join DGS_T_LIC_MAIN_INFO m on m.id=cp.lic_id
-      left join DGS_T_LIC_QGGYCP_F1 f on f.lic_qggycp_id=cp.id
-      left join D_XZQH qh on qh.id=t.dec_gxqy
-    <where>
-        cp.id is not null and f.id is not null and m.id is not null
-    <if test="qyIdList!=null and  qyIdList.size>0 ">
-      AND
-      t.ID IN <foreach collection="qyIdList" index="index" item="item" open="("
-                     separator="," close=")">
-      <if test="(index % 999) == 998"> NULL ) OR t.ID IN (</if>#{item}
-    </foreach>
-    </if>
-  </where>
-    order by t.TYPEINFO_ID,t.dec_dwmc
-  </select>
-
-  <select id="selectQySpzsInfoByqyIdList" resultType="java.util.Map">
-    select m.lic_number,t.dec_dwmc,t.dec_tyshxydm,m.lic_valid_time_begin,m.lic_valid_time_end,cp.lic_qggycp_sp_zs,cp.lic_qggycp_sp_scdz,cp.lic_qggycp_sp_cpmc,
-    m.lic_lxr,m.lic_lxr_phone,qh.xzqh_mc,m.lic_type,f.lic_qggycp_f1_sxmc,f.lic_qggycp_f1_cpdy,f.lic_qggycp_f1_cppz,f.lic_qggycp_f1_sqlx
-    from QY_ENT_INFO t
-    left join RES_DEC_QYSJGYCP rdq on rdq.dec_zzjgdm = t.dec_zzjgdm
-    left join DGS_T_LIC_QGGYCP_SP cp on cp.id=rdq.lic_cp_id
-    left join DGS_T_LIC_MAIN_INFO m on m.id=cp.lic_id
-    left join DGS_T_LIC_QGGYCP_F1 f on f.lic_qggycp_sp_id=cp.id
-    left join D_XZQH qh on qh.id=t.dec_gxqy
-    <where>
-      cp.id is not null and f.id is not null and m.id is not null
-      <if test="qyIdList!=null and  qyIdList.size>0 ">
-        AND
-        t.ID IN <foreach collection="qyIdList" index="index" item="item" open="("
+    <select id="selectQyEntInfoByqyIdList" resultMap="BaseResultMap">
+        SELECT * FROM QY_ENT_INFO
+        <where>
+            <if test="qyIdList!=null and  qyIdList.size>0 ">
+                AND
+                ID IN
+                <foreach collection="qyIdList" index="index" item="item" open="("
                          separator="," close=")">
-        <if test="(index % 999) == 998"> NULL ) OR t.ID IN (</if>#{item}
-      </foreach>
-      </if>
-    </where>
-    order by t.TYPEINFO_ID,t.dec_dwmc
-  </select>
+                    <if test="(index % 999) == 998">NULL ) OR ID IN (</if>#{item}
+                </foreach>
+            </if>
+        </where>
+        order by TYPEINFO_ID,DOUBLE_RANDOM_STATE
+    </select>
 
-  <select id="selectQyEntInfoByqyIdListOrder" resultMap="BaseResultMap">
-    SELECT DEC_DWMC  , ID ,  DEC_TYSHXYDM ,  DEC_JYCS,DOUBLE_RANDOM_STATE FROM QY_ENT_INFO
-    <where>
-    <if test="qyIdList!=null and  qyIdList.size>0 ">
-      AND
-      ID IN <foreach collection="qyIdList" index="index" item="item" open="("
-                     separator="," close=")">
-      <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
-    </foreach>
-    </if>
-  </where>
-    order by DOUBLE_RANDOM_STATE
-  </select>
+    <select id="selectQyZsInfoByqyIdList" resultType="java.util.Map">
+        select
+        m.lic_number,t.dec_dwmc,t.dec_tyshxydm,m.lic_valid_time_begin,m.lic_valid_time_end,cp.lic_qggycp_zs,cp.lic_qggycp_scdz,cp.lic_qggycp_cpmc,
+        m.lic_lxr,m.lic_lxr_phone,qh.xzqh_mc,m.lic_type,f.lic_qggycp_f1_sxmc,f.lic_qggycp_f1_cpdy,f.lic_qggycp_f1_cppz,f.lic_qggycp_f1_sqlx
+        from QY_ENT_INFO t
+        left join RES_DEC_QYSJGYCP rdq on rdq.dec_zzjgdm = t.dec_zzjgdm
+        left join DGS_T_LIC_QGGYCP cp on cp.id=rdq.lic_cp_id
+        left join DGS_T_LIC_MAIN_INFO m on m.id=cp.lic_id
+        left join DGS_T_LIC_QGGYCP_F1 f on f.lic_qggycp_id=cp.id
+        left join D_XZQH qh on qh.id=t.dec_gxqy
+        <where>
+            cp.id is not null and f.id is not null and m.id is not null
+            <if test="qyIdList!=null and  qyIdList.size>0 ">
+                AND
+                t.ID IN
+                <foreach collection="qyIdList" index="index" item="item" open="("
+                         separator="," close=")">
+                    <if test="(index % 999) == 998">NULL ) OR t.ID IN (</if>#{item}
+                </foreach>
+            </if>
+        </where>
+        order by t.TYPEINFO_ID,t.dec_dwmc
+    </select>
 
-  <select id="selectQyEntInfoByqyIdListFy" resultMap="BaseResultMap">
-    SELECT DEC_DWMC  , ID ,  DEC_TYSHXYDM ,  DEC_JYCS,DOUBLE_RANDOM_STATE,TYPEINFO_ID FROM QY_ENT_INFO
-    <where>
-    <if test="qyIdList!=null and  qyIdList.size>0 ">
-      AND
-      ID IN <foreach collection="qyIdList" index="index" item="item" open="("
-                     separator="," close=")">
-      <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
-    </foreach>
-    </if>
-      order by TYPEINFO_ID,DOUBLE_RANDOM_STATE
-    </where>
+    <select id="selectQySpzsInfoByqyIdList" resultType="java.util.Map">
+        select
+        m.lic_number,t.dec_dwmc,t.dec_tyshxydm,m.lic_valid_time_begin,m.lic_valid_time_end,cp.lic_qggycp_sp_zs,cp.lic_qggycp_sp_scdz,cp.lic_qggycp_sp_cpmc,
+        m.lic_lxr,m.lic_lxr_phone,qh.xzqh_mc,m.lic_type,f.lic_qggycp_f1_sxmc,f.lic_qggycp_f1_cpdy,f.lic_qggycp_f1_cppz,f.lic_qggycp_f1_sqlx
+        from QY_ENT_INFO t
+        left join RES_DEC_QYSJGYCP rdq on rdq.dec_zzjgdm = t.dec_zzjgdm
+        left join DGS_T_LIC_QGGYCP_SP cp on cp.id=rdq.lic_cp_id
+        left join DGS_T_LIC_MAIN_INFO m on m.id=cp.lic_id
+        left join DGS_T_LIC_QGGYCP_F1 f on f.lic_qggycp_sp_id=cp.id
+        left join D_XZQH qh on qh.id=t.dec_gxqy
+        <where>
+            cp.id is not null and f.id is not null and m.id is not null
+            <if test="qyIdList!=null and  qyIdList.size>0 ">
+                AND
+                t.ID IN
+                <foreach collection="qyIdList" index="index" item="item" open="("
+                         separator="," close=")">
+                    <if test="(index % 999) == 998">NULL ) OR t.ID IN (</if>#{item}
+                </foreach>
+            </if>
+        </where>
+        order by t.TYPEINFO_ID,t.dec_dwmc
+    </select>
 
-  </select>
-  <select id="selectCountQyEntInfoByqyIdListFy" resultType="java.lang.Integer">
-    SELECT count(*) FROM QY_ENT_INFO
-    <where>
-      <if test="qyIdList!=null and  qyIdList.size>0 ">
-        AND
-        ID IN <foreach collection="qyIdList" index="index" item="item" open="("
-                       separator="," close=")">
-        <if test="(index % 999) == 998"> NULL ) OR ID IN (</if>#{item}
-      </foreach>
-      </if>
-    </where>
+    <select id="selectQyEntInfoByqyIdListOrder" resultMap="BaseResultMap">
+        SELECT DEC_DWMC , ID , DEC_TYSHXYDM , DEC_JYCS,DOUBLE_RANDOM_STATE FROM QY_ENT_INFO
+        <where>
+            <if test="qyIdList!=null and  qyIdList.size>0 ">
+                AND
+                ID IN
+                <foreach collection="qyIdList" index="index" item="item" open="("
+                         separator="," close=")">
+                    <if test="(index % 999) == 998">NULL ) OR ID IN (</if>#{item}
+                </foreach>
+            </if>
+        </where>
+        order by DOUBLE_RANDOM_STATE
+    </select>
 
-  </select>
+    <select id="selectQyEntInfoByqyIdListFy" resultMap="BaseResultMap">
+        SELECT DEC_DWMC , ID , DEC_TYSHXYDM , DEC_JYCS,DOUBLE_RANDOM_STATE,TYPEINFO_ID FROM QY_ENT_INFO
+        <where>
+            <if test="qyIdList!=null and  qyIdList.size>0 ">
+                AND
+                ID IN
+                <foreach collection="qyIdList" index="index" item="item" open="("
+                         separator="," close=")">
+                    <if test="(index % 999) == 998">NULL ) OR ID IN (</if>#{item}
+                </foreach>
+            </if>
+            order by TYPEINFO_ID,DOUBLE_RANDOM_STATE
+        </where>
 
-  <select id="selectCount" resultType="java.lang.Integer">
-    SELECT SUM(NUMS) FROM RANDOM_NUM where FIELD_NAME = #{fieldName} and NOTES = #{notes}
+    </select>
+    <select id="selectCountQyEntInfoByqyIdListFy" resultType="java.lang.Integer">
+        SELECT count(*) FROM QY_ENT_INFO
+        <where>
+            <if test="qyIdList!=null and  qyIdList.size>0 ">
+                AND
+                ID IN
+                <foreach collection="qyIdList" index="index" item="item" open="("
+                         separator="," close=")">
+                    <if test="(index % 999) == 998">NULL ) OR ID IN (</if>#{item}
+                </foreach>
+            </if>
+        </where>
 
-  </select>
+    </select>
+
+    <select id="selectCount" resultType="java.lang.Integer">
+        SELECT SUM(NUMS)
+        FROM RANDOM_NUM
+        where FIELD_NAME = #{fieldName}
+          and NOTES = #{notes}
+
+    </select>
+    <select id="selectQyEntInfoListByXzqh"
+            resultType="www.susing.cn.doublerandomsystem.model.bean.pqc.QyEntInfoBean">
+        select *
+        from (select *
+        from qy_ent_info t
+        where t.dec_jgxzqh = #{xzqhCode}
+        order by dbms_random.value)
+        where rownum <![CDATA[ <= ]]> #{randomNumber}
+    </select>
 </mapper>

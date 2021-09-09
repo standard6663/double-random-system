@@ -94,4 +94,6 @@ public interface QyEntInfoBeanMapper {
     int selectCountQyEntInfoByqyIdListFy(@Param("qyIdList") List<String> qyIdList);
 
     int selectCount(String fieldName,String notes);
+
+    List<QyEntInfoBean> selectQyEntInfoListByXzqh(@Param("xzqhCode") String xzqhCode,@Param("randomNumber") int randomNumber);
 }

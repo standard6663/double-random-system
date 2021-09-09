@@ -297,21 +297,10 @@ public class HomeController {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         JSONArray jsonArray = new JSONArray();
-        List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
-        List<String> xzqhIdList = new ArrayList<>();
 
         switch (type) {
             case One:
-                List<String> protypeIdList = new ArrayList<>();
-                filterConditionBeanList.forEach(filterConditionBean -> {
-                    if (filterConditionBean.getType() == ((short) 1)) {
-                        xzqhIdList.add(filterConditionBean.getRelateId());
-                    }
-                    if (filterConditionBean.getType() == ((short) 2)) {
-                        protypeIdList.add(filterConditionBean.getRelateId());
-                    }
-                });
-                List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(xzqhIdList, protypeIdList);
+                List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoOrderByXzqhIdListAndProTypeInfoIdList(new ArrayList<>(), new ArrayList<>());
 
                 qyEntInfoBeans.forEach(qyEntInfoBean -> {
                     JSONObject data2 = new JSONObject();
@@ -325,18 +314,7 @@ public class HomeController {
                 data.put("listSize", qyEntInfoBeans.size());
                 break;
             case Three:
-                List<String> hyflIdList = new ArrayList<>();
-                filterConditionBeanList.forEach(filterConditionBean -> {
-                    if (filterConditionBean.getType() == ((short) 1)) {
-                        xzqhIdList.add(filterConditionBean.getRelateId());
-                    }
-                    if (filterConditionBean.getType() == ((short) 4)) {
-                        String i = filterConditionBean.getRelateId();
-                        HyflBean hyflBean = iHyflService.selectById(i);
-                        hyflIdList.add(hyflBean.getHyflMc());
-                    }
-                });
-                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList(xzqhIdList, hyflIdList);
+                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectIJgLaboraInfoOrderByxzqhIdListAndjgLaboraInfoIdList(new ArrayList<>(), new ArrayList<>());
 
                 jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
                     JSONObject data2 = new JSONObject();
@@ -368,18 +346,9 @@ public class HomeController {
         ResultBean<JSONObject> result = new ResultBean<>();
         JSONObject data = new JSONObject();
         JSONArray jsonArray = new JSONArray();
-        List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
         switch (type) {
             case One:
-                List<String> protypeIdList = new ArrayList<>();
-
-                filterConditionBeanList.forEach(filterConditionBean -> {
-                    if (filterConditionBean.getType().equals((short) 2)) {
-                        ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
-                        protypeIdList.add(proTypeInfoBean.getProTypecategory());
-                    }
-                });
-                List<OrgZjUserBean> orgZjUserBeans = iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(protypeIdList);
+                List<OrgZjUserBean> orgZjUserBeans = iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(new ArrayList<>());
 
                 orgZjUserBeans.forEach(orgZjUserBean -> {
                     JSONObject data2 = new JSONObject();
@@ -394,15 +363,7 @@ public class HomeController {
 
                 break;
             case Three:
-                List<String> hyflIdList = new ArrayList<>();
-
-                filterConditionBeanList.forEach(filterConditionBean -> {
-                    if (filterConditionBean.getType().equals((short) 4)) {
-                        HyflBean hyflBean = iHyflService.selectById(filterConditionBean.getRelateId());
-                        hyflIdList.add(hyflBean.getHyflMc());
-                    }
-                });
-                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcOrderByJgLaboraInfoIdList(hyflIdList);
+                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcOrderByJgLaboraInfoIdList(new ArrayList<>());
                 orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
                     JSONObject data2 = new JSONObject();
                     data2.put("id", orgZjUserJyjcBean.getId());
@@ -437,89 +398,50 @@ public class HomeController {
         iTaskInfoService.updateByPrimaryKeySelective(taskInfoBean);
 
         ResultBean<JSONObject> result = new ResultBean<>();
-        if (count1 == 0) {
-            count1 = 1;
-        } else {
-            count1 = count1 + 1;
-        }
-        if (count3 == 0) {
-            count3 = 1;
-        } else {
-            count3 = count3 + 1;
-        }
-        if (count2 == 0) {
-            count2 = 1;
-        } else {
-            count2 = count2 + 1;
-        }
-        List<String> xzqhIdList = new ArrayList<>();
-        List<FilterConditionBean> filterConditionBeanList = iFilterConditionService.selectByTaskId(taskId);
-        switch (type) {
-            case One:
-                List<String> protypeIdList = new ArrayList<>();
-                List<String> protypeIdList1 = new ArrayList<>();
-                List<String> ranTypeList = new ArrayList<>();
-                filterConditionBeanList.forEach(filterConditionBean -> {
-                    if (filterConditionBean.getType() == (short) 1) {
-                        xzqhIdList.add(filterConditionBean.getRelateId());
-                    }
-                    if (filterConditionBean.getType() == (short) 2) {
-                        ProTypeInfoBean proTypeInfoBean = iProTypeInfoService.selectByPrimaryKey(filterConditionBean.getRelateId());
-                        protypeIdList.add(proTypeInfoBean.getProTypecategory());
-                        protypeIdList1.add(filterConditionBean.getRelateId());
-                        ranTypeList.add("00");
-                        if(proTypeInfoBean.getProTypecategory().equals("建筑用钢筋")){
-                            ranTypeList.add("01");
-                        }else if(proTypeInfoBean.getProTypecategory().equals("危险化学品包装物及容器")){
-                            ranTypeList.add("02");
-                        }else if(proTypeInfoBean.getProTypecategory().equals("水泥")){
-                            ranTypeList.add("03");
-                        }else if(proTypeInfoBean.getProTypecategory().equals("电线电缆")){
-                            ranTypeList.add("04");
-                        }else if(proTypeInfoBean.getProTypecategory().equals("广播电视传输设备")){
-                            ranTypeList.add("05");
-                        }else if(proTypeInfoBean.getProTypecategory().equals("危险化学品 ")){
-                            ranTypeList.add("06");
-                        }else if(proTypeInfoBean.getProTypecategory().equals("化肥")){
-                            ranTypeList.add("07");
-                        }else if(proTypeInfoBean.getProTypecategory().equals("直接接触食品的材料等相关产品")){
-                            if(taskInfoBean.getFoodPack().equals("081")){
-                                ranTypeList.add("081");
-                            }else if(taskInfoBean.getFoodPack().equals("082")){
-                                ranTypeList.add("082");
-                            }
 
-                        }
-                    }
-                });
-                //去重
-                List<String> protypeIdList10 = protypeIdList1.stream().distinct().collect(Collectors.toList());
-                List<String> ranTypeList0 = ranTypeList.stream().distinct().collect(Collectors.toList());
-                List<String> protypeIdList0 = protypeIdList.stream().distinct().collect(Collectors.toList());
-                List<QyEntInfoBean> qyEntInfoBeanSjList = iQyEntInfoService.selectQySjByQyEntInfoBeanList(xzqhIdList, protypeIdList10,ranTypeList0, count1,count3);
-                iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList, taskId);
-                List<OrgZjUserBean> orgZjSjUserBeanList = iOrgZjUserService.selectZjSjByorgZjUserBeanList(protypeIdList0,ranTypeList0, count2);
-                iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList, taskId);
-                break;
-            case Three:
-                List<String> hyflIdList = new ArrayList<>();
-                filterConditionBeanList.forEach(filterConditionBean -> {
-                    if (filterConditionBean.getType() == (short) 1) {
-                        xzqhIdList.add(filterConditionBean.getRelateId());
-                    }
-                    if (filterConditionBean.getType() == (short) 4) {
-                        HyflBean hyflBean = iHyflService.selectById(filterConditionBean.getRelateId());
-                        hyflIdList.add(hyflBean.getHyflMc());
-                    }
-                });
-                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJyjcjgSjOrderByxzqhIdListAndjgLaboraInfoIdListAndConut(xzqhIdList, hyflIdList, count1);
-                iRandomResultsService.insertjgLaboraInfoBeanList(jgLaboraInfoBeanList, taskId);
-                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectZjSjByorgZjUserJyjcBeanListAndCount(hyflIdList, count2);
-                iRandomResultsService.insertorgZjUserJyjcBeanList(orgZjUserJyjcBeanList, taskId);
-                break;
-            default:
-                break;
+        // 420602   1   襄城区
+        // 420606   2   樊城区
+        // 420607   2   襄州区
+        // 420624   1   南漳县
+        // 420625   1   谷城县
+        // 420626   1   保康县
+        // 420651   1   高新技术产业开发区
+        // 420682   1   老河口市
+        // 420683   2   枣阳市
+        // 420684   2   宜城市
+        String[] arrXzqh = {
+                "420602",
+                "420606",
+                "420607",
+                "420624",
+                "420625",
+                "420626",
+                "420651",
+                "420682",
+                "420683",
+                "420684"
+        };
+        int[] arrNum = {
+                1,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                2
+        };
+        List<QyEntInfoBean> qyEntInfoBeanSjList = new ArrayList<>();
+        for (int i = 0; i < arrXzqh.length; i++) {
+            List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoListByXzqh(arrXzqh[i], arrNum[i]);
+            qyEntInfoBeanSjList.addAll(qyEntInfoBeans);
         }
+        iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList, taskId);
+
+        List<OrgZjUserBean> orgZjSjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanOrderByAndProTypeInfoIdList(new ArrayList<>());
+        iRandomResultsService.insertOrgZjUserBean(orgZjSjUserBeanList, taskId);
         return result.success(null, "查询成功");
     }
 
@@ -552,26 +474,28 @@ public class HomeController {
                         zjIdList.add(randomResultsBean.getRelateId());
                     }
                 });
-                if(qyIdList.size()>0){
-                List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListOrder(qyIdList);
-                qyEntInfoBeanList.forEach(qyEntInfoBean -> {
-                    JSONObject data2 = new JSONObject();
-                    data2.put("id", qyEntInfoBean.getId());
-                    data2.put("dwmc", qyEntInfoBean.getDecDwmc());
-                    data2.put("doubleState", qyEntInfoBean.getDoubleRandomState());
-                    jsonArray.add(data2);
-                });
-                data.put("jsonArray", jsonArray);}
-                if(zjIdList.size()>0){
-                List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(zjIdList);
-                orgZjUserBeanList.forEach(orgZjUserBean -> {
-                    JSONObject data3 = new JSONObject();
-                    data3.put("id", orgZjUserBean.getId());
-                    data3.put("zjName", orgZjUserBean.getZjName());
-                    data3.put("doubleState", orgZjUserBean.getIsAlternative());
-                    jsonArray1.add(data3);
-                });
-                data.put("jsonArray1", jsonArray1);}
+                if (qyIdList.size() > 0) {
+                    List<QyEntInfoBean> qyEntInfoBeanList = iQyEntInfoService.selectQyEntInfoByqyIdListOrder(qyIdList);
+                    qyEntInfoBeanList.forEach(qyEntInfoBean -> {
+                        JSONObject data2 = new JSONObject();
+                        data2.put("id", qyEntInfoBean.getId());
+                        data2.put("dwmc", qyEntInfoBean.getDecDwmc());
+                        data2.put("doubleState", qyEntInfoBean.getDoubleRandomState());
+                        jsonArray.add(data2);
+                    });
+                    data.put("jsonArray", jsonArray);
+                }
+                if (zjIdList.size() > 0) {
+                    List<OrgZjUserBean> orgZjUserBeanList = iOrgZjUserService.selectOrgZjUserBeanByzjIdList(zjIdList);
+                    orgZjUserBeanList.forEach(orgZjUserBean -> {
+                        JSONObject data3 = new JSONObject();
+                        data3.put("id", orgZjUserBean.getId());
+                        data3.put("zjName", orgZjUserBean.getZjName());
+                        data3.put("doubleState", orgZjUserBean.getIsAlternative());
+                        jsonArray1.add(data3);
+                    });
+                    data.put("jsonArray1", jsonArray1);
+                }
                 break;
             case Three:
                 List<String> jgIdList = new ArrayList<>();
@@ -583,24 +507,26 @@ public class HomeController {
                         zjIdList.add(randomResultsBean.getRelateId());
                     }
                 });
-                if(jgIdList.size()>0){
-                List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
-                jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
-                    JSONObject data2 = new JSONObject();
-                    data2.put("id", jgLaboraInfoBean.getLiid());
-                    data2.put("dwmc", jgLaboraInfoBean.getLaboraname());
-                    jsonArray.add(data2);
-                });
-                data.put("jsonArray", jsonArray);}
-                if(zjIdList.size()>0){
-                List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(zjIdList);
-                orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
-                    JSONObject data3 = new JSONObject();
-                    data3.put("id", orgZjUserJyjcBean.getId());
-                    data3.put("zjName", orgZjUserJyjcBean.getZjName());
-                    jsonArray1.add(data3);
-                });
-                data.put("jsonArray1", jsonArray1);}
+                if (jgIdList.size() > 0) {
+                    List<JgLaboraInfoBean> jgLaboraInfoBeanList = iJgLaboraInfoService.selectJgLaboraInfoBeanByjgIdList(jgIdList);
+                    jgLaboraInfoBeanList.forEach(jgLaboraInfoBean -> {
+                        JSONObject data2 = new JSONObject();
+                        data2.put("id", jgLaboraInfoBean.getLiid());
+                        data2.put("dwmc", jgLaboraInfoBean.getLaboraname());
+                        jsonArray.add(data2);
+                    });
+                    data.put("jsonArray", jsonArray);
+                }
+                if (zjIdList.size() > 0) {
+                    List<OrgZjUserJyjcBean> orgZjUserJyjcBeanList = iOrgZjUserJyjcService.selectOrgZjUserJyjcBeanByzjIdList(zjIdList);
+                    orgZjUserJyjcBeanList.forEach(orgZjUserJyjcBean -> {
+                        JSONObject data3 = new JSONObject();
+                        data3.put("id", orgZjUserJyjcBean.getId());
+                        data3.put("zjName", orgZjUserJyjcBean.getZjName());
+                        jsonArray1.add(data3);
+                    });
+                    data.put("jsonArray1", jsonArray1);
+                }
                 break;
             default:
                 break;
