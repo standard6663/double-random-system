@@ -411,31 +411,31 @@ public class HomeController {
         // 420684   2   宜城市
         String[] arrXzqh = {
                 "420600",
-//                "420606",
-//                "420607",
-//                "420624",
-//                "420625",
-//                "420626",
-//                "420651",
-//                "420682",
-//                "420683",
-//                "420684"
+                "420606",
+                "420607",
+                "420624",
+                "420625",
+                "420626",
+                "420651",
+                "420682",
+                "420683",
+                "420684"
         };
-        int[] arrNum = {
-                count1
-//                2,
-//                2,
-//                1,
-//                1,
-//                1,
-//                1,
-//                1,
-//                2,
-//                2
-        };
+//        int[] arrNum = {
+//                count1
+////                2,
+////                2,
+////                1,
+////                1,
+////                1,
+////                1,
+////                1,
+////                2,
+////                2
+//        };
         List<QyEntInfoBean> qyEntInfoBeanSjList = new ArrayList<>();
         for (int i = 0; i < arrXzqh.length; i++) {
-            List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoListByXzqh(arrXzqh[i], arrNum[i]);
+            List<QyEntInfoBean> qyEntInfoBeans = iQyEntInfoService.selectQyEntInfoListByXzqh(arrXzqh[i], count1);
             qyEntInfoBeanSjList.addAll(qyEntInfoBeans);
         }
         iRandomResultsService.insertQyEntInfoBean(qyEntInfoBeanSjList, taskId);

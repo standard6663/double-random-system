@@ -1150,7 +1150,7 @@
         select *
         from (select *
         from qy_ent_info t
-        where t.dec_jgxzqh = #{xzqhCode}
+        where t.dec_gxqy = #{xzqhCode} and t.DOUBLE_RANDOM_STATE=1
         order by dbms_random.value)
         where rownum <![CDATA[ <= ]]> #{randomNumber}
     </select>

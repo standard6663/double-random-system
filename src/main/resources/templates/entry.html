@@ -199,15 +199,7 @@
 else {
 
         $(function() {
-            $.ajax({
-                url: "SelelctTaskInfoController/selectXzqhByType",
-                type:"post",
-                data:{type:taskType},
-                success: function (data) {
-                    xzqhListBean=data.data.jsonArray;
-                    timedCount();
-                }
-            });
+
 
             $.ajax({
                 url: "HomeController/selectXzqhByType",
